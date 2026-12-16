@@ -56,7 +56,7 @@ footer{max-width:1100px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;f
 /* Big Picture */
 .bigpicture-wrap{margin-top:2.5rem}
 #bigpicture{margin:1rem 0 0}
-.bp-stage{position:relative;background:#fff;border:3px solid var(--ink);padding:0}
+.bp-stage{position:relative;background:var(--paper);border:0;padding:0}
 .bp-stage svg{display:block;width:100%;height:auto;touch-action:none}
 .bp-row{fill:#f7df4a;stroke:var(--ink);stroke-width:2}
 .bp-col{fill:#8fc9f4;stroke:var(--ink);stroke-width:2}
@@ -67,7 +67,7 @@ footer{max-width:1100px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;f
 .bp-dash{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 6}
 .bp-dot{fill:var(--ink)}
 .bp-dot.small{r:6}
-.bp-dot.drag{cursor:grab;stroke:#fff;stroke-width:3}
+.bp-dot.drag{cursor:grab;stroke:var(--paper);stroke-width:3}
 .bp-dot.drag:hover{fill:var(--red)}
 .bp-l{position:absolute;transform:translate(-50%,-50%);font-size:clamp(.7rem,1.9vw,1.15rem);white-space:nowrap;pointer-events:none;line-height:1.1;text-align:center}
 .bp-l.red{color:var(--red)}
@@ -93,10 +93,12 @@ footer{max-width:1100px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;f
 .story{font-size:1.35rem;line-height:1.45;margin:.6rem 0 1rem}
 .hero .logo{max-width:320px}
 .wk .svd{display:block;width:100%;max-width:120px;margin-top:.4rem;background:#fff;border-radius:50%;padding:4px}
+.sketchbook{margin-top:2.5rem}
 .sketchbook .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.2rem;align-items:center}
 .sketchbook figure{margin:0}
 .sketchbook img{width:100%;height:auto;mix-blend-mode:multiply;transition:transform .2s}
 .sketchbook img:hover{transform:rotate(-3deg) scale(1.04)}
 @media (prefers-reduced-motion:reduce){.sketchbook img{transition:none}}
 .bp-svd{stroke:var(--red);stroke-width:4.5;marker-end:url(#ahs)}
-.bp-l.boxed{border:1.5px solid var(--ink);padding:.1em .4em;background:#fff;color:var(--ink)}
+.bp-l.boxed{border:1.5px solid var(--ink);padding:.1em .4em;background:var(--paper);color:var(--ink)}
+.credits{margin:3rem auto 0;text-align:center}.credits img{width:min(100%,320px);border:3px solid var(--ink);transform:rotate(-1.5deg)}.credits p{font:600 .95rem system-ui,sans-serif;color:var(--soft);margin:.6rem 0 0}
