@@ -1,0 +1,18 @@
+name: Found a mistake
+description: Something wrong in an episode, the notes, a level or a solution
+title: "Mistake: "
+labels: ["mistake"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: Episode (e.g. 13b and the time, 0:21), note page, level and question, or challenge level and question.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and what should it be?
+    validations:
+      required: true
