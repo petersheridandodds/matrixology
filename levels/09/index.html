@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 9: Q*bert &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-1-300x.png" alt="Pencil sketch of Qbert"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-2-300x.png" alt="Pencil sketch of Qbert"></div><h1>Level 9: Q*bert (1982)</h1><p class="lede">Week 11</p><p><b>Episodes:</b> <a href="../../episodes/17a/">17a</a>, <a href="../../episodes/17b/">17b</a>, <a href="../../episodes/19a/">19a</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<li><p>Diagonalize the Fibonacci matrix <span class="math inline">\(A = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      1 &amp; 0 \\
+    \end{array}
+  \right]\)</span> to find <span class="math inline">\(\Lambda\)</span>. Write down <span class="math inline">\(S\)</span> and calculate <span class="math inline">\(S^{-1}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We solve <span class="math inline">\(|A - \lambda I| = 0\)</span> to find <span class="math inline">\((1-\lambda)(-\lambda)-1=0\)</span>. This simplifies to <span class="math inline">\(\lambda^2 - \lambda - 1=0\)</span> and the quadratic formula then gives us <span class="math display">\[\lambda_1 = \frac{1 + \sqrt{5}}{2}
+  \mbox{\ and \ }
+  \lambda_2 = \frac{1 - \sqrt{5}}{2}.\]</span></p>
+<p>We next solve the nullspace problem <span class="math inline">\((A - \lambda I)\vec{v} = \vec{0}\)</span> for each eigenvalue to obtain the associated eigenvectors.</p>
+<p>Let’s do both at once by solving <span class="math inline">\([A-\lambda_{i} I \, | \, 0]\)</span> where <span class="math inline">\(i=1\)</span> or 2. <span class="math display">\[[A-\lambda_{i} I \, | \, 0]
+  =
+  \left[
+    \begin{array}{cc|c}
+      1 - \lambda_{i} &amp; 1 &amp; 0\\
+      1 &amp; -\lambda_{i} &amp; 0 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39;\\ \scriptsize\text{= R2 $-$}\\ \scriptsize\text{1/(1-$\lambda_i$) R1}\end{array}\;
+  \left[
+    \begin{array}{cc|c}
+      1 - \lambda_{i} &amp; 1 &amp; 0\\
+      0 &amp; -\lambda_{i} - 1/(1-\lambda_{i}) &amp; 0 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{cc|c}
+      1 - \lambda_{i} &amp; 1 &amp; 0\\
+      0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right]\]</span> with the last step working because the bottom right hand entry is zilch: <span class="math inline">\(-\lambda_{i} - 1/(1-\lambda_{i})
+  = (-\lambda_{i}(1-\lambda_{i}) - 1)/(1-\lambda_{i})
+  = (\lambda_{i}^2 -\lambda_{i} - 1)/(1-\lambda_{i})
+  = (0)/(1-\lambda_{i})
+  = 0.\)</span> (The last step here follows because each <span class="math inline">\(\lambda_i\)</span> satisfies the original eigenvalue equation <span class="math inline">\(\lambda^2 - \lambda - 1 = 0\)</span>.</p>
+<p>Note that the rows of <span class="math inline">\(A-\lambda_i I\)</span> must be multiples of each other for the matrix to have a nullspace. Row reduction must always lead to at least one row of zeros in finding the eigenvectors.</p>
+<p>Our eigenvectors are therefore given by multiples of <span class="math inline">\(\left[\begin{array}{c}1 \\ -(1-\lambda_i)\end{array}\right].\)</span></p>
+<p>Note that we could also have taken the second row of <span class="math inline">\(A-\lambda_i\)</span> and found our eigenvectors to be multiples of <span class="math inline">\(\left[\begin{array}{c}\lambda_i \\ 1\end{array}\right]\)</span>. (Can you see the connection between these two forms? They must be multiples of each other...)</p>
+<p>We’ll take the latter and form <span class="math inline">\(S\)</span> as <span class="math display">\[S 
+  = 
+  \left[
+    \begin{array}{cc}
+      \lambda_1 &amp; \lambda_2 \\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  = 
+  \left[
+    \begin{array}{cc}
+      \frac{1+\sqrt{5}}{2} &amp; \frac{1-\sqrt{5}}{2} \\
+      1 &amp; 1 \\
+    \end{array}
+  \right].\]</span></p>
+<p>The diagonalized form of <span class="math inline">\(A\)</span> is therefore <span class="math display">\[\Lambda = 
+  \left[
+    \begin{array}{cc}
+      \frac{1 + \sqrt{5}}{2} &amp; 0 \\
+      0 &amp; \frac{1 - \sqrt{5}}{2} \\
+    \end{array}
+  \right]\]</span> and the basis transformation matrices are <span class="math display">\[S =
+  \left[
+    \begin{array}{cc}
+      \frac{1+\sqrt{5}}{2} &amp; \frac{1-\sqrt{5}}{2} \\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  \ \mbox{and} \
+    S^{-1} =
+    \frac{1}{\sqrt{5}}
+  \left[
+    \begin{array}{cc}
+      1 &amp; -\frac{1-\sqrt{5}}{2} \\
+      -1 &amp; \frac{1+\sqrt{5}}{2} \\
+    \end{array}
+  \right]\]</span> Note that since <span class="math inline">\(A\)</span> is symmetric, if we choose unit vectors for our eigenvectors then <span class="math inline">\(S^{-1} = S^{\rm T}\)</span>, and we would normally write <span class="math inline">\(Q\)</span> instead of <span class="math inline">\(S\)</span>.</p>
+</div></details></li>
+<li><p>Write down a matrix <span class="math inline">\(A\)</span> that does <em>both</em> of the following two actions to vectors living in <span class="math inline">\(R^2\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(A\)</span> stretches vectors that are proportional to <span class="math inline">\([\ 1 \ -2\ ]^{\rm T}\)</span> by a factor of 3.</p></li>
+<li><p>For vectors that are proportional to <span class="math inline">\([\ 2 \ 1 \ ]^{\rm T}\)</span>, <span class="math inline">\(A\)</span> shrinks their length to 1/2 original size and makes them point in the opposite direction.</p></li>
+</ul>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The object of this question is to see diagonalization from a different point of view. We build <span class="math inline">\(A\)</span> using the diagonalization factorization <span class="math inline">\(A = S \Lambda S^{-1}\)</span>.</p>
+<p>From the question, we have eigenvalues <span class="math inline">\(\lambda_1=3\)</span> and <span class="math inline">\(\lambda_2=-1/2\)</span>. The eigenvectors are <span class="math inline">\(\vec{v}_1 = \left[\begin{array}{c}1 \\ -2\end{array}\right]\)</span> and <span class="math inline">\(\vec{v}_2 = \left[\begin{array}{c}2 \\ 1\end{array}\right]\)</span>. These form the column vectors of <span class="math inline">\(S\)</span> (we need to compute <span class="math inline">\(S^{-1}\)</span> as well).</p>
+<p>Putting everything together, we have <span class="math display">\[A = S \Lambda S^{-1} 
+  =
+  \left[
+    \begin{array}{cc}
+       1 &amp; 2 \\
+       -2 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      3 &amp; 0 \\
+      0 &amp; -1/2 \\
+    \end{array}
+  \right]
+  \frac{1}{5}
+  \left[
+    \begin{array}{cc}
+      1 &amp; -2 \\
+      2 &amp; 1 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[= 
+  \frac{1}{5}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 2 \\
+      -2 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      3 &amp; -6 \\
+      -1 &amp; -1/2 \\
+    \end{array}
+  \right]
+  = 
+  \frac{1}{5}
+  \left[
+    \begin{array}{cc}
+      1 &amp; -7 \\
+      -7 &amp; 23/2 \\
+    \end{array}
+  \right].\]</span> Incredibly, this matrix does what we wanted it to do... (go and back and check the requirements.)</p>
+<p>And notice that <span class="math inline">\(A\)</span> is symmetric and its eigenvectors are orthogonal...</p>
+</div></details></li>
+<li><p>Express the vector <span class="math inline">\(\vec{w} = 
+  \left[
+    \begin{array}{c}
+      3 \\
+      5 \\
+    \end{array}
+  \right]\)</span> in terms of the basis <span class="math display">\[\{ \vec{v}_1, \vec{v}_2 \}
+  =
+  \left\{
+  \left[
+    \begin{array}{c}
+      2 \\
+      1 \\
+    \end{array}
+  \right],
+  \left[
+    \begin{array}{c}
+      -1 \\
+      3 \\
+    \end{array}
+  \right]
+  \right\}.\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Our transformation matrix <span class="math inline">\(M\)</span> has the new basis vectors as its columns: <span class="math display">\[M = 
+  \left[
+    \begin{array}{cc}
+      2 &amp; -1 \\
+      1 &amp; 3 \\
+    \end{array}
+  \right].\]</span> <span class="math inline">\(M\)</span> takes vectors expressed in the basis <span class="math inline">\(\{ \vec{v}_1, \vec{v}_2 \}\)</span> and re-expresses them in terms of the natural basis. We need <span class="math inline">\(M^{-1}\)</span> to do the reverse: <span class="math display">\[M^{-1} = 
+  \frac{1}{7}
+  \left[
+    \begin{array}{cc}
+      3 &amp; 1 \\
+      -1 &amp; 2 \\
+    \end{array}
+  \right].\]</span> Our vector <span class="math inline">\(\vec{w}\)</span> becomes <span class="math display">\[\vec{w}&#39;
+  = 
+  M^{-1} 
+  \vec{w}
+  =
+  \frac{1}{7}
+  \left[
+    \begin{array}{cc}
+      3 &amp; 1 \\
+      -1 &amp; 2 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{c}
+      3 \\
+      5 \\
+    \end{array}
+  \right]
+  = 
+  \frac{1}{7}
+  \left[
+    \begin{array}{c}
+      14 \\
+      7 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      2 \\
+      1 \\
+    \end{array}
+  \right].\]</span> Note well that <span class="math inline">\(\vec{w}&#39;\)</span> and <span class="math inline">\(\vec{w}\)</span> are the <em>same</em> point, just different representations of that point.</p>
+</div></details></li>
+<li><p>(part of Q 20, Section 6.2)</p>
+<p>Diagonalize the following matrix <span class="math display">\[A = 
+  \left[
+    \begin{array}{cc}
+      .6 &amp; .4 \\
+      .4 &amp; .6 \\
+    \end{array}
+  \right].\]</span> Write down <span class="math inline">\(S\)</span>, <span class="math inline">\(\Lambda\)</span>, and <span class="math inline">\(S^{-1}\)</span>.</p>
+<p>What does <span class="math inline">\(\Lambda^n\)</span> tend towards as <span class="math inline">\(n \rightarrow \infty\)</span>?</p>
+<p>Consequently, what does <span class="math inline">\(A^n = S \Lambda^n S^{-1}\)</span> tend toward?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>It’s useful here to write .6 as 3/5 and .4 as 2/5: <span class="math display">\[A = 
+  \left[
+    \begin{array}{cc}
+      3/5 &amp; 2/5 \\
+      2/5 &amp; 3/5 \\
+    \end{array}
+  \right].\]</span> First solving <span class="math inline">\(|A-\lambda I| = 0\)</span>, we have <span class="math display">\[|A-\lambda I| = 
+  (3/5-\lambda)^2 - (2/5)^2
+  =
+  (3/5-\lambda-2/5)(3/5-\lambda+2/5)
+  =(1/5-\lambda)(1-\lambda),\]</span> where we have sneakily used the difference of perfect squares. The roots are <span class="math inline">\(\lambda_1 = 1\)</span> and <span class="math inline">\(\lambda_2=1/5\)</span> (always good to order eigenvalues by magnitude).</p>
+<p>Next, solving <span class="math inline">\((A-\lambda_1 I)\vec{v}_1=\vec{0}\)</span> we have the augmented matrix situation: <span class="math display">\[\left[
+    \begin{array}{cc|c}
+    -2/5 &amp; 2/5 &amp; 0 \\
+    2/5 &amp; -2/5 &amp; 0 \\
+    \end{array}
+  \right].\]</span> Remember we are finding the nullspace of <span class="math inline">\((A-3/5 I)\)</span>. The two rows are evidently linearly dependent as the second is -1 times the first. Vectors satisfying the above are all multiples of <span class="math inline">\(\left[\begin{array}{c}1 \\ 1\end{array}\right]\)</span> and form an eigenspace. We choose a <span class="math inline">\(\vec{v_1} = \left[\begin{array}{c}1 \\ 1\end{array}\right]\)</span> as our eigenvector (this is a basis for our eigenspace).</p>
+<p>Solving <span class="math inline">\((A-\lambda_2 I)\vec{v}_2=\vec{0}\)</span> leads us to <span class="math inline">\(\left[\begin{array}{c}-1 \\ 1\end{array}\right]\)</span> as a reasonable choice.</p>
+<p>We can now write down <span class="math inline">\(S\)</span>, <span class="math inline">\(\Lambda\)</span>, and <span class="math inline">\(S^{-1}\)</span>: <span class="math display">\[S = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  \mbox{\ and \ }
+  \Lambda = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      0 &amp; 1/5 \\
+    \end{array}
+  \right]
+  \mbox{\ and \ }
+  S^{-1}
+  =
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1  \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right].\]</span> As <span class="math inline">\(n \rightarrow \infty\)</span>, <span class="math display">\[\Lambda^n = 
+  \left[
+    \begin{array}{cc}
+      1^n &amp; 0  \\
+      0 &amp; (1/5)^n \\
+    \end{array}
+  \right]
+  \rightarrow
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      0 &amp; 0 \\
+    \end{array}
+  \right]\]</span> The limit of <span class="math inline">\(A^n\)</span> is the limit of <span class="math inline">\(S \Lambda^n S^{-1}\)</span>: <span class="math display">\[\left[
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      0 &amp; 0 \\
+    \end{array}
+  \right]
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1  \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right]
+  = 
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1  \\
+      0 &amp; 0 \\
+    \end{array}
+  \right]
+  = 
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1  \\
+      1 &amp; 1 \\
+    \end{array}
+  \right].\]</span> <span class="math inline">\(A\)</span> is a special matrix known as a Markov matrix. What we have found is that if this matrix describes the transition probability between two states <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> then in the long term, both states will be equally probable.</p>
+</div></details></li>
+<li><p>Find the eigenvalues and eigenvectors of the following matrix: <span class="math display">\[A = 
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 2 \\
+    0 &amp; -1 &amp; -2 \\
+    2 &amp; -2 &amp; 0 \\
+  \end{array}
+  \right]\]</span> Turn the eigenvectors into unit vectors.</p>
+<p>Please order the eigenvalues from most positive to least positive (this is a standard procedure; sorting by magnitude is often needed too. So, if you found the eigenvalues for a 4x4 matrix were -1, 3, 0, and 4, then you would assign them as follows: <span class="math inline">\(\lambda_1=4\)</span>, <span class="math inline">\(\lambda_1=3\)</span>, <span class="math inline">\(\lambda_1=0\)</span>, and <span class="math inline">\(\lambda_1=-1\)</span>.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First solve <span class="math inline">\(|A - \lambda I| = 0\)</span>. We use cofactors to find the determinant going across the top row: <span class="math display">\[|A - \lambda I|
+  =
+  \left|
+  \begin{array}{ccc}
+    1-\lambda &amp; 0 &amp; 2 \\
+    0 &amp; -1-\lambda &amp; -2 \\
+    2 &amp; -2 &amp; -\lambda \\
+  \end{array}
+  \right|\]</span> <span class="math display">\[=
+  (1-\lambda)[(-1-\lambda)(-\lambda)-(-2)(-2)]
+  + 2 [ (0)(-2) - (2)(-1-\lambda)].\]</span> <span class="math display">\[=
+  \lambda -\lambda^3 -4 + 4\lambda
+  + 4 + 4\lambda\]</span> <span class="math display">\[= -\lambda^3 + 9 \lambda\]</span> <span class="math display">\[= \lambda(9-\lambda^2).\]</span> The eigenvalues are thus <span class="math inline">\(\lambda_1 = 3\)</span>, <span class="math inline">\(\lambda_2 = 0\)</span>, and <span class="math inline">\(\lambda_3 = -3\)</span>.</p>
+<p>For each eigenvalue, we solve <span class="math inline">\((A-\lambda I)\vec{v} = \vec{0}\)</span>. Note that since we are finding the nullspace of <span class="math inline">\((A-\lambda I)\)</span>, and we know it has a nullspace, at least one of its rows must be a multiple of the others. In fact, we know the nullspace is one dimensional since each eigenvalue can only have one eigenvector, which in turn, is because the eigenvalues are distinct.</p>
+<p>Nice choices for our eigenvectors are <span class="math display">\[\vec{v}_1 = \left[\begin{array}{c}2 \\ -1 \\ 2\end{array}\right],
+  \vec{v}_2 = \left[\begin{array}{c}2 \\ 2 \\ -1\end{array}\right],
+  \mbox{\ and \ }
+  \vec{v}_3 = \left[\begin{array}{c}-1 \\ 2 \\ 2\end{array}\right].\]</span> (Any multiple of these three will do of course.)</p>
+<p>As always, we find length by computing <span class="math inline">\(|| \vec{x} || = \vec{x}^{\rm T} \vec{x}\)</span>. All three eigenvectors here have length 3 so their unit vector versions are: <span class="math display">\[\hat{v}_1 = \frac{1}{3}\left[\begin{array}{c}2 \\ -1 \\ 2\end{array}\right],
+  \hat{v}_2 = \frac{1}{3}\left[\begin{array}{c}2 \\ 2 \\ -1\end{array}\right],
+  \mbox{\ and \ }
+  \hat{v}_3 = \frac{1}{3}\left[\begin{array}{c}-1 \\ 2 \\ 2\end{array}\right].\]</span></p>
+</div></details></li>
+<li><p>The spectral theorem for symmetric matrices:</p>
+<p>Using your results from the previous question, re-express <span class="math inline">\(A\)</span> as <span class="math display">\[A = \lambda_1 \hat{v}_1 \hat{v}_1^{\rm T} 
+  + \lambda_2 \hat{v}_2 \hat{v}_2^{\rm T} 
+  + \lambda_3 \hat{v}_3 \hat{v}_3^{\rm T}\]</span> where <span class="math inline">\(\hat{v}_1\)</span>, <span class="math inline">\(\hat{v}_2\)</span>, and <span class="math inline">\(\hat{v}_3\)</span> are <span class="math inline">\(A\)</span>’s normalized (unit) eigenvectors. This is the <em>spectral decomposition of <span class="math inline">\(A\)</span></em>.</p>
+<p>Compute the products involving the eigenvectors (these are outer products) and show that the right hand side of the above equation indeed equals <span class="math inline">\(A\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>To check that this decomposition works, start with the right hand side and insert the eigenvalues and eigenvectors: <span class="math display">\[\lambda_1 \hat{v}_1 \hat{v}_1^{\rm T} 
+    + \lambda_2 \hat{v}_2 \hat{v}_2^{\rm T} 
+    + \lambda_3 \hat{v}_3 \hat{v}_3^{\rm T}\]</span> <span class="math display">\[= 
+    3
+    \frac{1}{3}\left[\begin{array}{c}2 \\ -1 \\ 2\end{array}\right]
+    \frac{1}{3}\left[\begin{array}{c}2 \ -1 \ 2\end{array}\right]
+    +
+    0
+    \frac{1}{3}\left[\begin{array}{c}2 \ 2 \ -1\end{array}\right]
+    \frac{1}{3}\left[\begin{array}{c}2 \\ 2 \\ -1\end{array}\right]
+    +
+    (-3)
+    \frac{1}{3}\left[\begin{array}{c}-1 \ 2 \ 2\end{array}\right]
+    \frac{1}{3}\left[\begin{array}{c}-1 \\ 2 \\ 2\end{array}\right]\]</span> <span class="math display">\[=
+    \frac{1}{3}
+    \left[
+      \begin{array}{ccc}
+        4 &amp; -2 &amp; 4 \\
+        -2 &amp; 1 &amp; -2 \\
+        4 &amp; -2 &amp; 4 \\
+      \end{array}
+    \right]
+    -
+    \frac{1}{3}
+    \left[
+      \begin{array}{ccc}
+        1 &amp; -2 &amp; -2 \\
+        -2 &amp; 4 &amp; 4 \\
+        -2 &amp; 4 &amp; 4 \\
+      \end{array}
+    \right]\]</span> <span class="math display">\[=     
+    \frac{1}{3}
+    \left[
+      \begin{array}{ccc}
+        3 &amp; 0 &amp; 6 \\
+        0 &amp; -3 &amp; -6 \\
+        6 &amp; -6 &amp; 0 \\
+      \end{array}
+    \right]\]</span> <span class="math display">\[=     
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 2 \\
+        0 &amp; -1 &amp; -2 \\
+        2 &amp; -2 &amp; 0 \\
+      \end{array}
+    \right]
+    = A.\]</span></p>
+</div></details></li>
+<li><p>Building further on the previous two questions:</p>
+<ol>
+<li><p>Fill in the blanks: <span class="math inline">\(A\)</span> is a <u></u> matrix so its eigenvectors are <u></u>.</p></li>
+<li><p>Write down the diagonal matrix <span class="math inline">\(\Lambda\)</span> (we say that <span class="math inline">\(\Lambda\)</span> is <em>similar</em> to <span class="math inline">\(A\)</span>).</p></li>
+<li><p>Use the normalized eigenvectors to create <span class="math inline">\(Q\)</span> and <span class="math inline">\(Q^{\rm T}\)</span> (the usual <span class="math inline">\(S\)</span> and <span class="math inline">\(S^{-1}\)</span> become <span class="math inline">\(Q\)</span> and <span class="math inline">\(Q^{\rm T}\)</span> for symmetric matrices). Check that <span class="math inline">\(Q^{\rm T}Q = I\)</span>.</p></li>
+<li><p>Does <span class="math inline">\(Q Q^{\rm T} = I\)</span>? Why or why not?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><span class="math inline">\(A\)</span> is a <em>symmetric</em> matrix so its eigenvectors are <em>orthogonal</em>.</p></li>
+<li><p><span class="math display">\[\Lambda = 
+      \left[
+        \begin{array}{ccc}
+          3 &amp; 0 &amp; 0 \\
+          0 &amp; 0 &amp; 0 \\
+          0 &amp; 0 &amp; -3 \\
+        \end{array}
+      \right].\]</span></p></li>
+<li><p><span class="math display">\[Q = 
+      \frac{1}{3}
+      \left[
+        \begin{array}{ccc}
+          2 &amp; 2 &amp; -1 \\
+          -1 &amp; 2 &amp; 2 \\
+          2 &amp; -1 &amp; 2 \\
+        \end{array}
+      \right].\]</span> Checking that <span class="math inline">\(Q^{\rm T} Q = I\)</span>: <span class="math display">\[Q^{\rm T} Q = 
+      \frac{1}{3}
+      \left[
+        \begin{array}{ccc}
+          2 &amp; -1 &amp; 2 \\
+          2 &amp; 2 &amp; -1 \\
+          -1 &amp; 2 &amp; 2 \\
+        \end{array}
+      \right]
+      \frac{1}{3}
+      \left[
+        \begin{array}{ccc}
+          2 &amp; 2 &amp; -1 \\
+          -1 &amp; 2 &amp; 2 \\
+          2 &amp; -1 &amp; 2 \\
+        \end{array}
+      \right]\]</span> <span class="math display">\[\frac{1}{9}
+      \left[
+        \begin{array}{ccc}
+          9 &amp; 0 &amp; 0 \\
+          0 &amp; 9 &amp; 0 \\
+          0 &amp; 0 &amp; 9 \\
+        \end{array}
+      \right]
+      =
+      \left[
+        \begin{array}{ccc}
+          1 &amp; 0 &amp; 0 \\
+          0 &amp; 1 &amp; 0 \\
+          0 &amp; 0 &amp; 1 \\
+        \end{array}
+      \right] 
+      = I.\]</span> Happiness is rampant.</p></li>
+<li><p>Yes. Because <span class="math inline">\(A\)</span> is symmetric, <span class="math inline">\(A\)</span> has a full complement of eigenvectors (they form a basis for <span class="math inline">\(R^3\)</span>) and <span class="math inline">\(Q\)</span> is invertible with inverse <span class="math inline">\(Q^{\rm T}\)</span>.</p></li>
+</ol>
+</div></details></li>
+<li><p>Compute <span class="math inline">\(e^{At}\)</span> when<br />
+(a) <span class="math inline">\(A = 
+  \left[
+  \begin{array}{cc}
+    2 &amp; 0 \\
+    0 &amp; -3 \\
+  \end{array}
+  \right]\)</span> and when (b) <span class="math inline">\(A = 
+  \left[
+  \begin{array}{cc}
+    1 &amp; 2 \\
+    2 &amp; 1 \\
+  \end{array}
+  \right].\)</span><br />
+To do this, we use the Taylor expansion for the exponential: <span class="math display">\[e^{x} = 1 + x + x^2/2! + \ldots + x^n/n! + \ldots\]</span> which, for matrices, looks like this: <span class="math display">\[e^{A} = I + A + A^2/2! + \ldots + A^n/n! + \ldots\]</span> When we have a <span class="math inline">\(t\)</span> floating around (<span class="math inline">\(t\)</span> is for time), then the expansion is thus: <span class="math display">\[e^{At} = I + At + A^2t^2/2! + \ldots + A^nt^n/n! + \ldots\]</span> This kind of matrix exponential beastie naturally appears in the study of coupled linear differential equations, which I can imagine is very exciting for you. Mathematically, it’s surprising we can do such things.</p>
+<p>Anyway, if <span class="math inline">\(A\)</span> can be diagonalized, then <span class="math inline">\(A = S \Lambda S^{-1}\)</span> and the expansion for <span class="math inline">\(e^{At}\)</span> becomes <span class="math display">\[\begin{array}{rcl}
+    e^{At} &amp; = &amp; I + At + A^2t^2/2! + \ldots + A^nt^n/n! + \ldots  \\
+    &amp; = &amp; SIS^{-1} 
+    + S \Lambda S^{-1}t
+    + (S \Lambda S^{-1})^2t^2/2!
+    + \ldots
+    + (S \Lambda S^{-1})^nt^n/n!
+    + \ldots  \\
+    &amp; = &amp; SIS^{-1}
+    + S \Lambda S^{-1}t
+    + S \Lambda^2 S^{-1}t^2/2!
+    + \ldots
+    + S \Lambda^n S^{-1}t^n/n!
+    + \ldots  \\
+    &amp; = &amp; S (I
+    + \Lambda t
+    + \Lambda^2 t^2/2!
+    + \ldots
+    + \Lambda^n t^n/n!
+    + \ldots )S^{-1}  \\
+    &amp; = &amp;
+    S 
+    \left[
+      \begin{array}{cccc}
+        e^{\lambda_1 t} &amp; 0 &amp; \cdots &amp; 0 \\
+        0 &amp; e^{\lambda_2 t} &amp; \cdots &amp; 0 \\
+        \vdots &amp; \vdots &amp; \ddots&amp; \vdots \\
+        0 &amp; 0 &amp; \cdots &amp; e^{\lambda_n t}\\
+      \end{array}
+    \right] 
+    S^{-1}. 
+\end{array}\]</span> So, your task is to employ this formula for the two matrices given above (please digest its derivation as well).</p>
+<p>Hint: (a) for the first matrix, <span class="math inline">\(S=S^{-1}=I\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>A long question with a fairly short set of calculations to perform:</p>
+<ol>
+<li><p><span class="math display">\[e^{
+      \left[
+        \begin{array}{cc}
+          2 &amp; 0 \\
+          0 &amp; -3 \\
+        \end{array}
+      \right]
+      t}
+    = 
+    I 
+    \left[
+      \begin{array}{cc}
+        e^{2t} &amp; 0 \\
+        0 &amp; e^{-3t} \\
+      \end{array}
+    \right]
+    I^{-1}
+    =
+    \left[
+      \begin{array}{cc}
+        e^{2t} &amp; 0 \\
+        0 &amp; e^{-3t} \\
+      \end{array}
+    \right]\]</span></p></li>
+<li><p><span class="math display">\[e^{
+      \left[
+        \begin{array}{cc}
+          1 &amp; 2 \\
+          2 &amp; 1 \\
+        \end{array}
+      \right]
+      t}
+    = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; -1\\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+    \left[
+      \begin{array}{cc}
+        e^{3t} &amp; 0 \\
+        0 &amp; e^{-t} \\
+      \end{array}
+    \right]
+    \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1\\
+      -1 &amp; 1 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[=
+    \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; -1\\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      e^{3t} &amp; e^{3t} \\
+      - e^{-t} &amp; e^{-t} \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[=
+    \frac{1}{2}
+    \left[
+      \begin{array}{cc}
+        e^{3t}+e^{-t} &amp; e^{3t}-e^{-t} \\
+        e^{3t}-e^{-t} &amp; e^{3t}+e^{-t} \\
+      \end{array}
+    \right].\]</span></p></li>
+</ol>
+</div></details></li>
+<li><p>Matlab question:</p>
+<p>Use Matlab to compute the exponentials of the matrices given in the previous question for <span class="math inline">\(t=1\)</span>. Check your formulas from question 8 match.</p>
+<pre><code>&gt;&gt; A = [ 1 2 ; 2 1 ];
+&gt;&gt; expm(A)</code></pre>
+<p>Note: please use <code>expm</code>, not <code>exp</code>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<pre><code>&gt;&gt; expm([ 2 0 ; 0 -3 ])
+ans =
+    7.3891         0
+         0    0.0498</code></pre>
+<p>Check:</p>
+<pre><code>&gt;&gt; [exp(2), 0 ; 0, exp(-3)]                                                         
+ans =
+    7.3891         0
+         0    0.0498</code></pre>
+<pre><code>&gt;&gt; expm([ 1 2 ; 2 1 ]) 
+ans =
+   10.2267    9.8588
+    9.8588   10.2267</code></pre>
+<p>Check:</p>
+<pre><code>&gt;&gt; .5* [exp(3) + exp(-1), exp(3) - exp(-1); exp(3) - exp(-1), exp(3) + exp(-1) ]
+ans =
+   10.2267    9.8588
+    9.8588   10.2267</code></pre>
+</div></details></li>
+<li><p>Matlab question.</p>
+<p>Use Matlab to compute the eigenvalues and eigenvectors for <span class="math inline">\(\mathbf{A}\)</span> given in question 5. Check you obtain the same as your pencil and paper calculations.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<pre><code>&gt;&gt; [V,D] = eig([1 0 2; 0 -1 -2; 2 -2 0])
+V =
+   -0.3333    0.6667   -0.6667
+    0.6667    0.6667    0.3333
+    0.6667   -0.3333   -0.6667
+D =
+   -3.0000         0         0
+         0   -0.0000         0
+         0         0    3.0000</code></pre>
+<p>Excellent.</p>
+</div></details></li>
+<li><p>(Bonus question, 1 point)</p>
+<p>Based on venom levels, which Australian organism should ophidiophobics be most afraid of?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Those fearing snakes should steer clear of the Inland Taipan.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../08/">&larr; Level 8</a><a href="../10/">Level 10 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

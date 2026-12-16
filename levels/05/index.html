@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 5: Pac-Man &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pacman-1-300x.png" alt="Pencil sketch of Pacman"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pacman-2-300x.png" alt="Pencil sketch of Pacman"></div><h1>Level 5: Pac-Man (1980)</h1><p class="lede">Week 6</p><p><b>Episodes:</b> <a href="../../episodes/08a/">8a</a>, <a href="../../episodes/08b/">8b</a>, <a href="../../episodes/08c/">8c</a>, <a href="../../episodes/09a/">9a</a>, <a href="../../episodes/09b/">9b</a>, <a href="../../episodes/09c/">9c</a>, <a href="../../episodes/09d/">9d</a>, <a href="../../episodes/09e/">9e</a>, <a href="../../episodes/09f/">9f</a>, <a href="../../episodes/09g/">9g</a>, <a href="../../episodes/10a/">10a</a>, <a href="../../episodes/11a/">11a</a>, <a href="../../episodes/11b/">11b</a>, <a href="../../episodes/11c/">11c</a>, <a href="../../episodes/11d/">11d</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<li><p>For each of the following reduced row echelon forms of some original matrices, write down the following: <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, <span class="math inline">\(r\)</span>, the dimension of nullspace, and the dimension of column space, and the number of possible solutions (0, 1, or <span class="math inline">\(\infty\)</span>) depending on <span class="math inline">\(\vec{b}\)</span>: <span class="math display">\[\mbox{\textbf{(a)}}
+\
+\mathbf{R}_{\mathbf{A}} =
+\left[
+\begin{array}{ccc}
+  1 &amp; 0 &amp; 0 \\
+  0 &amp; 1 &amp; 0 \\
+  0 &amp; 0 &amp; 1 \\
+\end{array}
+\right],
+\
+\mbox{\textbf{(b)}}
+\
+\mathbf{R}_{\mathbf{A}} =
+\left[
+\begin{array}{ccccc}
+  1 &amp; -2 &amp; 0 &amp; 3 &amp; -1 \\
+  0 &amp; 0 &amp; 1  &amp; 4 &amp;  2 \\
+  0 &amp; 0 &amp; 0  &amp; 0 &amp; 0  \\
+\end{array}
+\right],\]</span> <span class="math display">\[\mbox{\textbf{(c)}}
+\
+\mathbf{R}_{\mathbf{A}} =
+\left[
+\begin{array}{ccccc}
+  1 &amp; -2 &amp; 0 &amp; 3 &amp; 0 \\
+  0 &amp; 0 &amp; 1  &amp; 4 &amp; 0 \\
+  0 &amp; 0 &amp; 0  &amp; 0 &amp; 1  \\
+\end{array}
+\right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> <span class="math inline">\(m=3\)</span>, <span class="math inline">\(n=3\)</span>, <span class="math inline">\(r=3\)</span>, dim <span class="math inline">\(N(\mathbf{R}_{\mathbf{A}})=n-r=0\)</span>, dim <span class="math inline">\(C(\mathbf{R}_{\mathbf{A}})=r=3\)</span>. One unique solution for all <span class="math inline">\(\vec{b}\)</span>. Any invertible 3<span class="math inline">\(\times\)</span>3 matrix <span class="math inline">\(A\)</span> reduces to this <span class="math inline">\(\mathbf{R}_{\mathbf{A}}=I\)</span></p>
+<p><strong>(b)</strong> <span class="math inline">\(m=3\)</span>, <span class="math inline">\(n=5\)</span>, <span class="math inline">\(r=2\)</span>, dim <span class="math inline">\(N(\mathbf{R}_{\mathbf{A}})=n-r=3\)</span>, dim <span class="math inline">\(C(\mathbf{R}_{\mathbf{A}})=r=2\)</span>. Either 0 or <span class="math inline">\(\infty\)</span>ly many solutions are possible since <span class="math inline">\(C(\mathbf{R}_{\mathbf{A}})\)</span> does not fill all of <span class="math inline">\(R^m=R^3\)</span> and the nullspace is nontrivial having dimension 2.</p>
+<p><strong>(c)</strong> <span class="math inline">\(m=3\)</span>, <span class="math inline">\(n=5\)</span>, <span class="math inline">\(r=3\)</span>, dim <span class="math inline">\(N(\mathbf{R}_{\mathbf{A}})=n-r=2\)</span>, dim <span class="math inline">\(C(\mathbf{R}_{\mathbf{A}})=r=3\)</span>. Infinitely many solutions always exist since <span class="math inline">\(C(\mathbf{R}_{\mathbf{A}})\)</span> fills <span class="math inline">\(R^m=R^3\)</span> and the nullspace is nontrivial having dimension 2.</p>
+</div></details></li>
+<li><p>Consider a matrix <span class="math inline">\(A\)</span> which is given by the outer product <span class="math inline">\(A = \vec{u} \vec{v}^{\rm T}\)</span> where <span class="math display">\[\vec{u} =
+  \left[
+    \begin{array}{c}
+      1  \\
+      2  \\
+      3  \\
+    \end{array}
+  \right]
+  \mbox{\ and\ }
+  \vec{v} = 
+  \left[
+    \begin{array}{c}
+      2 \\
+      -4  \\
+      8  \\
+    \end{array}
+  \right].\]</span></p>
+<ol>
+<li><p>Find <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, the rank <span class="math inline">\(r\)</span> for <span class="math inline">\(A\)</span>.</p></li>
+<li><p>Find column space <span class="math inline">\(C(A)\)</span> and a basis for <span class="math inline">\(C(A)\)</span>.</p></li>
+<li><p>Find nullspace <span class="math inline">\(N(A)\)</span> and a basis for <span class="math inline">\(N(A)\)</span>.</p></li>
+</ol>
+<p>(Note: this kind of matrix built from an outer product appears everywhere in real world problems; we’ll see more of them later in the semester; you may need to lie down for a while to digest this thrilling detail about your future.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><span class="math inline">\(m = 3\)</span>, <span class="math inline">\(n=3\)</span>, and <span class="math inline">\(r=1\)</span>. Row reduction gives <span class="math display">\[\mathbf{R}_{\mathbf{A}} = 
+      \left[
+        \begin{array}{ccc}
+          1 &amp; -2 &amp; 4 \\
+          0 &amp; 0 &amp; 0 \\
+          0 &amp; 0 &amp; 0 \\
+        \end{array}
+      \right].\]</span></p></li>
+<li><p><span class="math display">\[C(A) 
+      = 
+      \left\{
+        \vec{x} \in R^3 
+        \
+        \left|
+        \
+        \vec{x} = c
+        \left[
+        \begin{array}{c}
+          1 \\
+          2 \\
+          3 \\
+        \end{array}
+      \right]
+        \mbox{\ where\ } c \in R
+        \right.
+      \right\}.\]</span> An excellent basis is <span class="math display">\[\left\{
+        \left[
+        \begin{array}{c}
+          1 \\
+          2 \\
+          3 \\
+        \end{array}
+      \right]
+      \right\}.\]</span></p></li>
+<li><p><span class="math display">\[N(A) 
+      = 
+      \left\{
+        \vec{x} \in R^3 
+        \
+        \left|
+        \
+        \vec{x} 
+        = 
+        c_1
+        \left[
+        \begin{array}{c}
+          2 \\
+          1 \\
+          0 \\
+        \end{array}
+      \right]
+      +
+        c_2
+        \left[
+        \begin{array}{c}
+          -4 \\
+          0 \\
+          1 \\
+        \end{array}
+      \right]
+        \mbox{\ where\ } c_1, c_2 \in R
+        \right.
+      \right\}.\]</span> Basis: <span class="math display">\[\left\{
+        \left[
+        \begin{array}{c}
+          2 \\
+          1 \\
+          0 \\
+        \end{array}
+      \right],
+      \left[
+        \begin{array}{c}
+          -4 \\
+          0 \\
+          1 \\
+        \end{array}
+      \right]
+      \right\}.\]</span></p></li>
+</ol>
+</div></details></li>
+<li><p>Give all possible forms of <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>, if any exist, for all matrices satisfying the following conditions (use apples, campfires, whatever you like, for any unknowns).</p>
+<ol>
+<li><p>Rank = 4, dimension of nullspace = 0, <span class="math inline">\(m = 4\)</span>.</p></li>
+<li><p>Dimension of column space = 5, <span class="math inline">\(n=5\)</span>, <span class="math inline">\(m = 4\)</span>.</p></li>
+<li><p>Rank = 2, dimension of nullspace = 2, <span class="math inline">\(m = 3\)</span>.</p></li>
+</ol>
+<p>Please assume that the first column is always a pivot column.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><span class="math display">\[\left[
+        \begin{array}{cccc}
+          1 &amp; 0 &amp; 0 &amp; 0 \\
+          0 &amp; 1 &amp; 0 &amp; 0 \\
+          0 &amp; 0 &amp; 1 &amp; 0 \\
+          0 &amp; 0 &amp; 0 &amp; 1 \\
+        \end{array}
+      \right],\]</span></p></li>
+<li><p>El toastero: Since the dimension of column space is <span class="math inline">\(r=5\)</span>, we have <span class="math inline">\(r&gt;m\)</span> and we just can’t do this.</p></li>
+<li><p>Three possibilities: <span class="math display">\[\left[
+        \begin{array}{cccc}
+          1 &amp; 0 &amp; \mbox{♈} &amp; \mbox{♎} \\
+          0 &amp; 1 &amp; \mbox{♌}   &amp; \mbox{♋} \\
+          0 &amp; 0 &amp; 0 &amp; 0 \\
+        \end{array}
+      \right],\]</span> <span class="math display">\[\left[
+        \begin{array}{cccc}
+          1 &amp; \mbox{♇} &amp; 0 &amp; \mbox{♅} \\
+          0 &amp; 0 &amp; 1 &amp; \mbox{♄} \\
+          0 &amp; 0 &amp; 0 &amp; 0 \\
+        \end{array}
+      \right],\]</span> and <span class="math display">\[\left[
+        \begin{array}{cccc}
+          1 &amp; \mbox{🚲} &amp; \mbox{☕} &amp; 0 \\
+          0 &amp; 0 &amp; 0 &amp; 1 \\
+          0 &amp; 0 &amp; 0 &amp; 0 \\
+        \end{array}
+      \right].\]</span></p></li>
+</ol>
+</div></details></li>
+<li><p><strong>(a)</strong> What is the row reduced form <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> of a 3 by 4 matrix <span class="math inline">\(A\)</span> which has -1 in every entry?</p>
+<p><strong>(b)</strong> What are the dimensions of <span class="math inline">\(A\)</span>’s column space and nullspace?</p>
+<p><strong>(c)</strong> Write down a basis for column space.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> We have <span class="math display">\[A =
+  \left[
+    \begin{array}{cccc}
+      -1 &amp; -1 &amp; -1 &amp; -1 \\
+      -1 &amp; -1 &amp; -1 &amp; -1 \\
+      -1 &amp; -1 &amp; -1 &amp; -1 \\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{row 2}&#39;\\ \scriptsize\text{= row 2 $-$}\\ \scriptsize\text{1 row 1}\end{array}\;
+  \left[
+    \begin{array}{cccc}
+      -1 &amp; -1 &amp; -1 &amp; -1 \\
+      0 &amp; 0 &amp; 0 &amp; 0 \\
+      -1 &amp; -1 &amp; -1 &amp; -1 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 3}&#39;\\ \scriptsize\text{= row 3 $-$}\\ \scriptsize\text{1 row 1}\end{array}\;
+  \left[
+    \begin{array}{cccc}
+      -1 &amp; -1 &amp; -1 &amp; -1 \\
+      0 &amp; 0 &amp; 0 &amp; 0 \\
+      0 &amp; 0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;=\text{row 1/-1}\end{array}\;
+  \left[
+    \begin{array}{cccc}
+      1 &amp; 1 &amp; 1 &amp; 1 \\
+      0 &amp; 0 &amp; 0 &amp; 0 \\
+      0 &amp; 0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right]\]</span></p>
+<p><strong>(b)</strong> dim <span class="math inline">\(C(A) = r = 1\)</span> and dim <span class="math inline">\(N(A) = n-r = 4-1 =3\)</span>.</p>
+<p><strong>(c)</strong> From <span class="math inline">\(A\)</span>, we have a basis for <span class="math inline">\(C(A)\)</span> is simply <span class="math inline">\(\left\{
+  \left[
+  \begin{array}{c}
+    1 \\
+    1 \\
+    1 \\
+  \end{array}
+  \right]
+  \right\}
+  .\)</span> (Any multiple of this vector would work.)</p>
+</div></details></li>
+<li><p>If <span class="math inline">\(\vec{w}_1\)</span>, <span class="math inline">\(\vec{w}_2\)</span>, and <span class="math inline">\(\vec{w}_3\)</span> are independent vectors, show that the differences <span class="math inline">\(\vec{v}_1 = \vec{w}_2 - \vec{w}_3\)</span>, <span class="math inline">\(\vec{v}_2 = \vec{w}_1 - \vec{w}_3\)</span>, and <span class="math inline">\(\vec{v}_3 = \vec{w}_1 - \vec{w}_2\)</span> are dependent. Do this by finding a combination of the <span class="math inline">\(\vec{v}\)</span>’s that gives <span class="math inline">\(\vec{0}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>By inspection, one can see that <span class="math display">\[\vec{v}_1 - \vec{v}_2 + \vec{v}_3
+  = (\vec{w}_2 - \vec{w}_3) - (\vec{w}_1 - \vec{w}_3) -(\vec{w}_1 - \vec{w}_2)\]</span> <span class="math display">\[= \vec{w}_2 - \vec{w}_3  - \vec{w}_1 + \vec{w}_3 -\vec{w}_1 + \vec{w}_2 = \vec{0}.\]</span> (Note that it doesn’t matter if the <span class="math inline">\(\vec{w}_i\)</span> are independent or not.)</p>
+<p>But here’s a truly pleasing way to solve this problem. As we’ve seen, independence of a set of vectors is all about the nullspace of the matrix comprising these vectors being just <span class="math inline">\(\{ \vec{0} \}\)</span>. So we need to find the nullspace of the matrix <span class="math display">\[\left[
+  \begin{array}{ccc}
+    | &amp; | &amp; | \\
+    \vec{v}_1 &amp; \vec{v}_2 &amp; \vec{v}_3 \\
+    | &amp; | &amp; | \\
+  \end{array}
+  \right].\]</span> Here’s the trick: since <span class="math inline">\(\vec{v}_1 = \vec{w}_2 - \vec{w}_3\)</span> we can write <span class="math display">\[\vec{v}_1
+  =
+  \left[
+  \begin{array}{ccc}
+    | &amp; | &amp; | \\
+    \vec{w}_1 &amp; \vec{w}_2 &amp; \vec{w}_3 \\
+    | &amp; | &amp; | \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{c}
+    0 \\
+    1 \\
+    -1 \\
+  \end{array}
+  \right].\]</span> This is outstandingly good. We are using the column picture again. Now, we can do this for all of the <span class="math inline">\(\vec{v}\)</span>’s and we end up with the following: <span class="math display">\[\left[
+  \begin{array}{ccc}
+    | &amp; | &amp; | \\
+    \vec{v}_1 &amp; \vec{v}_2 &amp; \vec{v}_3 \\
+    | &amp; | &amp; | \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{ccc}
+    | &amp; | &amp; | \\
+    \vec{w}_1 &amp; \vec{w}_2 &amp; \vec{w}_3 \\
+    | &amp; | &amp; | \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{ccc}
+    0  &amp;  1  &amp;  1 \\
+    1  &amp;  0  &amp; -1 \\
+   -1  &amp; -1  &amp;  0 \\
+  \end{array}
+  \right].\]</span> Now to find whether or not the <span class="math inline">\(V\)</span> matrix has a nullspace, we need to look to the right hand side. If we can show that the ‘combining’ matrix <span class="math inline">\(C =
+  \left[
+  \begin{array}{ccc}
+    0  &amp;  1  &amp;  1 \\
+    1  &amp;  0  &amp; -1 \\
+   -1  &amp; -1  &amp;  0 \\
+  \end{array}
+  \right]\)</span> has a non-trivial nullspace, then the same must be true for <span class="math inline">\(V\)</span>. Convince yourself. Also: because the matrix <span class="math inline">\(W\)</span> has full rank (since the <span class="math inline">\(\vec{w}\)</span>’s are independent), we can say even more: the nullspace of <span class="math inline">\(V\)</span> is equal to that of <span class="math inline">\(C\)</span>.</p>
+<p>Straightforward row reduction on <span class="math inline">\(C\)</span> gives us <span class="math display">\[\mathbf{R}_{\mathbf{A}} = 
+  \left[
+  \begin{array}{ccc}
+    1  &amp;  0  &amp; -1 \\
+    0  &amp;  1  &amp;  1 \\
+    0  &amp; 0  &amp;  0 \\
+  \end{array}
+  \right].\]</span> (Note that we swapped rows 1 and 2 in <span class="math inline">\(C\)</span> first to get a healthy pivot in the first entry.) So we see that <span class="math inline">\(C\)</span> has rank <span class="math inline">\(r=2\)</span> and therefore the nullspace of <span class="math inline">\(C\)</span> and <span class="math inline">\(V\)</span> is of dimension 1.</p>
+<p>It doesn’t get any better than this. (Okay, it does.)</p>
+</div></details></li>
+<li><p>Determine whether or not these vectors are independent or dependent: <span class="math inline">\(\vec{v}_1 = \left[\begin{array}{c}1 \\3 \\ 2\end{array}\right]\)</span>, <span class="math inline">\(\vec{v}_2 = \left[\begin{array}{c}2 \\ 1 \\ -3\end{array}\right]\)</span>, and <span class="math inline">\(\vec{v}_3 = \left[\begin{array}{c}-3 \\ 1 \\ 1\end{array}\right]\)</span>.</p>
+<p>(Hint: you can test for dependence by placing vectors as rows in a matrix and performing row reduction. Or you can determine if a matrix with these vectors as its columns has a non-trivial nullspace or not.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Put these vectors together to form a matrix <span class="math inline">\(A\)</span> and then find the row reduced form <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>: <span class="math display">\[A = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 3 &amp; 2 \\
+      2 &amp; 1 &amp; -3 \\
+      -3 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{row 2}&#39;\\ \scriptsize\text{= row 2 $-$}\\ \scriptsize\text{2 row 1}\end{array}\;
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 3 &amp; 2 \\
+      0 &amp; -5 &amp; -7 \\
+      -3 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 3}&#39;\\ \scriptsize\text{= row 3 $-$}\\ \scriptsize\text{-3 row 1}\end{array}\;
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 3 &amp; 2 \\
+      0 &amp; -5 &amp; -7 \\
+      0 &amp; 10 &amp; 7 \\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{row 3}&#39;\\ \scriptsize\text{= row 3 $-$}\\ \scriptsize\text{-2 row 2}\end{array}\;
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 3 &amp; 2 \\
+      0 &amp; -5 &amp; -7 \\
+      0 &amp; 0 &amp; -7 \\
+    \end{array}
+  \right].\]</span> So we see all three pivots are <span class="math inline">\(\ne 0\)</span> and these vectors must be independent. And because there are three vectors, they must span (and hence be basis for) <span class="math inline">\(R^3\)</span>.</p>
+</div></details></li>
+<li><p>Suppose <span class="math inline">\(\vec{v}_1\)</span>, <span class="math inline">\(\vec{v}_2\)</span>, <span class="math inline">\(\vec{v}_3\)</span>, and <span class="math inline">\(\vec{v}_4\)</span> are vectors in <span class="math inline">\(R^3\)</span>. Complete the following sentences:</p>
+<p><strong>(a)</strong> These four vectors are dependent because <u></u>.</p>
+<p><strong>(b)</strong> The two vectors <span class="math inline">\(\vec{v}_1\)</span> and <span class="math inline">\(\vec{v}_2\)</span> will be dependent if <u></u>.</p>
+<p><strong>(c)</strong> The vectors <span class="math inline">\(\vec{v}_1\)</span> and <span class="math inline">\([\ 0\ 0\ 0\ ]^{T}\)</span> are dependent because <u></u>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> These four vectors are dependent because we can have at most three independent vectors in <span class="math inline">\(R^3\)</span>. At least one of these vectors can be expressed as a linear combination of the others. The extreme would be all the vectors are the same.</p>
+<p><strong>(b)</strong> The two vectors <span class="math inline">\(\vec{v}_1\)</span> and <span class="math inline">\(\vec{v}_2\)</span> will be dependent if they are multiples of each other.</p>
+<p><strong>(c)</strong> The vectors <span class="math inline">\(\vec{v}_1\)</span> and (0,0,0) are dependent because <span class="math inline">\(0 \times \vec{v}_1 = \vec{0}\)</span>. We can write the zero vector as the 0 multiple of any vector. This is a peculiar dependence but it is a valid one.</p>
+</div></details></li>
+<li><p>True or false (please give a reason if true and a counter example if false):</p>
+<p><strong>(a)</strong> The columns of a matrix are a basis for the column space.</p>
+<p><strong>(b)</strong> If a matrix contains a column that is all zeros, the columns are dependent.</p>
+<p><strong>(c)</strong> If the columns of a matrix are dependent, so are the rows.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> False! Consider <span class="math inline">\(\left[
+    \begin{array}{cc}
+      1 &amp; 3 \\
+      2 &amp; 6 \\
+    \end{array}
+  \right]\)</span>. The column space is one dimensional so we need only one basis vector. The correct thing to say is that the column vectors span the column space of <span class="math inline">\(A\)</span> and and will only be a basis if there are <span class="math inline">\(r\)</span> of them.</p>
+<p><strong>(b)</strong> True! We can add any non-zero multiple of the zero column to zero multiples of the other columns to produce the <span class="math inline">\(\vec{0}\)</span> vector. Linear independence requires that all our multiples must be 0 to do this.</p>
+<p><strong>(c)</strong> False! Here’s a simple example: <span class="math inline">\(\left[
+    \begin{array}{cc}
+      1 &amp; 3 \\
+    \end{array}
+  \right]\)</span>. The columns are dependent and <span class="math inline">\(r=1\)</span>. But there is only one row. If the matrix was square, then the answer would be yes because the number of independent rows = the number of pivot columns = <span class="math inline">\(r\)</span>.</p>
+</div></details></li>
+<li><p>Matlab question:</p>
+<p>Taking <span class="math display">\[A 
+  = 
+  \left[
+    \begin{array}{ccc}
+      1  &amp;   2  &amp;   3 \\
+      2  &amp;   3  &amp;   4 \\
+      3  &amp;   4  &amp;   5 \\
+      4  &amp;   5  &amp;   6 \\
+    \end{array}
+  \right]\]</span> use Matlab’s rref command to find the following reduced row echelon forms:</p>
+<ol>
+<li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>,</p></li>
+<li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A} \mathbf{A}^{\textrm{T}}}\)</span>,</p></li>
+<li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A}^{\textrm{T}} \mathbf{A}}\)</span>,</p></li>
+</ol>
+<p>and write down <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, and rank <span class="math inline">\(r\)</span> for all three.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><span class="math inline">\(\mathbf{A}\)</span>: <span class="math inline">\(m=4\)</span>, <span class="math inline">\(n=3\)</span>, <span class="math inline">\(r=2\)</span>, and <span class="math inline">\(\mathbf{R}_{\mathbf{A}}
+      = 
+      \left[
+        \begin{array}{ccc}
+          1  &amp;   0  &amp;  -1 \\
+          0  &amp;   1  &amp;   2 \\
+          0  &amp;   0  &amp;   0 \\
+          0  &amp;   0  &amp;   0 \\
+        \end{array}
+      \right].\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{A} \mathbf{A}^{\textrm{T}}\)</span>: <span class="math inline">\(m=4\)</span>, <span class="math inline">\(n=4\)</span>, <span class="math inline">\(r=2\)</span>, and <span class="math inline">\(\mathbf{R}_{\mathbf{A} \mathbf{A}^{\textrm{T}}}
+      = 
+      \left[
+        \begin{array}{cccc}
+          1  &amp;   0  &amp;  -1 &amp;  -2 \\
+          0  &amp;   1  &amp;   2 &amp;   3 \\
+          0  &amp;   0  &amp;   0 &amp;   0 \\
+          0  &amp;   0  &amp;   0 &amp;   0 \\
+        \end{array}
+      \right].\)</span></p></li>
+<li><p><span class="math inline">\(\mathbf{A}^{\textrm{T}} \mathbf{A}\)</span>: <span class="math inline">\(m=3\)</span>, <span class="math inline">\(n=3\)</span>, <span class="math inline">\(r=2\)</span>, and <span class="math inline">\(\mathbf{R}_{\mathbf{A}^{\textrm{T}} \mathbf{A}}
+      = 
+      \left[
+        \begin{array}{ccc}
+          1  &amp;   0  &amp;  -1 \\
+          0  &amp;   1  &amp;   2 \\
+          0  &amp;   0  &amp;   0 \\
+        \end{array}
+      \right].\)</span></p></li>
+</ol>
+</div></details></li>
+<li><p>Matlab question:</p>
+<p>Consider the <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> family of matrices <span class="math inline">\(A(k;n)\)</span> where <span class="math inline">\(a_{ij} = (i-j)^k\)</span>, and <span class="math inline">\(k\)</span> is an integer.</p>
+<p>These matrices are a special kind of weight matrix where the entries increase in magnitude as a function of “distance” from the main diagonal.</p>
+<p>Using Matlab’s command “rank”, and some experimentation for small <span class="math inline">\(k\)</span> and <span class="math inline">\(n\)</span>, determine how the rank of <span class="math inline">\(A(k;n)\)</span> for general <span class="math inline">\(k\)</span> and <span class="math inline">\(n\)</span>.</p>
+<p>Here’s a small function for generating <span class="math inline">\(A(k;n)\)</span>. Create an empty file called weightmatrix.m and dump this text in:</p>
+<pre><code>------------------------------------------------
+function A = weightmatrix(k,n)
+
+A = (ones(n,1)*(0:n-1) - (0:n-1)&#39;*ones(1,n)).^k;
+------------------------------------------------</code></pre>
+<p>See if you can figure out how the above line of code works. The insides contain two outer products. What do they make?</p>
+<p>Show an example weight matrix with <span class="math inline">\(k=3\)</span> and <span class="math inline">\(n=5\)</span>:</p>
+<pre><code>&gt;&gt; weightmatrix(3,5)</code></pre>
+<p>Find its rank:</p>
+<pre><code>&gt;&gt; rank(weightmatrix(3,5))</code></pre>
+<p>Now play around.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Independent of <span class="math inline">\(n\)</span>, the rank of <span class="math inline">\(A(k;n)\)</span> is <span class="math inline">\(r = k+1\)</span>.</p>
+<p>This is kind of crazy.</p>
+</div></details></li>
+<li><p>Bonus time (1 point):</p>
+<p>What is the lyrebird extremely good at doing?</p>
+<p>See if you can find the David Attenborough BBC video online.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Mimicry. They can faithfully reproduce all sorts of sounds including machine noises such as camera clicks and that of a chainsaw. See the wikipedia article for a general description and do find the Attenborough video if you haven’t already.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../04/">&larr; Level 4</a><a href="../06/">Level 6 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 4: Asteroids &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-asteroids-1-300x.png" alt="Pencil sketch of Asteroids"><img class="sketch" loading="lazy" src="../../sketches/level-logos-asteroids-2-300x.png" alt="Pencil sketch of Asteroids"></div><h1>Level 4: Asteroids (1979)</h1><p class="lede">Week 5</p><p><b>Episodes:</b> <a href="../../episodes/08a/">8a</a>, <a href="../../episodes/08b/">8b</a>, <a href="../../episodes/08c/">8c</a>, <a href="../../episodes/09a/">9a</a>, <a href="../../episodes/09b/">9b</a>, <a href="../../episodes/09c/">9c</a>, <a href="../../episodes/09d/">9d</a>, <a href="../../episodes/09e/">9e</a>, <a href="../../episodes/09f/">9f</a>, <a href="../../episodes/09g/">9g</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<li><p>(Based on Q. 5, Section 3.1)</p>
+<p>Find the condition(s) on <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span>, and <span class="math inline">\(b_3\)</span> for <span class="math inline">\(\vec{b}\)</span> to belong to <span class="math inline">\(C(\mathbf{A})\)</span>, the column space of the matrix <span class="math inline">\(\mathbf{A}\)</span>, and write down <span class="math inline">\(C(\mathbf{A})\)</span>: <span class="math display">\[\mathbf{A}=\left[
+\begin{array}{ccc}
+  1 &amp; 2 &amp; -2 \\
+  2 &amp; 5 &amp; -4 \\
+  3 &amp; 7 &amp; -6 \\
+\end{array}
+\right].\]</span></p>
+<p>In doing so, find <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>, the reduced row echelon form of <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Set up the augmented matrix <span class="math inline">\([\ \mathbf{A}\ | \ \vec{b} \ ]\)</span> and carry out row operations until we reach <span class="math inline">\([\ \mathbf{R}_{\mathbf{A}} \ | \ \vec{d} \ ]\)</span>. <span class="math display">\[\left[
+\begin{array}{c|c}
+\mathbf{A}&amp; \vec{b} \\
+\end{array}
+\right]
+=\left[
+\begin{array}{ccc|c}
+  1 &amp; 2 &amp; -2 &amp; b_1 \\
+  2 &amp; 5 &amp; -4 &amp; b_2 \\
+  3 &amp; 7 &amp; -6 &amp; b_3 \\
+\end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 2}&#39;\\ \scriptsize\text{= row 2 $-$}\\ \scriptsize\text{2 row 1}\end{array}\;
+\left[
+\begin{array}{ccc|c}
+  1 &amp; 2 &amp; -2 &amp; b_1 \\
+  0 &amp; 1 &amp; 0 &amp; b_2 - 2 b_1\\
+  3 &amp; 7 &amp; -6 &amp; b_3 \\
+\end{array}
+\right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 3}&#39;\\ \scriptsize\text{= row 3 $-$}\\ \scriptsize\text{4 row 1}\end{array}\;
+\left[
+\begin{array}{ccc|c}
+  1 &amp; 2 &amp; -2 &amp; b_1 \\
+  0 &amp; 1 &amp; 0 &amp; b_2 - 2 b_1\\
+  0 &amp; 1 &amp; 0 &amp; b_3 - 3 b_1 \\
+\end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 3}&#39;\\ \scriptsize\text{= row 3 $-$}\\ \scriptsize\text{1 row 2}\end{array}\;
+\left[
+\begin{array}{ccc|c}
+  1 &amp; 2 &amp; -2 &amp; b_1 \\
+  0 &amp; 1 &amp; 0 &amp; b_2 - 2 b_1\\
+  0 &amp; 0 &amp; 0 &amp; b_3 -b_2 - b_1 \\
+\end{array}
+\right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;\\ \scriptsize\text{= row 1 $-$}\\ \scriptsize\text{2 row 2}\end{array}\;
+\left[
+\begin{array}{ccc|c}
+  1 &amp; 0 &amp; -2 &amp; 5b_1 - 2b_2 \\
+  0 &amp; 1 &amp; 0 &amp; b_2 - 2 b_1\\
+  0 &amp; 0 &amp; 0 &amp; b_3 -b_2 - b_1 \\
+\end{array}
+\right]
+=
+\left[
+\begin{array}{c|c}
+\mathbf{R}_{\mathbf{A}} &amp; \vec{d} \\
+\end{array}
+\right]\]</span> where <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> is the reduced row echelon form of <span class="math inline">\(\mathbf{A}\)</span>. We have two (2) pivots (the maximum possible for a <span class="math inline">\(3\times3\)</span> matrix is 3). Normally, we would have to divide through by the pivots but here our pivot are already 1.</p>
+<p>So, for this system to be solvable, we need the third entries of <span class="math inline">\(\vec{d}\)</span> to be <span class="math inline">\(0\)</span> meaning <span class="math inline">\(b_3 - b_2 - b_1 = 0\)</span>.</p>
+<p>With one equations in three unknowns, we can express one of the entries of <span class="math inline">\(\vec{b}\)</span> in terms of the other two. Let’s choose <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_2\)</span> to be the independent variables. Then from the equation above, <span class="math inline">\(b_3 = b_1 + b_2\)</span>.</p>
+<p>We therefore have: <span class="math display">\[\vec{b}
+=
+\left[
+\begin{array}{c}
+  b_1 \\
+  b_2 \\
+  b_3 \\
+\end{array}
+\right]
+= 
+\left[
+\begin{array}{c}
+  b_1 \\
+  b_2 \\
+  b_1 + b_2 \\
+\end{array}
+\right]
+= 
+b_1
+\left[
+\begin{array}{c}
+  1 \\
+  0 \\
+  1 \\
+\end{array}
+\right]
++
+b_2
+\left[
+\begin{array}{c}
+  0 \\
+  1 \\
+  1 \\
+\end{array}
+\right],\]</span> where <span class="math inline">\(b_1, b_2 \in R\)</span> (the real numbers).</p>
+<p>Finally, and more formally, we may say that the column space of <span class="math inline">\(\mathbf{A}\)</span> is given by <span class="math display">\[C(\mathbf{A})
+= 
+\left\{
+    \vec{b} \in R^3 
+    \ | \
+    \vec{b} = 
+    b_1
+    \left[
+      \begin{array}{c}
+        1 \\
+        0 \\
+        1 \\
+      \end{array}
+    \right]
+    +
+    b_2
+    \left[
+      \begin{array}{c}
+        0 \\
+        1 \\
+        1 \\
+      \end{array}
+    \right],
+\ b_1, b_2 \in R
+\right\}.\]</span></p>
+</div></details></li>
+<li><p>Given the same <span class="math inline">\(\mathbf{A}\)</span> as in the preceding question:<br />
+<strong>(a)</strong> What are the pivot variable(s) and the free variable(s) for this particular <span class="math inline">\(\mathbf{A}\)</span>?</p>
+<p><strong>(b)</strong> Find a description of the nullspace, <span class="math inline">\(N(\mathbf{A})\)</span>.</p>
+<p><strong>(c)</strong> What are <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, and the rank <span class="math inline">\(r\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> We have two pivot variables (<span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>) and one free variable (<span class="math inline">\(x_3\)</span>).</p>
+<p><strong>(b)</strong> First step: note that <span class="math inline">\(\vec{d}=\vec{0}\)</span> since <span class="math inline">\(\vec{b}=\vec{0}\)</span>. Next, express the pivot variables <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> in terms of the free variable <span class="math inline">\(x_3\)</span>: <span class="math display">\[x_1 = 2x_3 \ \mbox{and} \ x_2 = 0\times x_3 = 0.\]</span></p>
+<p>Our solution is thus: <span class="math display">\[\vec{b}
+=
+\left[
+\begin{array}{c}
+  x_1 \\
+  x_2 \\
+  x_3 \\
+\end{array}
+\right]
+= 
+\left[
+\begin{array}{c}
+  2x_3 \\
+  0 \\
+  x_3 \\
+\end{array}
+\right]
+= 
+x_3
+\left[
+\begin{array}{c}
+  2 \\
+  0 \\
+  1 \\
+\end{array}
+\right]\]</span> where <span class="math inline">\(x_3 \in R\)</span>.</p>
+<p><strong>(c)</strong> <span class="math inline">\(m=3\)</span>, <span class="math inline">\(n=3\)</span>, and <span class="math inline">\(r=2\)</span>.</p>
+</div></details></li>
+<li><p>Consider a system <span class="math inline">\([ \ \mathbf{A}\ |\ \vec{b} \ ]\)</span> which reduces to <span class="math display">\[[ \ \mathbf{R}_{\mathbf{A}} \ | \ \vec{d} \ ]
+  =
+  \left[
+    \begin{array}{cccc|c}
+      1 &amp; 0 &amp; 2 &amp; 3 &amp; 4 \\
+      0 &amp; 1 &amp; -2 &amp; 5 &amp; -1 \\
+      0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right].\]</span></p>
+<p><strong>(a)</strong> What are <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, and <span class="math inline">\(r\)</span> for this system?</p>
+<p><strong>(b)</strong> What is the general solution <span class="math inline">\(\vec{x} = \vec{x}_p + \vec{x}_h\)</span>? Which part of the solution belongs in the nullspace of <span class="math inline">\(\mathbf{A}\)</span>?</p>
+<p><strong>(c)</strong> For this <span class="math inline">\(\mathbf{A}\)</span>, how many solutions are possible depending on <span class="math inline">\(\vec{b}\)</span>: 0, 1, and/or <span class="math inline">\(\infty\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> <span class="math inline">\(m=3\)</span>, <span class="math inline">\(n=4\)</span>, and <span class="math inline">\(r=2\)</span> (again, <span class="math inline">\(r\)</span> = the rank of <span class="math inline">\(\mathbf{A}\)</span> and is equal to the number of pivot columns).</p>
+<p><strong>(b)</strong> For the general solution, write out the system in standard equations and express each pivot variable in terms of free variables. (Note that each pivot variable will depend only on free variables.)</p>
+<p>We have two equations: <span class="math display">\[x_1 + 2x_3 + 3x_4 = 4 \ \mbox{and} \ x_2 - 2x_3 + 5x_4 = -1\]</span> which become <span class="math display">\[x_1 = 4 - 2x_3 - 3x_4 \ \mbox{and} \ x_2 = -1 + 2x_3 - 5x_4.\]</span></p>
+<p>As always, we replace the pivot variables with their expressions in terms of free variables: <span class="math display">\[\vec{x} 
+  =
+  \left[
+    \begin{array}{c}
+      x_1 \\
+      x_2 \\
+      x_3 \\
+      x_4 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      4-2x_3-3x_4 \\
+      -1+2x_3-5x_4 \\
+      x_3 \\
+      x_4 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      4 \\
+      -1 \\
+      0 \\
+      0 \\
+    \end{array}
+  \right]
+  +
+  \left[
+    \begin{array}{c}
+      -2x_3 \\
+      2x_3 \\
+      x_3 \\
+      0 \\
+    \end{array}
+  \right]
+  +
+  \left[
+    \begin{array}{c}
+      -3x_4 \\
+      -5x_4 \\
+      0 \\
+      x_4 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[=
+  \left[
+    \begin{array}{c}
+      4 \\
+      -1 \\
+      0 \\
+      0 \\
+    \end{array}
+  \right]
+  +
+  x_3
+  \left[
+    \begin{array}{c}
+      -2 \\
+      2 \\
+      1 \\
+      0 \\
+    \end{array}
+  \right]
+  +
+  x_4
+  \left[
+    \begin{array}{c}
+      -3 \\
+      -5 \\
+      0 \\
+      1 \\
+    \end{array}
+  \right]
+  \
+  \mbox{where $x_3$ and $x_4$ $\in R$.}\]</span> The particular solution <span class="math inline">\(x_p\)</span> is the fixed vector and the null space (or homogeneous) solution <span class="math inline">\(x_h\)</span> involves the free variables <span class="math inline">\(x_3\)</span> and <span class="math inline">\(x_4\)</span>. So <span class="math display">\[x_p
+  =
+  \left[
+    \begin{array}{c}
+      4 \\
+      -1 \\
+      0 \\
+      0 \\
+    \end{array}
+  \right]
+  \ 
+  \mbox{and}
+  \
+  x_h
+  =
+  x_3
+  \left[
+    \begin{array}{c}
+      -2 \\
+      2 \\
+      1 \\
+      0 \\
+    \end{array}
+  \right]
+  +
+  x_4
+  \left[
+    \begin{array}{c}
+      -3 \\
+      -5 \\
+      0 \\
+      1 \\
+    \end{array}
+  \right],\]</span> where again, <span class="math inline">\(x_3\)</span> and <span class="math inline">\(x_4\)</span> <span class="math inline">\(\in R\)</span>.</p>
+<p><strong>(c)</strong> Now we’re talking about general <span class="math inline">\(\vec{b}\)</span>. Because <span class="math inline">\(\mathbf{A}\)</span>’s column space, <span class="math inline">\(C(\mathbf{A})\)</span>, does not fill up all of <span class="math inline">\(R^3\)</span>, some <span class="math inline">\(\vec{b}\)</span> will not be reachable (<span class="math inline">\(\vec{b} \not\in C(\mathbf{A})\)</span>). So it’s possible we can have 0 solutions.</p>
+<p>If <span class="math inline">\(\vec{b}\)</span> is in the column space we have either 1 or infinitely many solutions. Because the null space of <span class="math inline">\(\mathbf{A}\)</span> is not trivial (not just <span class="math inline">\(\vec{0}\)</span>), there are always infinitely many solutions.</p>
+</div></details></li>
+<li><p>Finding a description of <span class="math inline">\(C(\mathbf{A})\)</span>, the column space of <span class="math inline">\(\mathbf{A}\)</span>, is the same as solving a homogeneous/nullspace problem (<span class="math inline">\(\mathbf{A}\vec{x}=\vec{0}\)</span>).</p>
+<p>Consider the following pre-reduced system: <span class="math display">\[[ \ \mathbf{R}_{\mathbf{A}} \ |\ \vec{d} \ ]
+=
+\left[
+\begin{array}{cccc|c}
+1 &amp; -2 &amp; 4 &amp; -1 &amp; b_1 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; -b_1 + 4b_2  \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; -6b_1 + 25 b_2 + 2 b_3 \\
+\end{array}
+\right].\]</span> Both the last two entries in <span class="math inline">\(\vec{d}\)</span> have to be zero for the system to have a solution.</p>
+<p>Represent the resulting equations as a 2<span class="math inline">\(\times\)</span>3 system <span class="math inline">\(\mathbf{A}\ \vec{b}=0\)</span>. Solve this homogeneous equation to find the column space of <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<p><a href="https://www.youtube.com/watch?v=_K75f8slhTc">Video hint: Some help with this Inception-like problem</a></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We have to solve this system of equations for <span class="math inline">\(\vec{b}\)</span>: <span class="math display">\[b_2 - b_1/4 =0 \ \mbox{and} \  b_3 - b_2/3 - 2b_1 = 0.\]</span> Let’s make things simpler by multiplying through by 4 and 3 to remove the fractions: <span class="math display">\[4b_2 - b_1 =0 \ \mbox{and} \  3b_3 - b_2 - 6b_1 = 0.\]</span> In matrix form: <span class="math display">\[\left[
+    \begin{array}{ccc}
+      -1 &amp; 4 &amp; 0 \\
+      -6 &amp; 25 &amp; 2 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{c}
+      b_1 \\
+      b_2 \\
+      b_3 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      0 \\
+      0 \\
+      0 \\
+    \end{array}
+  \right]\]</span> As always when finding the nullspace, we have to reduce the matrix <span class="math inline">\(\mathbf{A}\)</span> above to find <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>. So: <span class="math display">\[\mathbf{A}= 
+\left[
+  \begin{array}{ccc}
+    -1 &amp; 4 &amp; 0 \\
+    -6 &amp; 25 &amp; 2 \\
+  \end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 2}&#39;\\ \scriptsize\text{= row 2 $-$}\\ \scriptsize\text{6 row 1}\end{array}\;
+\left[
+  \begin{array}{ccc}
+    -1 &amp; 4 &amp; 0 \\
+    0 &amp;  1 &amp; 2 \\
+  \end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;\\ \scriptsize\text{= row 1 $-$}\\ \scriptsize\text{4 row 2}\end{array}\;
+\left[
+  \begin{array}{ccc}
+    -1 &amp; 0 &amp; -8 \\
+    0 &amp; 1 &amp; 2 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[\mbox{  $\leadsto$}
+\mathbf{R}_{\mathbf{A}} = 
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 8 \\
+    0 &amp; 1 &amp; 2 \\
+  \end{array}
+\right]\]</span> From here, we express the two pivot variables (<span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_2\)</span>) in terms of the free variable <span class="math inline">\(b_3\)</span>: <span class="math display">\[b_1 = -8b_3 \ \mbox{and} \ b_2 = -2b_3.\]</span> The solution is then <span class="math display">\[\vec{b}
+=
+\left[
+\begin{array}{c}
+  b_1 \\
+  b_2 \\
+  b_3 \\
+\end{array}
+\right]
+=
+\left[
+\begin{array}{c}
+  -8b_3 \\
+  -2b_3 \\
+  b_3 \\
+\end{array}
+\right]
+=b_3
+\left[
+\begin{array}{c}
+  -8 \\
+  -2 \\
+  1
+\end{array}
+\right]\]</span> where <span class="math inline">\(b_3 \in R\)</span>. Phew.</p>
+</div></details></li>
+<li><p>(Q 23, 3.2)</p>
+<p><strong>(a)</strong> Construct a matrix whose column space contains <span class="math inline">\(\left[\begin{array}{c}1 \\1 \\ 5\end{array}\right]\)</span> and <span class="math inline">\(\left[\begin{array}{c}0 \\3 \\ 1\end{array}\right]\)</span> and whose nullspace contains <span class="math inline">\(\left[\begin{array}{c}1 \\ 1 \\ 2\end{array}\right]\)</span>.</p>
+<p><strong>(b)</strong> Is your answer to (a) unique? Can more than one matrix have the same column space and nullspace?</p>
+<p><strong>(c)</strong> Without performing row reduction on your answer above, construct <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>, the reduced row echelon form of all matrices that have the column space and null space given above.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> This is a good puzzle to help you think more deeply about <span class="math inline">\(\mathbf{A}\vec{x} = \vec{b}\)</span>. We can start by directly placing the two vectors that need to be in column into <span class="math inline">\(\mathbf{A}\)</span>: <span class="math display">\[\mathbf{A}= 
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; a_{13} \\
+    1 &amp; 3 &amp; a_{23} \\
+    5 &amp; 1 &amp; a_{33} \\
+  \end{array}
+  \right].\]</span> To determine the third column, we use the definition of how a null vector works: <span class="math display">\[\mathbf{A}= 
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; a_{13} \\
+    1 &amp; 3 &amp; a_{23} \\
+    5 &amp; 1 &amp; a_{33} \\
+  \end{array}
+\right]
+\left[
+  \begin{array}{c}
+    1 \\
+    1 \\
+    2 \\
+  \end{array}
+\right]
+=
+\left[
+  \begin{array}{c}
+    0 \\
+    0 \\
+    0 \\
+  \end{array}
+\right].\]</span> By inspection, we can see that this is only true if <span class="math display">\[\mathbf{A}
+=
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; -1/2 \\
+    1 &amp; 3 &amp; -2 \\
+    5 &amp; 1 &amp; -3 \\
+  \end{array}
+\right].\]</span></p>
+<p><strong>(b)</strong> No, the solution is not unique. The simplest modification would be to multiply the <span class="math inline">\(\mathbf{A}\)</span> we found above by any number <span class="math inline">\(c \ne 1\)</span>. The column space would remain unchanged (we have only multiplied the column vectors by a constant) and the same null vector would still be in the null space.</p>
+<p><strong>(c)</strong> Since column space has two independent columns, we can see that <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> must have at least two pivot columns: <span class="math display">\[\mathbf{R}_{\mathbf{A}} = 
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; r_{13} \\
+    0 &amp; 1 &amp; r_{23} \\
+    0 &amp; 0 &amp; r_{33} \\
+  \end{array}
+  \right].\]</span> And because we know of one null vector, we have at least one free column. This means the last column cannot be a pivot column: <span class="math display">\[\mathbf{R}_{\mathbf{A}} = 
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; r_{13} \\
+    0 &amp; 1 &amp; r_{23} \\
+    0 &amp; 0 &amp; 0 \\
+  \end{array}
+  \right].\]</span> Since we know that one null vector is <span class="math inline">\((1,1,2)\)</span>, and that <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> times this vector must equal <span class="math inline">\(\vec{0}\)</span>, we can see that <span class="math display">\[\mathbf{R}_{\mathbf{A}} = 
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; -1/2 \\
+    0 &amp; 1 &amp; -1/2 \\
+    0 &amp; 0 &amp; 0 \\
+  \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>Find the nullspace of the matrix <span class="math inline">\(\mathbf{A}= 
+  [
+  \begin{array}{cccc}
+    1 &amp; 3 &amp; -2 &amp; 7 \\
+  \end{array}
+  ].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(\mathbf{A}\)</span> is already reduced! The first column is the pivot column and the <span class="math inline">\(a_{11}\)</span> entry is already 1, so <span class="math inline">\(\mathbf{A}=\mathbf{R}_{\mathbf{A}}\)</span>.</p>
+<p>We use the same procedure as always: express the pivot variable(s) in terms of the free variable(s). Here, <span class="math inline">\(\mathbb{\mathbf{A}}\vec{x}=\vec{0}\)</span> means <span class="math inline">\(x_1 + 3x_2 -2 x_3 + 7x_4 = 0\)</span> which gives <span class="math inline">\(x_1 = -3x_2 +2 x_3 -7x_4\)</span>. Our solution is then <span class="math display">\[\vec{x}_h
+  =
+  \left[
+    \begin{array}{c}
+      x_1 \\
+      x_2 \\
+      x_3 \\
+      x_4 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      -3x_2 +2x_3 -7x_4 \\
+      x_2 \\
+      x_3 \\
+      x_4 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      -3x_2 \\
+      x_2 \\
+      0 \\
+      0 \\
+    \end{array}
+  \right]
+  +
+  \left[
+    \begin{array}{c}
+      2x_3 \\
+      0\\
+      x_3 \\
+      0 \\
+    \end{array}
+  \right]
+  +
+  \left[
+    \begin{array}{c}
+      -7x_4 \\
+      0 \\
+      0 \\
+      x_4 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[=
+  x_2
+  \left[
+    \begin{array}{c}
+      -3 \\
+      1 \\
+      0 \\
+      0 \\
+    \end{array}
+  \right]
+  +
+  x_3
+  \left[
+    \begin{array}{c}
+      2 \\
+      0\\
+      1 \\
+      0 \\
+    \end{array}
+  \right]
+  +
+  x_4
+  \left[
+    \begin{array}{c}
+      -7 \\
+      0 \\
+      0 \\
+      1 \\
+    \end{array}
+  \right]
+  \
+  \mbox{where $x_2$, $x_3$, and $x_4$ $\in R$.}\]</span> The nullspace, which is a subspace of <span class="math inline">\(R^4\)</span>, is encompassed by all linear combinations of these three vectors.</p>
+</div></details></li>
+<li><p>(Q 26, 3.3)</p>
+<p>Find the reduced row echelon form <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> and rank <span class="math inline">\(r\)</span> for the following matrix, showing how these change with <span class="math inline">\(c\)</span>: <span class="math display">\[\mathbf{A}
+=
+\left[
+  \begin{array}{cccc}
+    1 &amp; 1 &amp; 2 &amp; 2 \\
+    2 &amp; 2 &amp; 4 &amp; 4 \\
+    1 &amp; c &amp; 2 &amp; 2 \\
+  \end{array}
+\right]\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\mathbf{A}
+=
+\left[
+  \begin{array}{cccc}
+    1 &amp; 1 &amp; 2 &amp; 2 \\
+    2 &amp; 2 &amp; 4 &amp; 4 \\
+    1 &amp; c &amp; 2 &amp; 2 \\
+  \end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 2}&#39;\\ \scriptsize\text{= row 2 $-$}\\ \scriptsize\text{2 row 1}\end{array}\;
+\left[
+  \begin{array}{cccc}
+    1 &amp; 1 &amp; 2 &amp; 2 \\
+    0 &amp; 0 &amp; 0 &amp; 0 \\
+    1 &amp; c &amp; 2 &amp; 2 \\
+  \end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 3}&#39;\\ \scriptsize\text{= row 3 $-$}\\ \scriptsize\text{1 row 1}\end{array}\;
+\left[
+  \begin{array}{cccc}
+    1 &amp; 1 &amp; 2 &amp; 2 \\
+    0 &amp; 0 &amp; 0 &amp; 0 \\
+    0 &amp; c-1 &amp; 0 &amp; 0 \\
+  \end{array}
+\right]\]</span> If <span class="math inline">\(c=1\)</span>, we are done and the rank of the matrix is <span class="math inline">\(r=1\)</span>: <span class="math display">\[\mathbf{R}_{\mathbf{A}}
+=
+\left[
+  \begin{array}{cccc}
+    1 &amp; 1 &amp; 2 &amp; 2 \\
+    0 &amp; 0 &amp; 0 &amp; 0 \\
+    0 &amp; 0 &amp; 0 &amp; 0 \\
+  \end{array}
+\right]\]</span> If <span class="math inline">\(c \ne 1\)</span> however, then we must swap rows 2 and 3 and divide the new row 2 by <span class="math inline">\(c-1\)</span>. We can further eliminate the 1 in the first row above the second pivot to obtain: <span class="math display">\[\mathbf{R}_{\mathbf{A}}
+=
+\left[
+  \begin{array}{cccc}
+    1 &amp; 0 &amp; 2 &amp; 2 \\
+    0 &amp; 1 &amp; 0 &amp; 0 \\
+    0 &amp; 0 &amp; 0 &amp; 0 \\
+  \end{array}
+\right].\]</span> So for <span class="math inline">\(c \ne 1\)</span>, the rank is <span class="math inline">\(r=2\)</span>.</p>
+</div></details></li>
+<li><p>(from Q 10, 3.1) Is this subset of <span class="math inline">\(R^3\)</span> also a subspace? Why or why not?</p>
+<p><span class="math display">\[S = \left\{ \vec{x} \in R^3 \mbox{\ such that \ } x_1x_2x_3=0 \right\}.\]</span></p>
+<p>Sketch <span class="math inline">\(S\)</span>.</p>
+<p>Hint: For a subset of a vector space to be a subspace, it has to satisfy the three criteria given in class. If you find one criterion is not satisfied, then you can stop—the subset cannot be a subspace.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First, <span class="math inline">\(\vec{0} \in S\)</span> since <span class="math inline">\(0\cdot0\cdot0=0\)</span>.</p>
+<p>Next, if <span class="math inline">\(\vec{x}\)</span> satisfies <span class="math inline">\(x_1x_2x_3=0\)</span> then <span class="math inline">\(c\vec{x}\)</span> will too, since <span class="math inline">\(cx_1cx_2cx_3=c^3x_1x_2x_3=c^3\cdot0=0\)</span>.</p>
+<p>The failure occurs on only one check. Take <span class="math inline">\(\vec{x} = (1,0,0)\)</span> and <span class="math inline">\(\vec{y} = (0,1,1)\)</span>. Both <span class="math inline">\(\vec{x}\)</span> and <span class="math inline">\(\vec{y}\)</span> are in <span class="math inline">\(S\)</span> but <span class="math inline">\(\vec{x}+\vec{y}=(1,1,1) \not\in S\)</span> since <span class="math inline">\(1\cdot1\cdot1 \ne 0\)</span>.</p>
+<p>The set <span class="math inline">\(S\)</span> looks something like this:<br />
+<img src="../figures/figa4q8.png" alt="image" /></p>
+</div></details></li>
+<li><p><span class="math display">\[\mathbf{A}= 
+  \left[
+    \begin{array}{ccccccc}
+      1 &amp; 2 &amp; 3 &amp; 2 &amp; 1 &amp; 1 &amp; 1 \\
+      2 &amp; 4 &amp; 1 &amp; -1 &amp; 2 &amp; 1 &amp; -2 \\
+      1 &amp; 2 &amp; 2 &amp; 1 &amp; 1 &amp; -1 &amp; 2 \\
+      1 &amp; 2 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; -1 \\
+      -1 &amp; -2 &amp; 1 &amp; 2 &amp; 1 &amp; 2 &amp; -2 \\
+    \end{array}
+  \right]\]</span></p>
+<p><strong>a.</strong> Use the matlab function rref to obtain the reduced row echelon form <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> of <span class="math inline">\(\mathbf{A}\)</span>.<br />
+<strong>b.</strong> Use the matlab function null(<span class="math inline">\(\mathbf{A}\)</span>,’r’) to obtain a matrix <span class="math inline">\(\mathbf{S}\)</span> whose columns form a basis for the nullspace of <span class="math inline">\(A\)</span>.<br />
+<strong>c.</strong> Compute the product of <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> and <span class="math inline">\(\mathbf{S}\)</span>. Explain the answer you find.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>a.</strong> <span class="math inline">\(\mathbf{R}_{\mathbf{A}} = 
+  \left[
+    \begin{array}{ccccccc}
+     1  &amp;   2     &amp;0 &amp;   -1     &amp;0 &amp;    0     &amp;0 \\
+     0   &amp;  0    &amp; 1 &amp;    1    &amp; 0   &amp;  0    &amp; 1 \\
+     0    &amp; 0   &amp;  0 &amp;    0   &amp;  1     &amp;0   &amp; -1 \\
+     0   &amp;  0  &amp;   0 &amp;    0 &amp;    0    &amp; 1  &amp;  -1 \\
+     0    &amp; 0 &amp;    0  &amp;   0&amp;     0     &amp;0 &amp;    0 \\
+    \end{array}
+  \right]\)</span>,  <strong>b.</strong> <span class="math inline">\(\mathbf{S} = 
+  \left[
+    \begin{array}{ccc}
+    -2 &amp;    1    &amp; 0 \\ 
+     1   &amp;  0   &amp;  0 \\
+     0    &amp;-1    &amp;-1 \\
+     0   &amp;  1   &amp;  0 \\ 
+     0    &amp; 0  &amp;   1 \\
+     0     &amp;0 &amp;    1 \\ 
+     0    &amp; 0&amp;     1 \\
+    \end{array}
+  \right]\)</span><br />
+<strong>c.</strong> The product of <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> and <span class="math inline">\(\mathbf{S}\)</span> is a <span class="math inline">\([5 \times 3]\)</span> matrix of zeros. This makes sense because the nullspaces of the matrices <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> are identical, and the columns of <span class="math inline">\(\mathbf{S}\)</span> form a basis for this nullspace. As a result, the rows of <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> are orthogonal to the columns of <span class="math inline">\(\mathbf{S}\)</span>.</p>
+</div></details></li>
+<li><p><strong>a</strong> Using Matlab’s command rank find the rank of <span class="math inline">\(\mathbf{A}\)</span> given in the preceding question.</p>
+<p><strong>b</strong> Now find the rank of <span class="math inline">\(\mathbf{A}^{\rm T}\)</span>.</p>
+<p><strong>c</strong> Find the rank of a matrix <span class="math inline">\(\mathbf{A}\)</span> of size 100 by 100 filled with ones.</p>
+<p>Use Matlab’s ones command:</p>
+<pre><code>A = ones(100,100);
+rank(A)</code></pre>
+<p>Can you guess the rank of a matrix <span class="math inline">\(\mathbf{A}\)</span> filled with ones and of arbitrary size (meaning <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> can be any integer <span class="math inline">\(\ge 1\)</span>)?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>a</strong> <span class="math inline">\(r=4\)</span>.</p>
+<p><strong>b</strong> <span class="math inline">\(r=4\)</span>. The ranks of <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{A}^{\rm T}\)</span> must be the same.</p>
+<p><strong>c</strong> <span class="math inline">\(r=1\)</span> for any size matrix filled with ones.</p>
+</div></details></li>
+<li><p>(The bonus; 1 point)</p>
+<p>Can individuals of the species Sarcophilus harrisii really spin like mini tornadoes?</p>
+<p>Also, members of this species greatly enjoy eating food and have disproportionately strong jaws. According to the Wikipedia, what percentage of their bodyweight can they allegedly eat in half an hour?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Alas, the Tasmanian Devil does not spin quite that fast.</p>
+<p>An individual can reportedly consume 40% of their bodyweight in half an hour.</p>
+<p>They are carrion eaters and will devour absolutely everything they find on the table. Best not to play possum around these characters.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../03/">&larr; Level 3</a><a href="../05/">Level 5 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

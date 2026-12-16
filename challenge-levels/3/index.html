@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge level 3 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/" class=on>Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Challenge levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-galaga-1-300x.png" alt="Pencil sketch of Galaga"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-1-300x.png" alt="Pencil sketch of Pitfall"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-1-300x.png" alt="Pencil sketch of Qbert"></div><h1>Challenge level 3</h1><p class="lede">Week 12. Covers levels 7&ndash;9: <a href="../../levels/07/">Level 7</a>, <a href="../../levels/08/">Level 8</a>, <a href="../../levels/09/">Level 9</a>.</p><p><b>Episodes:</b> <a href="../../episodes/16a/">16a</a>, <a href="../../episodes/16b/">16b</a>, <a href="../../episodes/16c/">16c</a>, <a href="../../episodes/16d/">16d</a>, <a href="../../episodes/16e/">16e</a>, <a href="../../episodes/17a/">17a</a>, <a href="../../episodes/17b/">17b</a>, <a href="../../episodes/18a/">18a</a>, <a href="../../episodes/18b/">18b</a>, <a href="../../episodes/18c/">18c</a>, <a href="../../episodes/18d/">18d</a>, <a href="../../episodes/18e/">18e</a>, <a href="../../episodes/19a/">19a</a></p><p>Take the <a href="#practice">practice version</a> first, under real conditions, then the <a href="#real">challenge level</a> itself. Solutions are folded away under every problem.</p><section class="exam" id="practice"><h2>Practice challenge level</h2><div class="rules"><p>Total points: 24 (3 points per question); Time allowed: 75 minutes.</p><p>Current brains only: no notes, calculators or similar gadgets. For full points, show all your working clearly.</p></div><div class="problems"><ol>
+<li><p>Given two 3 by 3 matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> with <span class="math inline">\(|A| = -7\)</span> and <span class="math inline">\(|B|=2\)</span>, determine the following. Clearly indicate any rules you use.</p>
+<ol>
+<li><p><span class="math inline">\(\det(AB)\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|AB| = |A| |B| = -7 \cdot 2 = -14.\)</span></p>
+</div></details></li>
+<li><p><span class="math inline">\(\det(B^{4})\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|B^4| = |B|^4 = 2^4 = 16.\)</span></p>
+</div></details></li>
+<li><p><span class="math inline">\(\det(A^{-1})\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|A^{-1}| = |A|^{-1} = 1/(-7) = -1/7.\)</span></p>
+</div></details></li>
+<li><p><span class="math inline">\(\det(B^{\rm T})\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|B^{\rm T}| = |B| = 2\)</span>.</p>
+</div></details></li>
+<li><p><span class="math inline">\(\det(-3 B)\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|-3B| = (-3)^3 |B| = -27 \cdot 2 = -54.\)</span></p>
+</div></details></li>
+<li><p><span class="math inline">\(\det(L)\)</span> and <span class="math inline">\(\det(U)\)</span> for <span class="math inline">\(A = LU\)</span> (no row swaps)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|L| = 1\)</span> (always) and <span class="math inline">\(|U| = |A| = -7\)</span>.</p>
+</div></details></li>
+</ol></li>
+<li><p>(a) Find the eigenvalues and eigenvectors of the following matrix: <span class="math display">\[A = 
+  \left[
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 2 \\
+    \end{array}
+  \right]\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Working with <span class="math inline">\(|A - \lambda I | = 0\)</span>, we have <span class="math inline">\((2-\lambda)^2 - 1=0\)</span>, which simplifies to <span class="math inline">\((3-\lambda)(1-\lambda)=0\)</span>. The eigenvalues are therefore <span class="math inline">\(\lambda_1 = 3\)</span> and <span class="math inline">\(\lambda_2 = 1\)</span>.</p>
+<p>Solving <span class="math inline">\((A - \lambda I)\vec{v} = \vec{0}\)</span> for each eigenvalue and choosing a simple eigenvector leads to <span class="math display">\[\vec{v}_1 = \left[\begin{array}{c}1 \\ 1 \end{array}\right]
+  \
+  \mbox{and}
+  \
+  \vec{v}_2 = \left[\begin{array}{c}-1 \\ 1 \end{array}\right].\]</span> (Note: any multiple of these vectors would work. These two are particularly simple.)</p>
+</div></details>
+<p>(b) Find the three matrices involved in diagonalizing <span class="math inline">\(A\)</span>, (<span class="math inline">\(S\)</span>, <span class="math inline">\(\Lambda\)</span>, and <span class="math inline">\(S^{-1}\)</span>) and show that <span class="math inline">\(A = S \Lambda  S^{-1}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We place the eigenvectors found in (a) into <span class="math inline">\(S\)</span> and compute its inverse: <span class="math display">\[S = 
+    \left[
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  \
+  \mbox{and}
+  \
+  S^{-1} = 
+  \frac{1}{2}
+    \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right]\]</span> The diagonalized form for <span class="math inline">\(A\)</span> is <span class="math display">\[\Lambda = 
+    \left[
+    \begin{array}{cc}
+      3 &amp; 0 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right].\]</span> The check: <span class="math display">\[S \Lambda S^{-1} = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      3 &amp; 0 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right]
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[= 
+  \left[
+    \begin{array}{cc}
+      3 &amp; -1 \\
+      3 &amp; 1 \\
+    \end{array}
+  \right]
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right]
+  =
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      4 &amp; 2 \\
+      2 &amp; 4 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 2 \\
+    \end{array}
+  \right]
+  = A.\]</span></p>
+</div></details></li>
+<li><p>(a) For the following matrix, write down the minor matrices <span class="math inline">\(M_{32}\)</span> and <span class="math inline">\(M_{33}\)</span> and compute the cofactors <span class="math inline">\(C_{32}\)</span> and <span class="math inline">\(C_{33}\)</span>: <span class="math display">\[A = 
+  \left[
+    \begin{array}{ccc}
+      2 &amp; -2 &amp; 1 \\
+      -4 &amp; 7 &amp; 0 \\
+      0 &amp; 6 &amp; 3 \\
+    \end{array}
+  \right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[M_{32} = 
+  \left[
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      -4 &amp; 0 \\
+    \end{array}
+  \right]
+  \
+  \mbox{and}
+  \
+  M_{33} = 
+  \left[
+    \begin{array}{cc}
+      2 &amp; -2 \\
+      -4 &amp; 7 \\
+    \end{array}
+  \right].\]</span> Cofactors: <span class="math inline">\(C_{32} = (-1)^{3+2} |M_{32}| = - -(-4 \times 1) = -4\)</span> and <span class="math inline">\(C_{33} = (-1)^{3+3} |M_{33}| = 14-( -4 \times -2) = 6\)</span>.</p>
+</div></details>
+<p>(b) Using the cofactors you obtained in (a) compute the determinant of the matrix <span class="math inline">\(A\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[|A| = a_{32}C_{32} + a_{33}C_{33}
+  = 6 \times (-4) + 3 \times (6) = -6.\]</span></p>
+</div></details>
+<p>(c) Now compute the determinant of the matrix <span class="math inline">\(A\)</span> by using row operations to reduce <span class="math inline">\(A\)</span> to an upper triangular matrix with 1’s along the diagonal.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[|A| = 
+  \left|
+    \begin{array}{ccc}
+      2 &amp; -2 &amp; 1 \\
+      -4 &amp; 7 &amp; 0 \\
+      0 &amp; 6 &amp; 3 \\
+    \end{array}
+  \right|
+  \;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R2}&#39; =\\ \text{R2 $-$ (-2) R1}\end{array}\right\rgroup\end{array}\;
+  \left|
+    \begin{array}{ccc}
+      2 &amp; -2 &amp; 1 \\
+      0 &amp; 3 &amp; 2 \\
+      0 &amp; 6 &amp; 3 \\
+    \end{array}
+  \right|\]</span> <span class="math display">\[\;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R3}&#39; =\\ \text{R3 $-$ (2) R2}\end{array}\right\rgroup\end{array}\;
+  \left|
+    \begin{array}{ccc}
+      2 &amp; -2 &amp; 1 \\
+      0 &amp; 3 &amp; 2 \\
+      0 &amp; 0 &amp; -1 \\
+    \end{array}
+  \right|
+  \;\begin{array}{c}=\\ \scriptsize\text{R1}&#39;=\text{R1/(2)}\\ \scriptsize\text{R2}&#39;=\text{R2/(3)}\\ \scriptsize\text{R3}&#39;=\text{R3/(-1)}\end{array}\;
+  (2)(3)(-1)
+  \left|
+    \begin{array}{ccc}
+      1 &amp; -1 &amp; 1/2 \\
+      0 &amp; 1 &amp; 2/3 \\
+      0 &amp; 0 &amp; 1 \\
+    \end{array}
+  \right|
+  = 
+  -6.\]</span></p>
+</div></details></li>
+<li><p>Use Cramer’s rule to solve <span class="math inline">\(A\vec{x} = \vec{b}\)</span> where <span class="math display">\[A = 
+  \left[
+    \begin{array}{cc}
+      2 &amp; -1  \\
+      1 &amp; 3  \\
+    \end{array}
+  \right]
+  \quad
+  \mbox{and}
+  \quad
+  \vec{b} = 
+  \left[
+    \begin{array}{c}
+      1 \\
+      11 \\
+    \end{array}
+  \right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Cramer’s rule is: <span class="math display">\[\vec{x} =
+  \frac{1}{|A|}
+  \left[
+    \begin{array}{c}
+      |B_1| \\
+      |B_2| \\
+    \end{array}
+  \right].\]</span> Calculating the pieces: <span class="math display">\[|A| =
+  \left|
+    \begin{array}{cc}
+      2 &amp; -1 \\
+      1 &amp; 3 \\
+    \end{array}
+  \right|
+  = 6 - -1  = 7.\]</span> <span class="math display">\[|B_1| = 
+  \left|
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      11 &amp; 3 \\
+    \end{array}
+  \right|
+  = 3 - -11 = 14.\]</span> <span class="math display">\[B_2 = 
+  \left|
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 11 \\
+    \end{array}
+  \right|
+  = 22 - 1 = 21.\]</span> So... <span class="math display">\[\vec{x} =
+  \frac{1}{7}
+  \left[
+    \begin{array}{c}
+      14 \\
+      21 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      2 \\
+      3 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>(a) Given the following basis for <span class="math inline">\(R^2\)</span>, <span class="math display">\[\vec{v}_1 = 
+  \left[
+    \begin{array}{c}
+      3\\
+      2\\
+    \end{array}
+  \right]
+  \quad
+  \mbox{and}
+  \quad
+  \vec{v}_2 = 
+  \left[
+    \begin{array}{c}
+      1\\
+      -2\\
+    \end{array}
+  \right],\]</span> write down the transformation matrix <span class="math inline">\(M\)</span> that takes a vector’s representation in the <span class="math inline">\(\{\vec{v}_1,\vec{v}_2\}\)</span> basis to the natural basis.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[M = 
+  \left[
+    \begin{array}{cc}
+      \vec{v_1} &amp; \vec{v_2} \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{cc}
+      3 &amp; 1 \\
+      2 &amp; -2 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details>
+<p>(b) Given <span class="math inline">\(\vec{p} = \left[\begin{array}{c}-3 \\ 10\end{array}\right]\)</span> in the natural basis, find its representation in the <span class="math inline">\(\{\vec{v}_1,\vec{v}_2\}\)</span> basis.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\vec{p}&#39; =
+  M^{-1} \vec{p}
+  = 
+  \frac{1}{-8}
+  \left[
+    \begin{array}{cc}
+      -2 &amp; -1 \\
+      -2 &amp; 3 \\
+    \end{array}
+  \right]
+  \left[\begin{array}{c}-3 \\ 10\end{array}\right]
+  = 
+  \frac{1}{-8}
+  \left[\begin{array}{c}-4 \\ 36\end{array}\right]
+  = 
+  \frac{1}{2}
+  \left[\begin{array}{c}1 \\ -9\end{array}\right]\]</span></p>
+</div></details></li>
+<li><p>The Gram-Schmidt process:</p>
+<ol>
+<li><p>Write down the formulae for the Gram-Schmidt process for determining a new orthogonal basis <span class="math inline">\(\{\vec{q}_1,\vec{q}_2,\vec{q}_3\}\)</span> from a given basis <span class="math inline">\(\{\vec{v}_1,\vec{v}_2,\vec{v}_3\}\)</span>.<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\vec{q}_1 = \vec{v}_1\]</span> <span class="math display">\[\vec{q}_2 = 
+      \vec{v}_2 -
+      \frac{\vec{q}_1^{\rm T}\vec{v}_2}{\vec{q}_1^{\rm T}\vec{q}_1} \vec{q}_1\]</span> <span class="math display">\[\vec{q}_3 =
+      \vec{v}_3 -
+      \frac{\vec{q}_1^{\rm T}\vec{v}_3}{\vec{q}_1^{\rm T}\vec{q}_1} \vec{q}_1 
+      -
+      \frac{\vec{q}_2^{\rm T}\vec{v}_3}{\vec{q}_2^{\rm T}\vec{q}_2} \vec{q}_2\]</span></p>
+</div></details></li>
+<li><p>Given the following basis for a subspace <span class="math inline">\(S\)</span> of <span class="math inline">\(R^3\)</span>: <span class="math inline">\(\vec{v}_1 = \left[\begin{array}{c}7 \\ 2 \\ 1 \end{array}\right]\)</span> and <span class="math inline">\(\vec{v}_2 = \left[\begin{array}{c}1 \\ 2 \\ 3\end{array}\right]\)</span>, determine <span class="math inline">\(\vec{q}_1\)</span> and <span class="math inline">\(\vec{q}_2\)</span> using the Gram-Schmidt process.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The numbers don’t work out so cleanly here (but they do if we switch the order of the vectors given...). First, we have <span class="math display">\[\vec{q}_1 = \vec{v}_1 = \left[\begin{array}{c}7 \\ 2 \\ 1 \end{array}\right].\]</span> Next, <span class="math display">\[\vec{q}_2 = 
+      \left[\begin{array}{c}1 \\ 2 \\ 3\end{array}\right]
+      -
+      \frac{
+        \left[\begin{array}{c}7 \  2 \ 1 \end{array}\right]
+        \left[\begin{array}{c}1 \\ 2 \\ 3\end{array}\right]
+      }
+      {
+        \left[\begin{array}{c}7 \  2 \ 1 \end{array}\right]
+        \left[\begin{array}{c}7 \\ 2 \\ 1 \end{array}\right]
+      }
+      \left[\begin{array}{c}7 \\ 2 \\ 1 \end{array}\right]\]</span> <span class="math display">\[= 
+      \left[\begin{array}{c}1 \\ 2 \\ 3\end{array}\right]
+      -
+      \frac{
+        14
+      }
+      {
+        54
+      }
+      \left[\begin{array}{c}7 \\ 2 \\ 1 \end{array}\right]\]</span> <span class="math display">\[= 
+      \left[\begin{array}{c}1 \\ 2 \\ 3\end{array}\right]
+      -
+      \frac{
+        7
+      }
+      {
+        27
+      }
+      \left[\begin{array}{c}7 \\ 2 \\ 1 \end{array}\right]\]</span> <span class="math display">\[= 
+      \frac{
+        1
+      }
+      {
+        27
+      }
+      \left[\begin{array}{c}27 \\ 54 \\ 81\end{array}\right]
+      -
+      \frac{
+        1
+      }
+      {
+        27
+      }
+      \left[\begin{array}{c}49 \\ 14 \\ 7 \end{array}\right]\]</span> <span class="math display">\[=    \frac{
+        1
+      }
+      {
+        27
+      }
+      \left[\begin{array}{c}-22 \\ 40 \\ 74 \end{array}\right].\]</span></p>
+<p>Note: if we had chosen <span class="math inline">\(\left[\begin{array}{c}1 \\ 2 \\ 3\end{array}\right]\)</span> to be <span class="math inline">\(\vec{q}_1\)</span> then we would have found <span class="math inline">\(\vec{q}_2 = \left[\begin{array}{c}6 \\ 0 \\ -2\end{array}\right]\)</span>, which is much nicer.</p>
+</div></details></li>
+</ol></li>
+<li><p>True or False:</p>
+<ol>
+<li><p>If two columns of a matrix are swapped, then its determinant changes sign:<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> True </u>.</p>
+</div></details></li>
+<li><p>Some symmetric matrices have eigenvectors that are not orthogonal to each other:<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> False </u>.</p>
+</div></details></li>
+<li><p>If <span class="math inline">\(A\)</span> has eigenvalues <span class="math inline">\(3\)</span>, <span class="math inline">\(1\)</span>, and <span class="math inline">\(0\)</span>, it is invertible:<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> False </u>.</p>
+</div></details></li>
+<li><p>If <span class="math inline">\(A\)</span> has eigenvalues <span class="math inline">\(3\)</span>, <span class="math inline">\(1\)</span>, and <span class="math inline">\(0\)</span>, it is diagonalizable:<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> True </u>.</p>
+</div></details></li>
+<li><p>An <span class="math inline">\(n\times{n}\)</span> matrix can only be diagonalized if it has <span class="math inline">\(n\)</span> distinct eigenvalues.<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> False </u>.</p>
+</div></details></li>
+<li><p>The determinant of the sum of two matrices is the sum of the two matrices’ determinants:<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> False </u>.</p>
+</div></details></li>
+</ol></li>
+<li><p>(2 + 1 points)</p>
+<ol>
+<li><p>Suppose a 2x2 matrix <span class="math inline">\(A\)</span> has the following properties:</p>
+<ol>
+<li><p><span class="math inline">\(A\)</span>’s Trace is 4.</p></li>
+<li><p><span class="math inline">\(A\)</span> has pivots <span class="math inline">\(-3\)</span> and <span class="math inline">\(4\)</span>.</p></li>
+</ol>
+<p>Determine <span class="math inline">\(A\)</span>’s eigenvalues.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We know that the product of <span class="math inline">\(A\)</span>’s pivots is always equal to its determinant. So we have <span class="math inline">\(|A| = -3 \times 4 = -12\)</span>.</p>
+<p>We also know that the product of <span class="math inline">\(A\)</span>’s eigenvalues is the same as its determinant. So <span class="math inline">\(\lambda_1 \lambda_2 = -12\)</span>.</p>
+<p>We also know that the trace of a matrix is equal to the sum of its eigenvalues: <span class="math inline">\(\lambda_1 + \lambda_2 = \mbox{Tr} A = 4\)</span>.</p>
+<p>Subsitute <span class="math inline">\(\lambda_1 \lambda_2 = -12\)</span> as <span class="math inline">\(\lambda_1  = -12/\lambda_2\)</span> into the trace equation to obtain: <span class="math display">\[-12/\lambda_2 + \lambda_2 = 4.\]</span> This rearranges to <span class="math display">\[\lambda_2^2 -4 \lambda_2 -12 = 0.\]</span> We can eyeball this one: <span class="math display">\[(\lambda_2 + 2)(\lambda_2 -6) = 0.\]</span> So either <span class="math inline">\(\lambda_2 = -2\)</span> or <span class="math inline">\(6\)</span>. The choice doesn’t matter as <span class="math inline">\(\lambda_1\)</span> will be the opposite, using either the trace or product formulae.</p>
+<p>So the two eigenvalues are <span class="math inline">\(-2\)</span> and <span class="math inline">\(6\)</span>.</p>
+</div></details></li>
+<li><p>Prove that the Trace of <span class="math inline">\(AB\)</span> equals the Trace of <span class="math inline">\(BA\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>It helps greatly to write the <span class="math inline">\(ij\)</span> entry of the product <span class="math inline">\(AB\)</span> as <span class="math display">\[(AB)_{ij} = 
+    \sum_{k=1}^{n}
+    a_{ik} b_{kj}.\]</span> This is the definition of matrix multiplication: the <span class="math inline">\(ij\)</span> entry of <span class="math inline">\(AB\)</span> is the dot product of the <span class="math inline">\(i\)</span>th row of <span class="math inline">\(A\)</span> and the <span class="math inline">\(j\)</span>th column of <span class="math inline">\(B\)</span>.</p>
+<p>The trace is the sum of the leading diagonal elements: <span class="math display">\[\mbox{Tr} AB
+    =
+    \sum_{i=1}^{n}
+    (AB)_{ii} 
+    = (AB)_{11} + (AB)_{22} + (AB)_{33} + \ldots + (AB)_{nn}.\]</span> Using our definition of multiplication, we can then write <span class="math display">\[\mbox{Tr} AB
+    =
+    \sum_{i=1}^{n}
+    \sum_{k=1}^{n}
+    a_{ik} b_{ki}.\]</span> We now see that we can reverse the order of the summations as well as the order of <span class="math inline">\(a_{ik} b_{ki}\)</span>. Thus, <span class="math display">\[\mbox{Tr} AB
+    =
+    \sum_{i=1}^{n}
+    \sum_{k=1}^{n}
+    a_{ik} 
+    b_{ki}
+    = 
+    \sum_{k=1}^{n}
+    \sum_{i=1}^{n}
+    b_{ki}
+    a_{ik}
+    = 
+    \mbox{Tr} BA.\]</span></p>
+<p>The deeper story here is that if we cycle matrices around in a larger product, then the Trace does not change. So for example, <span class="math display">\[\mbox{Tr} A_1 A_2 A_3 A_4 A_5 
+    =
+    \mbox{Tr} A_5 A_1 A_2 A_3 A_4 
+    =
+    \mbox{Tr} A_4 A_5 A_1 A_2 A_3\]</span> <span class="math display">\[=
+    \mbox{Tr} A_3 A_4 A_5 A_1 A_2
+    =
+    \mbox{Tr} A_2 A_3 A_4 A_5 A_1.\]</span> See if you can prove this.</p>
+</div></details></li>
+</ol>
+<p><strong>Doodling space:</strong></p></li>
+</ol>
+</div></section><section class="exam" id="real"><h2>Challenge level 3</h2><div class="rules"><p>Total points: 24 (3 points per question); Time allowed: 75 minutes. Smile.</p><p>Current brains only: no notes, calculators or similar gadgets. For full points, show all your working clearly.</p></div><div class="problems"><ol>
+<li><p>Use Cramer’s rule to solve <span class="math inline">\(A\vec{x} = \vec{b}\)</span> where <span class="math display">\[A = 
+  \left[
+    \begin{array}{cc}
+      3 &amp; -2  \\
+      2 &amp; -2  \\
+    \end{array}
+  \right]
+  \quad
+  \mbox{and}
+  \quad
+  \vec{b} = 
+  \left[
+    \begin{array}{c}
+      13 \\
+      6 \\
+    \end{array}
+  \right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Cramer’s rule is: <span class="math display">\[\vec{x} =
+  \frac{1}{|A|}
+  \left[
+    \begin{array}{c}
+      |B_1| \\
+      |B_2| \\
+    \end{array}
+  \right].\]</span> Calculating the pieces: <span class="math display">\[|A| =
+  \left|
+    \begin{array}{cc}
+      3 &amp; -2 \\
+      2 &amp; -2 \\
+    \end{array}
+  \right|
+  = -6 - (-4) = -2.\]</span> <span class="math display">\[|B_1| = 
+  \left|
+    \begin{array}{cc}
+      13 &amp; -2 \\
+      6 &amp; -2 \\
+    \end{array}
+  \right|
+  = -26 - (-12) = -14.\]</span> <span class="math display">\[B_2 = 
+  \left|
+    \begin{array}{cc}
+      3 &amp; 13 \\
+      2 &amp; 6 \\
+    \end{array}
+  \right|
+  = 18 - 26 = -8.\]</span> So... <span class="math display">\[\vec{x} =
+  \frac{1}{-2}
+  \left[
+    \begin{array}{c}
+      -14 \\
+      -8 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      7 \\
+      4 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>Given three 5 by 5 matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> with <span class="math inline">\(|A| = 3\)</span>, <span class="math inline">\(|B|=-4\)</span>, and <span class="math inline">\(|C|=2\)</span>, determine the following. Clearly indicate any rules you use.</p>
+<ol>
+<li><p><span class="math inline">\(\det(-2 B)\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|-2B| = (-2)^5 |B| = (-32) \cdot (-4) = 128.\)</span></p>
+</div></details></li>
+<li><p><span class="math inline">\(\det(ABC)\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|ABC| = |A| |B| |C| = 3 \cdot -4 \cdot 2 = -24.\)</span></p>
+</div></details></li>
+<li><p><span class="math inline">\(\det((BC)^{-1})\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|(BC)^{-1}| = |BC|^{-1} = |B|^{-1}|C|^{-1} = 1/(-4) \cdot 1/2 = -1/8.\)</span></p>
+</div></details></li>
+<li><p><span class="math inline">\(\det((AC)^{\rm T})\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|(AC)^{\rm T}| = |AC| = |A| |C| = 3 \cdot 2 = 6\)</span>.</p>
+</div></details></li>
+<li><p><span class="math inline">\(\det(B^{3})\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|B^3| = |B|^3 = (-4)^3 = -64.\)</span></p>
+</div></details></li>
+<li><p><span class="math inline">\(\det(L)\)</span> and <span class="math inline">\(\det(U)\)</span> for <span class="math inline">\(A\)</span> if finding <span class="math inline">\(U\)</span> requires one row swap.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|L| = 1\)</span> (always) and <span class="math inline">\(|U| = -|A| = -3\)</span>.</p>
+</div></details></li>
+</ol></li>
+<li><p>(a) For the following matrix, write down the minor matrices <span class="math inline">\(M_{21}\)</span> and <span class="math inline">\(M_{23}\)</span> and compute the cofactors <span class="math inline">\(C_{21}\)</span> and <span class="math inline">\(C_{23}\)</span>: <span class="math display">\[A = 
+  \left[
+    \begin{array}{ccc}
+      3 &amp; 1 &amp; 2 \\
+      6 &amp; 0 &amp; -1 \\
+      0 &amp; 6 &amp; 10 \\
+    \end{array}
+  \right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[M_{21} = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 2 \\
+      6 &amp; 10 \\
+    \end{array}
+  \right]
+  \
+  \mbox{and}
+  \
+  M_{23} = 
+  \left[
+    \begin{array}{cc}
+      3 &amp; 1 \\
+      0 &amp; 6 \\
+    \end{array}
+  \right].\]</span> Cofactors: <span class="math inline">\(C_{21} = (-1)^{2+1} |M_{21}| = (-1) \times (-2)= 2\)</span> and <span class="math inline">\(C_{23} = (-1)^{2+3} |M_{23}| = (-1) \times (18) = -18\)</span>.</p>
+</div></details>
+<p>(b) Using the cofactors you obtained in (a) compute the determinant of the matrix <span class="math inline">\(A\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[|A| = a_{21}C_{21} + a_{22}C_{22} + a_{23}C_{23}
+  = 6 \times 2 + 0 \times C_{22} + (-1) \times (-18) = 30.\]</span></p>
+</div></details>
+<p>(c) Now compute the determinant of <span class="math inline">\(A\)</span> by using row operations to reduce <span class="math inline">\(A\)</span> to an upper triangular matrix with 1’s along the diagonal.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[|A| = 
+  \left|
+    \begin{array}{ccc}
+      3 &amp; 1 &amp; 2 \\
+      6 &amp; 0 &amp; -1 \\
+      0 &amp; 6 &amp; 10 \\
+    \end{array}
+  \right|
+  \;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R2}&#39; =\\ \text{R2 $-$ 2 R1}\end{array}\right\rgroup\end{array}\;
+  \left|
+    \begin{array}{ccc}
+      3 &amp; 1 &amp; 2 \\
+      0 &amp; -2 &amp; -5 \\
+      0 &amp; 6 &amp; 10 \\
+    \end{array}
+  \right|\]</span> <span class="math display">\[\;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R3}&#39; =\\ \text{R3 $-$ (-3) R2}\end{array}\right\rgroup\end{array}\;
+  \left|
+    \begin{array}{ccc}
+      3 &amp; 1 &amp; 2 \\
+      0 &amp; -2 &amp; -5 \\
+      0 &amp; 0 &amp; -5 \\
+    \end{array}
+  \right|
+  \;\begin{array}{c}=\\ \scriptsize\text{R1}&#39;=\text{R1/(3)}\\ \scriptsize\text{R2}&#39;=\text{R2/(-2)}\\ \scriptsize\text{R3}&#39;=\text{R3/(-5)}\end{array}\;
+  (3)(-2)(-5)
+  \left|
+    \begin{array}{ccc}
+      1 &amp; 1/3 &amp; 2/3 \\
+      0 &amp; 1 &amp; 5/2 \\
+      0 &amp; 0 &amp; 1 \\
+    \end{array}
+  \right|
+  = 
+  30.\]</span></p>
+</div></details></li>
+<li><p>(a) Find the eigenvalues and eigenvectors of <span class="math inline">\(A = 
+  \left[
+    \begin{array}{cc}
+      5 &amp; 2 \\
+      2 &amp; 5 \\
+    \end{array}
+  \right].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Working with <span class="math inline">\(|A - \lambda I | = 0\)</span>, we have <span class="math inline">\((5-\lambda)^2 - 4=0\)</span>, which simplifies to <span class="math inline">\((7-\lambda)(3-\lambda)=0\)</span>. The eigenvalues are therefore <span class="math inline">\(\lambda_1 = 7\)</span> and <span class="math inline">\(\lambda_2 = 3\)</span>.</p>
+<p>Solving <span class="math inline">\((A - \lambda I)\vec{v} = \vec{0}\)</span> for each eigenvalue and choosing a simple eigenvector leads to <span class="math display">\[\vec{v}_1 = \left[\begin{array}{c}1 \\ 1 \end{array}\right]
+  \
+  \mbox{and}
+  \
+  \vec{v}_2 = \left[\begin{array}{c}-1 \\ 1 \end{array}\right].\]</span> (Note: any multiple of these vectors would work. These two are particularly simple.)</p>
+</div></details>
+<p>(b) Find the three matrices involved in diagonalizing <span class="math inline">\(A\)</span>, (<span class="math inline">\(S\)</span>, <span class="math inline">\(\Lambda\)</span>, and <span class="math inline">\(S^{-1}\)</span>) and show that <span class="math inline">\(A = S \Lambda  S^{-1}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We place the eigenvectors found in (a) into <span class="math inline">\(S\)</span> and compute its inverse: <span class="math display">\[S = 
+    \left[
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  \
+  \mbox{and}
+  \
+  S^{-1} = 
+  \frac{1}{2}
+    \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right]\]</span> The diagonalized form for <span class="math inline">\(A\)</span> is <span class="math display">\[\Lambda = 
+    \left[
+    \begin{array}{cc}
+      7 &amp; 0 \\
+      0 &amp; 3 \\
+    \end{array}
+  \right].\]</span> The check: <span class="math display">\[S \Lambda S^{-1} = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      1 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      7 &amp; 0 \\
+      0 &amp; 3 \\
+    \end{array}
+  \right]
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[= 
+  \left[
+    \begin{array}{cc}
+      7 &amp; -3 \\
+      7 &amp; 3 \\
+    \end{array}
+  \right]
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right]
+  =
+  \frac{1}{2}
+  \left[
+    \begin{array}{cc}
+      10 &amp; 4 \\
+      4 &amp; 10 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{cc}
+      5 &amp; 2 \\
+      2 &amp; 5 \\
+    \end{array}
+  \right]
+  = A.\]</span></p>
+</div></details>
+<p>(c) What is special about <span class="math inline">\(A\)</span>’s eigenvectors and why? How do we denote <span class="math inline">\(S\)</span> and <span class="math inline">\(S^{-1}\)</span> by in this particular case?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(A\)</span> is symmetric so its eigenvectors form an orthogonal basis for <span class="math inline">\(R^2\)</span>. We write <span class="math inline">\(Q\)</span> instead of <span class="math inline">\(S\)</span> and <span class="math inline">\(Q^{\rm T}\)</span> instead of <span class="math inline">\(S^{-1}\)</span>.</p>
+</div></details></li>
+<li><p>(a) Given the following basis for <span class="math inline">\(R^2\)</span>, <span class="math display">\[\vec{v}_1 = 
+  \left[\begin{array}{c}7 \\ 1 \end{array}\right]
+  \quad
+  \mbox{and}
+  \quad
+  \vec{v}_2 = 
+  \left[\begin{array}{c}-4 \\ 3\end{array}\right],\]</span> write down the transformation matrix <span class="math inline">\(M\)</span> that takes a vector’s representation in the <span class="math inline">\(\{\vec{v}_1,\vec{v}_2\}\)</span> basis to the standard basis.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[M = 
+  \left[
+    \begin{array}{cc}
+      \vec{v_1} &amp; \vec{v_2} \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{cc}
+      7 &amp; -4 \\
+      1 &amp; 3 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details>
+<p>(b) Given <span class="math inline">\(\vec{p} = \left[\begin{array}{c}2 \\ 4\end{array}\right]\)</span> in the standard basis, find its representation in the <span class="math inline">\(\{\vec{v}_1,\vec{v}_2\}\)</span> basis.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\vec{p&#39;} =
+  M^{-1} \vec{p}
+  = 
+  \frac{1}{25}
+  \left[
+    \begin{array}{cc}
+      3 &amp; 4 \\
+      -1 &amp; 7 \\
+    \end{array}
+  \right]
+  \left[\begin{array}{c}2 \\ 4\end{array}\right]
+  = 
+  \frac{1}{25}
+  \left[\begin{array}{c}22 \\ 26\end{array}\right]\]</span></p>
+</div></details></li>
+<li><p><span class="math inline">\(A=QR\)</span> and the Gram-Schmidt process:</p>
+<ol>
+<li><p>Write down the formulae for the Gram-Schmidt process for determining a new orthogonal basis <span class="math inline">\(\{\vec{q}_1,\vec{q}_2,\vec{q}_3\}\)</span> from a given basis <span class="math inline">\(\{\vec{v}_1,\vec{v}_2,\vec{v}_3\}\)</span>.<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\vec{q}_1 = \vec{v}_1\]</span> <span class="math display">\[\vec{q}_2 = 
+      \vec{v}_2 -
+      \frac{\vec{q}_1^{\rm T}\vec{v}_2}{\vec{q}_1^{\rm T}\vec{q}_1} \vec{q}_1\]</span> <span class="math display">\[\vec{q}_3 =
+      \vec{v}_3 -
+      \frac{\vec{q}_1^{\rm T}\vec{v}_3}{\vec{q}_1^{\rm T}\vec{q}_1} \vec{q}_1 
+      -
+      \frac{\vec{q}_2^{\rm T}\vec{v}_3}{\vec{q}_2^{\rm T}\vec{q}_2} \vec{q}_2\]</span></p>
+</div></details></li>
+<li><p>Given the following basis for a subspace <span class="math inline">\(S\)</span> of <span class="math inline">\(R^3\)</span>: <span class="math inline">\(\vec{v}_1 = \left[\begin{array}{c}2 \\ 3 \\ -1 \end{array}\right]\)</span> and <span class="math inline">\(\vec{v}_2 = \left[\begin{array}{c}9 \\ 14 \\ 4\end{array}\right]\)</span>, determine <span class="math inline">\(\vec{q}_1\)</span> and <span class="math inline">\(\vec{q}_2\)</span> using the Gram-Schmidt process.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First, we have <span class="math display">\[\vec{q}_1 = \vec{v}_1 = \left[\begin{array}{c}2 \\ 3 \\ -1 \end{array}\right].\]</span> Next, <span class="math display">\[\vec{q}_2 = 
+      \left[\begin{array}{c}9 \\ 14 \\ 4\end{array}\right]
+      -
+      \frac{
+        \left[\begin{array}{c}2 \  3 \ -1 \end{array}\right]
+        \left[\begin{array}{c}9 \\ 14 \\ 4\end{array}\right]
+      }
+      {
+        \left[\begin{array}{c}2 \  3 \ -1 \end{array}\right]
+        \left[\begin{array}{c}2 \\ 3 \\ -1 \end{array}\right]
+      }
+      \left[\begin{array}{c}2 \\ 3 \\ -1 \end{array}\right]\]</span> <span class="math display">\[= 
+      \left[\begin{array}{c}9 \\ 14 \\ 4\end{array}\right]
+      -
+      \frac{
+        56
+      }
+      {
+        14
+      }
+      \left[\begin{array}{c}2 \\ 3 \\ -1 \end{array}\right]
+      = 
+      \frac{
+        1
+      }
+      {
+        27
+      }
+      \left[\begin{array}{c}9 \\ 14 \\ 4\end{array}\right]
+      -
+      4
+      \left[\begin{array}{c}2 \\ 3 \\ -1 \end{array}\right]
+      =
+      \left[\begin{array}{c}1 \\ 2 \\ 8 \end{array}\right].\]</span></p>
+</div></details></li>
+<li><p>Normalize <span class="math inline">\(\vec{q}_1\)</span> to find <span class="math inline">\(\hat{q}_1\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\hat{q}_1 = \frac{1}{\sqrt{14}} \left[\begin{array}{c}2 \\ 3 \\ -1\end{array}\right].\]</span></p>
+</div></details></li>
+</ol></li>
+<li><p>A selection of short sneaky questions:</p>
+<ol>
+<li><p>True or false: The matrix <span class="math inline">\(R\)</span> in the factorization <span class="math inline">\(A= QR\)</span> is given by <span class="math inline">\(Q^{\rm T} A\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> True </u>.</p>
+</div></details></li>
+<li><p>If <span class="math inline">\(A\)</span> is any 2x2 real symmetric matrix with one eigenvector <span class="math inline">\(\left[\begin{array}{c}3\\  4\end{array}\right]\)</span> then its</p>
+<p>other eigenvector is proportional to</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> <span class="math inline">\(\left[\begin{array}{c}4\\  -3\end{array}\right]\)</span> </u>. Since <span class="math inline">\(A\)</span> is symmetric, the eigenvectors must be orthogonal.</p>
+</div></details></li>
+<li><p>If <span class="math inline">\(A\)</span> is a 3x3 matrix that has no inverse, and two of its eigenvalues are 3 and -5, what is its other eigenvalue?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> 0.</u> Otherwise <span class="math inline">\(|A| \ne 0\)</span>.</p>
+</div></details></li>
+<li><p>True or false: If an <span class="math inline">\(n\times{n}\)</span> matrix <span class="math inline">\(A\)</span> has <span class="math inline">\(n\)</span> linearly independent eigenvectors, then <span class="math inline">\(A\)</span> is invertible:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> False:</u> one or more eigenvalues may be 0. Linear independence of eigenvectors means a matrix is diagonalizable.</p>
+</div></details></li>
+<li><p>True or false: If <span class="math inline">\(Q\)</span> is a square orthogonal matrix then both <span class="math inline">\(Q^{\rm T}Q=I\)</span> and <span class="math inline">\(Q Q^{\rm T}=I\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> True </u>. Both are only true if <span class="math inline">\(Q\)</span> is square (<span class="math inline">\(Q^{\rm T}Q=I\)</span> is always true even if <span class="math inline">\(Q\)</span> is rectangular).</p>
+</div></details></li>
+<li><p>If <span class="math inline">\(A\)</span> is 5x5 and has an eigenvalue = 0 with algebraic multiplicity 3, then the dimension of <span class="math inline">\(A\)</span>’s nullspace is:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u> 3 </u> (same as the the dimension of the eigenspace associated with <span class="math inline">\(\lambda=0\)</span>).</p>
+</div></details></li>
+</ol></li>
+<li><p>(2 + 1 points)</p>
+<ol>
+<li><p>Suppose a 2x2 matrix <span class="math inline">\(A\)</span> has the following properties:</p>
+<ol>
+<li><p><span class="math inline">\(A\)</span>’s trace is 2.</p></li>
+<li><p><span class="math inline">\(A\)</span>’s determinant is -8</p></li>
+</ol>
+<p>Determine <span class="math inline">\(A\)</span>’s eigenvalues.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We know that the product of <span class="math inline">\(A\)</span>’s eigenvalues is equal to its determinant. So we have <span class="math inline">\(\lambda_1 \lambda_2 = -8\)</span></p>
+<p>We also know that the trace of a matrix is equal to the sum of its eigenvalues: <span class="math inline">\(\lambda_1 + \lambda_2 = \mbox{Tr} A = 2\)</span>.</p>
+<p>Substitute <span class="math inline">\(\lambda_1 \lambda_2 = -8\)</span> as <span class="math inline">\(\lambda_1  = -8/\lambda_2\)</span> into the trace equation to obtain: <span class="math display">\[-8/\lambda_2 + \lambda_2 = 2.\]</span> This rearranges to <span class="math display">\[\lambda_2^2 -2 \lambda_2 -8 = 0.\]</span> We can eyeball this one: <span class="math display">\[(\lambda_2 + 2)(\lambda_2 -4) = 0.\]</span> So either <span class="math inline">\(\lambda_2 = -2\)</span> or <span class="math inline">\(4\)</span>. The choice doesn’t matter as <span class="math inline">\(\lambda_1\)</span> will be the opposite, using either the trace or product formulae.</p>
+<p>So the two eigenvalues are <span class="math inline">\(-2\)</span> and <span class="math inline">\(4\)</span>.</p>
+</div></details></li>
+<li><p>Given an arbitrary 2x2 matrix <span class="math inline">\(A\)</span> with distinct eigenvalues <span class="math inline">\(\lambda_1 \ne \lambda_2\)</span>, show that <span class="math inline">\(\vec{v}_1\)</span> spans the column space of <span class="math inline">\(A-\lambda_2 I\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We need to show that <span class="math inline">\((A-\lambda_2 I) \vec{x} = c \vec{v}_1\)</span> for all <span class="math inline">\(\vec{x} \in R^2\)</span>. In other words, <span class="math inline">\((A-\lambda_2)\)</span> sends every <span class="math inline">\(\vec{x}\)</span> to some multiple of <span class="math inline">\(\vec{v}_1\)</span>.</p>
+<p>Since <span class="math inline">\(\lambda_1 \ne \lambda_2\)</span>, we know that <span class="math inline">\(\vec{v}_1\)</span> and <span class="math inline">\(\vec{v}_2\)</span> are linearly independent and form a basis for <span class="math inline">\(R^2\)</span>. We can therefore write any <span class="math inline">\(\vec{x} \in R^2\)</span> as <span class="math inline">\(\vec{x} = c_1 \vec{v}_1 + c_2 \vec{v}_2\)</span>.</p>
+<p>Now: <span class="math display">\[\begin{align*}
+       (A-\lambda_2 I) \vec{x} 
+       &amp; = 
+       (A-\lambda_2 I)  (c_1 \vec{v}_1 + c_2 \vec{v}_2)
+       \\
+       &amp; =
+       c_1 (A-\lambda_2 I) \vec{v}_1 + c_2 (A-\lambda_2 I) \vec{v}_2
+       \\
+       &amp; =
+       c_1 (A \vec{v}_1
+       - \lambda_2 I \vec{v}_1) 
+       + c_2 (A \vec{v}_2
+       - \lambda_2 I \vec{v}_2)
+       \\
+       &amp; =
+       c_1 (\lambda_1 \vec{v}_1
+       - \lambda_2 \vec{v}_1 ) 
+       + \underbrace{c_2 \cancel{( \lambda_2 \vec{v}_2
+       - \lambda_2 \vec{v}_2 )}}_{0}
+       \\
+       &amp; =
+       c_1 (\lambda_1 - \lambda_2) \vec{v}_1
+       \\
+       &amp; \propto \vec{v}_1.
+       \\
+\end{align*}\]</span></p>
+<p>We therefore see that any <span class="math inline">\(\vec{x}\)</span> is mapped by <span class="math inline">\((A-\lambda_2 I)\)</span> to a multiple of <span class="math inline">\(\vec{v}_1\)</span>, which therefore is a basis vector for <span class="math inline">\(C(A-\lambda_2 I)\)</span>. (Note that <span class="math inline">\(\lambda_1 \ne \lambda_2\)</span> matters since otherwise the column space would (absurdly) be <span class="math inline">\(\{\vec{0} \}\)</span>.</p>
+<p>We observe that <span class="math inline">\(\vec{v}_2\)</span> is similarly in the column space of <span class="math inline">\(A-\lambda_1 I\)</span>.</p>
+<p>Finally, for <span class="math inline">\(n\times{n}\)</span> matrices, with <span class="math inline">\(n\)</span> distinct eigenvalues, we can see that the column space of <span class="math inline">\(A-\lambda_i I\)</span> is spanned by all eigenvectors of <span class="math inline">\(A\)</span> with the exclusion of <span class="math inline">\(\vec{v}_i\)</span>.</p>
+</div></details></li>
+</ol></li>
+</ol>
+</div></section>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

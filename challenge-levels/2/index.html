@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge level 2 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/" class=on>Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Challenge levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-asteroids-1-300x.png" alt="Pencil sketch of Asteroids"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pacman-1-300x.png" alt="Pencil sketch of Pacman"><img class="sketch" loading="lazy" src="../../sketches/level-logos-donkey-kong-1-300x.png" alt="Pencil sketch of Donkey Kong"></div><h1>Challenge level 2</h1><p class="lede">Week 8. Covers levels 4&ndash;6: <a href="../../levels/04/">Level 4</a>, <a href="../../levels/05/">Level 5</a>, <a href="../../levels/06/">Level 6</a>.</p><p><b>Episodes:</b> <a href="../../episodes/08a/">8a</a>, <a href="../../episodes/08b/">8b</a>, <a href="../../episodes/08c/">8c</a>, <a href="../../episodes/09a/">9a</a>, <a href="../../episodes/09b/">9b</a>, <a href="../../episodes/09c/">9c</a>, <a href="../../episodes/09d/">9d</a>, <a href="../../episodes/09e/">9e</a>, <a href="../../episodes/09f/">9f</a>, <a href="../../episodes/09g/">9g</a>, <a href="../../episodes/10a/">10a</a>, <a href="../../episodes/11a/">11a</a>, <a href="../../episodes/11b/">11b</a>, <a href="../../episodes/11c/">11c</a>, <a href="../../episodes/11d/">11d</a>, <a href="../../episodes/12a/">12a</a>, <a href="../../episodes/13a/">13a</a>, <a href="../../episodes/13b/">13b</a>, <a href="../../episodes/14a/">14a</a>, <a href="../../episodes/14b/">14b</a>, <a href="../../episodes/14c/">14c</a>, <a href="../../episodes/14d/">14d</a>, <a href="../../episodes/15a/">15a</a>, <a href="../../episodes/15b/">15b</a>, <a href="../../episodes/15c/">15c</a>, <a href="../../episodes/15d/">15d</a>, <a href="../../episodes/15e/">15e</a></p><p>Take the <a href="#practice">practice version</a> first, under real conditions, then the <a href="#real">challenge level</a> itself. Solutions are folded away under every problem.</p><section class="exam" id="practice"><h2>Practice challenge level</h2><div class="rules"><p>Total points: 24 (3 points per question); Time allowed: 75 minutes.</p><p>Current brains only: no notes, calculators or similar gadgets. For full points, show all your working clearly.</p></div><div class="problems"><ol>
+<li><p>Below, draw the abstract ‘big picture’ of <span class="math inline">\(\mathbf{A}\vec{x} = \vec{b}\)</span> for the case where <span class="math inline">\(\vec{b} = \vec{p} + \vec{e}\)</span> indicating<br />
+(a) the four fundamental spaces and their dimensions (in terms of <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, and <span class="math inline">\(r\)</span>),<br />
+(b) where <span class="math inline">\(\vec{0}\)</span>, <span class="math inline">\(\vec{x}_\ast\)</span>, <span class="math inline">\(\vec{x_r}\)</span>, <span class="math inline">\(\vec{x_n}\)</span>, <span class="math inline">\(\vec{b}\)</span>, <span class="math inline">\(\vec{p}\)</span>, and <span class="math inline">\(\vec{e}\)</span> live,<br />
+(c) where <span class="math inline">\(\mathbf{A}\)</span> sends vectors to from row space,<br />
+(d) where <span class="math inline">\(\mathbf{A}\)</span> sends vectors to from nullspace (leave out what <span class="math inline">\(\mathbf{A}^{\rm T}\)</span> does),<br />
+(e) which space is <span class="math inline">\(R^n\)</span> and which is <span class="math inline">\(R^m\)</span>, and<br />
+(f) the orthogonality of subspaces.<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><img src="../figures/linearalgebra_bigpicture4.png" alt="image" /></p>
+</div></details></li>
+<li><p>Questions 2, 3, 4, and 5 all concern the same matrix <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<p>For these questions, you will not need to do any row reduction as it has been done for you. If you find yourself doing row reduction, then you should stop.</p>
+<p>Given <span class="math display">\[\mathbf{A}= 
+  \left[
+    \begin{array}{cccc}
+      1 &amp; 2  &amp; 0 &amp; 3\\
+      -1 &amp; -2 &amp; 2 &amp; -2 \\
+      1 &amp; 2 &amp; 4 &amp; 5 \\
+    \end{array}
+  \right]\]</span><br />
+and that <span class="math inline">\([\mathbf{A}\, |\, \vec{b}\, ]\)</span> reduces to<br />
+<span class="math display">\[\left[
+    \begin{array}{cccc|c}
+      1 &amp; 2 &amp; 0 &amp; 3 &amp; b_1 \\
+      0 &amp; 0 &amp; 1 &amp; 1/2 &amp; (b_1 + b_2)/2 \\
+      0 &amp; 0 &amp; 0 &amp; 0 &amp; -3b_1 - 2b_2 + b_3 \\
+    \end{array}
+  \right]\]</span><br />
+and <span class="math inline">\(\mathbf{A}^{\rm T}\)</span> reduces to <span class="math display">\[\left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 3 \\
+      0 &amp; 1 &amp; 2 \\
+      0 &amp; 0 &amp; 0 \\
+      0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right]\]</span></p>
+<p>where <span class="math inline">\(\vec{b} = [b_1, b_2, b_3]^{\rm T}\)</span>, determine/identify the following:</p>
+<ol>
+<li><p><span class="math inline">\(\mathbf{A}\)</span>’s dimensions <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u><span class="math inline">\(m=3\)</span> and <span class="math inline">\(n=4\)</span></u>.</p>
+</div></details></li>
+<li><p><span class="math inline">\(\mathbf{A}\)</span>’s rank <span class="math inline">\(r\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u><span class="math inline">\(r=2\)</span></u>.</p>
+</div></details></li>
+<li><p>The dimension of <span class="math inline">\(\mathbf{A}\)</span>’s column space:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>dim <span class="math inline">\(C(\mathbf{A}) = r = 2\)</span></u>.</p>
+</div></details></li>
+<li><p>The dimension of <span class="math inline">\(\mathbf{A}\)</span>’s nullspace:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>dim <span class="math inline">\(N(\mathbf{A}) = n-r = 2\)</span></u>.</p>
+</div></details></li>
+<li><p>The dimension of <span class="math inline">\(\mathbf{A}\)</span>’s row space:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>dim <span class="math inline">\(C(\mathbf{A}^{\rm T}) = r = 2\)</span></u>.</p>
+</div></details></li>
+<li><p>The dimension of <span class="math inline">\(\mathbf{A}\)</span>’s left nullspace:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>dim <span class="math inline">\(N(\mathbf{A}^{\rm T}) = m - r = 1\)</span></u>.</p>
+</div></details></li>
+<li><p>The pivot columns of <span class="math inline">\(\mathbf{A}\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>Columns 1 and 3</u>.</p>
+</div></details></li>
+<li><p>The free columns of <span class="math inline">\(\mathbf{A}\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>Columns 2 and 4</u>.</p>
+</div></details></li>
+</ol></li>
+<li><ol>
+<li><p>Find a basis for the column space of <span class="math inline">\(\mathbf{A}\)</span> by finding a form for all possible <span class="math inline">\(\vec{b}\)</span> for which <span class="math inline">\(\mathbf{A}\vec{x} = \vec{b}\)</span> has a solution.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>From the row reduced form of <span class="math inline">\([\mathbf{A}\, |\, \vec{b}\, ]\)</span>, we see that we must have <span class="math inline">\(-3b_1 - 2b_2 + b_3 = 0\)</span> for a solution to exist. All vectors <span class="math inline">\(\vec{b}\)</span> for which is true gives us column space.</p>
+<p>We can write one of these variables in terms of the others, e.g., <span class="math inline">\(b_3 = 3b_1 + 2b_2\)</span> (<span class="math inline">\(b_1 = 1/3(-2b_2 + b_3)\)</span> and <span class="math inline">\(b_2 = 1/2(3b_1 - b_3)\)</span> also work).</p>
+<p>So: <span class="math display">\[\vec{b} 
+      = 
+      \left[
+        \begin{array}{c}
+          b_1 \\
+          b_2 \\
+          b_3 \\
+        \end{array}
+      \right]
+      = 
+      \left[
+        \begin{array}{c}
+          b_1 \\
+          b_2 \\
+          3b_1 + 2b_2 \\
+        \end{array}
+      \right]
+      = 
+      b_1
+      \left[
+        \begin{array}{c}
+          1 \\
+          0 \\
+          3 \\
+        \end{array}
+      \right]
+      +
+      b_2
+      \left[
+        \begin{array}{c}
+          0 \\
+          1  \\
+          2 \\
+        \end{array}
+      \right]\]</span> where <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_2 \in R\)</span>.</p>
+<p>Finally, we can identify a basis: <span class="math display">\[\left\{
+        \left[
+          \begin{array}{c}
+            1 \\
+            0 \\
+            3 \\
+          \end{array}
+        \right],
+        \left[
+          \begin{array}{c}
+            0 \\
+            1  \\
+            2 \\
+          \end{array}
+        \right]
+        \right\}\]</span></p>
+</div></details></li>
+<li><p>Find an alternative basis for <span class="math inline">\(\mathbf{A}\)</span>’s column space using a connection between <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>’s columns and <span class="math inline">\(\mathbf{A}\)</span>’s columns. State what this connection is.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The pivot columns of <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> show us which columns of <span class="math inline">\(\mathbf{A}\)</span> may be considered an independent set. Since the pivot columns are 1 and 3, we then have another acceptable basis for <span class="math inline">\(C(\mathbf{A})\)</span>: <span class="math display">\[\left\{
+        \left[
+          \begin{array}{c}
+            1 \\
+            -1 \\
+            1 \\
+          \end{array}
+        \right],
+        \left[
+          \begin{array}{c}
+            0 \\
+            2 \\
+            4 \\
+          \end{array}
+        \right]
+        \right\}\]</span></p>
+</div></details></li>
+<li><p>Finally, find a basis of <span class="math inline">\(C(\mathbf{A})\)</span> a third way using the reduced form of <span class="math inline">\(\mathbf{A}^{\rm T}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>This is easy: we just read off the non-zero rows of <span class="math inline">\(\mathbf{A}^{\rm T}\)</span> to find the same basis as we did in part (a): <span class="math display">\[\left\{
+        \left[
+          \begin{array}{c}
+            1 \\
+            0 \\
+            3 \\
+          \end{array}
+        \right],
+        \left[
+          \begin{array}{c}
+            0 \\
+            1  \\
+            2 \\
+          \end{array}
+        \right]
+        \right\}\]</span></p>
+</div></details></li>
+</ol></li>
+<li><ol>
+<li><p>Find a basis for the nullspace of <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For <span class="math inline">\(\mathbf{A}\)</span>’s nullspace, we have to find all <span class="math inline">\(\vec{x}\)</span> for which <span class="math inline">\(\mathbf{A}\vec{x} = \vec{0}\)</span> is true.</p>
+<p>Setting <span class="math inline">\(\vec{b}=0\)</span> in the reduced row form of <span class="math inline">\([\mathbf{A}\, |\, \vec{b}\, ]\)</span>, we have two equations: <span class="math display">\[x_1 + 2x_2 + 3x_4 = 0 \mbox{\ and \ }
+      x_3 +1/2 x_4 = 0.\]</span> We rearrange to express the pivot variables in terms of the free variables: <span class="math display">\[x_1 = - 2x_2 - 3x_4 \mbox{\ and \ }
+      x_3  - 1/2 x_4.\]</span> Substituting into <span class="math inline">\(\vec{x}\)</span> we obtain <span class="math display">\[\vec{x} 
+      = 
+      \left[
+        \begin{array}{c}
+          x_1 \\
+          x_2 \\
+          x_3 \\
+          x_4 \\
+        \end{array}
+      \right]
+      = 
+      \left[
+        \begin{array}{c}
+          -2x_2 -3x_4\\
+          x_2 \\
+          -1/2 x_4 \\
+          x_4 \\
+        \end{array}
+      \right]
+      = 
+      x_2
+      \left[
+        \begin{array}{c}
+          -2 \\
+          1 \\
+          0 \\
+          0 \\
+        \end{array}
+      \right]
+      +
+      x_4 
+      \left[
+        \begin{array}{c}
+          -3 \\
+          0 \\
+          -1/2 \\
+          1 \\
+        \end{array}
+      \right]\]</span> where <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_4 \in R\)</span>.</p>
+<p>Our basis is: <span class="math display">\[\left\{
+        \left[
+          \begin{array}{c}
+            -2 \\
+            1 \\
+            0 \\
+            0 \\
+          \end{array}
+        \right],
+        \left[
+          \begin{array}{c}
+            -3 \\
+            0 \\
+            -1/2 \\
+            1 \\
+          \end{array}
+        \right]
+      \right\}\]</span></p>
+</div></details></li>
+<li><p>Find a basis for the row space of <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>A basis for row space is given by the non-zero rows in the reduced row echelon form: <span class="math display">\[\left\{
+      \left[
+        \begin{array}{c}
+          1 \\
+          2 \\
+          0 \\
+          3 \\
+        \end{array}
+      \right],
+      \left[
+        \begin{array}{c}
+          0 \\
+          0 \\
+          1 \\
+          1/2 \\
+        \end{array}
+      \right]
+    \right\}\]</span></p>
+</div></details></li>
+<li><p>Find a basis for the left nullspace of <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We have to find all solutions to <span class="math inline">\(\vec{y}^{\rm T}\mathbf{A}= \vec{0}^{\rm T}\)</span> or equivalently all solutions to <span class="math inline">\(\mathbf{A}^{\rm T} \vec{y} = \vec{0}\)</span>. Using the reduced row version of <span class="math inline">\(\mathbf{A}^{\rm T}\)</span>, we have two equations: <span class="math display">\[y_1 + 3y_3 = 0 \mbox{ \ and \ } y_2 + 2 y_3 = 0.\]</span> We next express <span class="math inline">\(y_1\)</span> and <span class="math inline">\(y_2\)</span> in terms of <span class="math inline">\(y_3\)</span>: <span class="math display">\[y_1 = -  3y_3  \mbox{ \ and \ } y_2 = - 2 y_3.\]</span> So: <span class="math display">\[\vec{y}
+  =
+  \left[
+    \begin{array}{c}
+      y_1 \\
+      y_2 \\
+      y_3 \\
+    \end{array}
+  \right]
+  = 
+  \left[
+    \begin{array}{c}
+      -3y_3 \\
+      -2y_3 \\
+      y_3 \\
+    \end{array}
+  \right]
+  = 
+  y_3 
+  \left[
+    \begin{array}{c}
+      -3 \\
+      -2 \\
+      1 \\
+    \end{array}
+  \right]\]</span> where <span class="math inline">\(y_3 \in R\)</span>. Check that this works with original <span class="math inline">\(\mathbf{A}\)</span>... yes.</p>
+<p>Our basis here is thus: <span class="math display">\[\left\{
+    \left[
+      \begin{array}{c}
+        -3 \\
+        -2 \\
+        1 \\
+      \end{array}
+    \right]
+  \right\}\]</span></p>
+</div></details></li>
+</ol></li>
+<li><ol>
+<li><p>Show that only one of <span class="math inline">\(\vec{b}_1 = [1, 1, 5]^{\rm T}\)</span> and <span class="math inline">\(\vec{b}_2 = [1, 1, 1 ]^{\rm T}\)</span> belongs to <span class="math inline">\(\mathbf{A}\)</span>’s column space.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For <span class="math inline">\(\vec{b}\)</span> to belong to <span class="math inline">\(\mathbf{A}\)</span>’s column space, its entries must satisfy <span class="math inline">\(-3b_1 -2b_2 + b_3=0\)</span>.</p>
+<p>Check <span class="math inline">\(\vec{b_1}\)</span>: -3 -2 +5 = 0. Okay.</p>
+<p>Check <span class="math inline">\(\vec{b_2}\)</span>: -3 -2 + 1 = -4. Not good.</p>
+</div></details></li>
+<li><p>For the vector above that does belong to <span class="math inline">\(\mathbf{A}\)</span>’s column space, find the general solution to <span class="math inline">\(\mathbf{A}\vec{x} = \vec{b}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For <span class="math inline">\(\vec{b_1}\)</span>, the reduced form of <span class="math inline">\([\mathbf{A}\, |\, \vec{b}\, ]\)</span> is <span class="math display">\[\left[
+    \begin{array}{cccc|c}
+      1 &amp; 2 &amp; 0 &amp; 3 &amp; 1\\
+      0 &amp; 0 &amp; 1 &amp; 1/2 &amp; 1 \\
+      0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right]\]</span> We proceed as for finding the nullspace by rearranging the two equations to find the pivot variables in terms of the free variables: <span class="math display">\[\vec{x} 
+  = 
+  \left[
+    \begin{array}{c}
+      1 - 2x_2 -3x_4  \\
+      x_2 \\
+      1 -1/2 x_4  \\
+      x_4 \\
+    \end{array}
+  \right]
+  = 
+  \underbrace{
+  \left[
+    \begin{array}{c}
+      1 \\
+      0 \\
+      1 \\
+      0 \\
+    \end{array}
+  \right]
+  }_{x_p}
+  +
+  \underbrace{
+    x_2 
+    \left[
+      \begin{array}{c}
+        -2 \\
+        1 \\
+        0 \\
+        0 \\
+      \end{array}
+    \right]
+    +
+    x_4
+    \left[
+      \begin{array}{c}
+        -3 \\
+        0 \\
+        -1/2 \\
+        1 \\
+      \end{array}
+    \right]
+  }_{x_h}\]</span> where <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_4 \in R\)</span>.</p>
+</div></details></li>
+</ol></li>
+<li><ol>
+<li><p>For <span class="math inline">\(\mathbf{A}=
+\left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    0 &amp; 1 \\
+    0 &amp; 2 \\
+  \end{array}
+\right]\)</span> and <span class="math inline">\(\vec{b}
+=
+\left[
+  \begin{array}{cc}
+    2 \\
+    -5 \\
+    0 \\
+  \end{array}
+\right]\)</span>, solve the normal equation <span class="math inline">\(\mathbf{A}^{\rm T} \mathbf{A}\vec{x}^\ast = \mathbf{A}^{\rm T} \vec{b}\)</span> to find <span class="math inline">\(\vec{x}^\ast\)</span>, the least squares solution to <span class="math inline">\(\mathbf{A}\vec{x} = \vec{b}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First, <span class="math inline">\(\mathbf{A}^{\rm T} \mathbf{A}= 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      0 &amp; 5 \\
+    \end{array}
+  \right]\)</span> and <span class="math inline">\(\mathbf{A}^{\rm T} \vec{b} = 
+  \left[
+    \begin{array}{c}
+      2 \\
+      -5 \\
+    \end{array}
+  \right].\)</span></p>
+<p>Our problem becomes <span class="math display">\[\left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      0 &amp; 5 \\
+    \end{array}
+  \right]
+  \vec{x}^\ast
+  = 
+  \left[
+    \begin{array}{c}
+      2 \\
+      -5 \\
+    \end{array}
+  \right].\]</span> Row reduction is already done and we can read off the solutions: <span class="math display">\[\vec{x}^\ast 
+  = 
+  \left[
+    \begin{array}{c}
+      2 \\
+      -1 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>Using the <span class="math inline">\(\vec{x}^\ast\)</span> you found above, find <span class="math inline">\(\vec{p}\)</span>, the part of <span class="math inline">\(\vec{b}\)</span> that lives in column space. (Hint: <span class="math inline">\(\mathbf{A}\vec{x}^\ast = \vec{p}\)</span>.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\vec{p} = \mathbf{A}\vec{x}^\ast = 
+  \left[
+    \begin{array}{c}
+      2 \\
+      -1 \\
+      -2 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>Hence find <span class="math inline">\(\vec{e}\)</span>, the part of <span class="math inline">\(\vec{b}\)</span> that lives in left nullspace, and check that <span class="math inline">\(\vec{e}^{\rm T} \mathbf{A}= \vec{0}^{\rm T}\)</span>.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\vec{e} = \vec{b} - \vec{p}
+  = 
+  \left[
+    \begin{array}{c}
+      0 \\
+      -4 \\
+      2 \\
+    \end{array}
+  \right].\]</span> And we have <span class="math inline">\(\vec{e}^{\rm T} \mathbf{A}= [\, 0 \ 0\, ]\)</span>.</p>
+</div></details></li>
+<li><p>For the four general cases of <span class="math inline">\(\mathbf{A}\vec{x} = \vec{b}\)</span> below:</p>
+<ol>
+<li><p>give an example reduced row echelon form matrix <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>;</p></li>
+<li><p>sketch the appropriate cartoon abstract ‘big pictures’;</p></li>
+<li><p>indicate the number of possible solutions (0, 1, or <span class="math inline">\(\infty\)</span>);</p></li>
+<li><p>and note whether or not nullspace and left nullspace are equal to <span class="math inline">\(\{ \vec{0} \}\)</span> (Y/N).</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">case</th>
+<th style="text-align: left;">example <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span></th>
+<th style="text-align: left;">big picture</th>
+<th style="text-align: left;">#<br />
+solutions</th>
+<th style="text-align: left;"><span class="math inline">\(N(\mathbf{A})\)</span><br />
+<span class="math inline">\(= \{\vec{0}\}\)</span>?</th>
+<th style="text-align: left;"><span class="math inline">\(N(\mathbf{A}^{\rm T})\)</span><br />
+<span class="math inline">\(=\{\vec{0}\}\)</span>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m = r\)</span><br />
+<span class="math inline">\(n = r\)</span></td>
+<td style="text-align: left;"><span> <span class="math inline">\(\left[\begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 1 \\
+        \end{array}\right]\)</span> </span></td>
+<td style="text-align: left;"><img src="../figures/linearalgebra_bigpicture_solutions2cartoon.png" alt="image" /></td>
+<td style="text-align: left;">1 always</td>
+<td style="text-align: left;">Y</td>
+<td style="text-align: left;">Y</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m = r\)</span>, <span class="math inline">\(n &gt; r\)</span></td>
+<td style="text-align: left;"><span> <span class="math inline">\(\left[\begin{array}{cccc}
+        1 &amp; 0 &amp; 0 &amp; 3 \\
+        0 &amp; 1 &amp; 0 &amp; -2 \\
+        0 &amp; 0 &amp; 1 &amp; 1 \\
+        \end{array}\right]\)</span> </span></td>
+<td style="text-align: left;"><img src="../figures/linearalgebra_bigpicture_solutions3cartoon.png" alt="image" /></td>
+<td style="text-align: left;"><span class="math inline">\(\infty\)</span> always</td>
+<td style="text-align: left;">N</td>
+<td style="text-align: left;">Y</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m &gt; r\)</span>, <span class="math inline">\(n = r\)</span></td>
+<td style="text-align: left;"><span> <span class="math inline">\(\left[\begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 1 \\
+        0 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 0 \\
+        \end{array}\right]\)</span> </span></td>
+<td style="text-align: left;"><img src="../figures/linearalgebra_bigpicture_solutions4cartoon.png" alt="image" /></td>
+<td style="text-align: left;">0 or 1</td>
+<td style="text-align: left;">Y</td>
+<td style="text-align: left;">N</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m &gt; r\)</span>, <span class="math inline">\(n &gt; r\)</span></td>
+<td style="text-align: left;"><span> <span class="math inline">\(\left[\begin{array}{cccc}
+        1 &amp; 0 &amp; -2 &amp; 2\\
+        0 &amp; 1 &amp; -3 &amp; 4\\
+        0 &amp; 0 &amp; 0  &amp; 0\\
+        \end{array}\right]\)</span> </span></td>
+<td style="text-align: left;"><img src="../figures/linearalgebra_bigpicture_solutions1cartoon.png" alt="image" /></td>
+<td style="text-align: left;">0 or <span class="math inline">\(\infty\)</span></td>
+<td style="text-align: left;">N</td>
+<td style="text-align: left;">N</td>
+</tr>
+</tbody>
+</table>
+</div></details></li>
+<li><ol>
+<li><p>Create an example 3 by 3 matrix whose pivot columns are 1 and 2 and whose column space is spanned by the vectors <span class="math inline">\(\left[
+  \begin{array}{c}
+    -2 \\
+    1 \\
+    3 \\
+  \end{array}
+\right]\)</span> and <span class="math inline">\(\left[
+  \begin{array}{c}
+    1 \\
+    0 \\
+    2 \\
+  \end{array}
+\right]\)</span> and whose nullspace is spanned by <span class="math inline">\(\left[
+  \begin{array}{c}
+    1 \\
+    1 \\
+    1 \\
+  \end{array}
+\right].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We start by placing the column vectors in the first two columns (this is arbitrary but simple, we could do other things): <span class="math display">\[\mathbf{A}= 
+  \left[
+    \begin{array}{ccc}
+      -2 &amp; 1 &amp; a \\
+      1 &amp; 0 &amp; b \\
+      3 &amp; 2 &amp; c \\
+    \end{array}
+  \right].\]</span> We determine the unkowns by requiring <span class="math inline">\((1, 1, 1)\)</span> to be a null vector. This is a special kind of null vector—it means that each row must sum to 0. The answer is <span class="math display">\[\mathbf{A}= 
+  \left[
+    \begin{array}{ccc}
+      -2 &amp; 1 &amp; 1 \\
+      1 &amp; 0 &amp; -1 \\
+      3 &amp; 2 &amp; -5 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>What is the reduced row echelon form <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> of all matrices as specified in (a)?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We know our matrix has rank <span class="math inline">\(r=2\)</span>. This is because the column space is <em>spanned</em> by two linearly independent vectors. (Since the nullspace is spanned by 1 vector, it is 1 dimensional; this gives <span class="math inline">\(n - r = 1 \leadsto r = 2\)</span>, and is consistent with the column space’s structure).</p>
+<p>Our <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> must be of the form <span class="math display">\[\mathbf{R}_{\mathbf{A}} = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; a \\
+      0 &amp; 1 &amp; b \\
+      0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right].\]</span> We must have the same null vector and this gives <span class="math display">\[\mathbf{R}_{\mathbf{A}} =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; -1 \\
+      0 &amp; 1 &amp; -1 \\
+      0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>If <span class="math inline">\(\mathbf{A}\)</span> is an <span class="math inline">\(m\)</span> by <span class="math inline">\(n\)</span> matrix with <span class="math inline">\(m\)</span> independent rows (i.e., <span class="math inline">\(r=m\)</span>), show that the <span class="math inline">\(m\)</span> by <span class="math inline">\(m\)</span> matrix <span class="math inline">\(\mathbf{A}\mathbf{A}^{\rm T}\)</span> also has <span class="math inline">\(m\)</span> independent rows and is therefore invertible.</p>
+<p>(Hint: consider what <span class="math inline">\(\mathbf{A}\)</span>’s left nullspace must be, and how this space and <span class="math inline">\(\mathbf{A}\mathbf{A}^{\rm T}\)</span>’s left nullspace are related.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>If <span class="math inline">\(\mathbf{A}\)</span>’s rows are independent then the only linear combination of them that gives zilch is the one taking 0 of each row (this is the definition). Vectors living in left nullspace effectively combine the rows of <span class="math inline">\(\mathbf{A}\)</span> through the multiplication <span class="math inline">\(y^{\rm T} \mathbf{A}\)</span>. (This is the same as the column picture where we combine columns by multiplying by <span class="math inline">\(\vec{x}\)</span>.) All of this leads to this observation: row independence means the left nullspace of <span class="math inline">\(\mathbf{A}\)</span> has only the zero vector in it.</p>
+<p>And to show that <span class="math inline">\(\mathbf{A}\mathbf{A}^{\rm T}\)</span>’s rows are also independent, we need to show its left nullspace is also <span class="math inline">\(\{ \vec{0} \}\)</span>.</p>
+<p>The plan: show that the left nullspace of <span class="math inline">\(\mathbf{A}\)</span> is the same as that of <span class="math inline">\(\mathbf{A}\mathbf{A}^{\rm T}\)</span> by proving that a vector in either space must also be in the other. (Note that the length of the zero vector changes as we make calculations below and we probably should indicate which space it resides in.)</p>
+<p>(1) If <span class="math inline">\(\vec{y}^{\rm T} \mathbf{A}= \vec{0}^{\rm T}\)</span> (i.e., <span class="math inline">\(\vec{y} \in N(\mathbf{A}^{\rm T})\)</span>) then <span class="math inline">\(\vec{y}^{\rm T} \mathbf{A}\mathbf{A}^{\rm T} = (\vec{y}^{\rm T} \mathbf{A}) \mathbf{A}^{\rm T}
+  = \vec{0}^{\rm T} \mathbf{A}^{\rm T} = \vec{0}^{\rm T}\)</span>.</p>
+<p>(2) If <span class="math inline">\(\vec{y}^{\rm T} \mathbf{A}\mathbf{A}^{\rm T} = \vec{0}^{\rm T}\)</span> (i.e., <span class="math inline">\(\vec{y} \in N(\mathbf{A}\mathbf{A}^{\rm T})\)</span>) then we can postmultiply by <span class="math inline">\(\vec{y}\)</span> as follows: <span class="math display">\[\vec{y}^{\rm T} \mathbf{A}\mathbf{A}^{\rm T} \vec{y} = \vec{0}^{\rm T} \vec{y}\]</span> <span class="math display">\[\leadsto \vec{y}^{\rm T} \mathbf{A}\mathbf{A}^{\rm T} \vec{y} = 0\]</span> <span class="math display">\[\leadsto (\mathbf{A}^{\rm T} \vec{y})^{\rm T}  \mathbf{A}^{\rm T} \vec{y} = 0\]</span> (where we have used <span class="math inline">\((B_1 B_2)^{\rm T} = B_2^{\rm T} B_1^{\rm T}\)</span>) <span class="math display">\[\leadsto \left| \mathbf{A}^{\rm T} \vec{y}\right|^2 = 0\]</span> So, we have <span class="math inline">\(\left| \mathbf{A}^{\rm T} \vec{y}\right| = 0\)</span>. If the length of a vector is 0 then it has to be the zero vector. We thus have <span class="math inline">\(y \in N(\mathbf{A}^{\rm T})\)</span> and our proof and brains are finished.</p>
+</div></details></li>
+</ol>
+<p><strong>Doodling space:</strong></p></li>
+</ol>
+</div></section><section class="exam" id="real"><h2>Challenge level 2</h2><div class="rules"><p>Total points: 24 (3 per question); Time allowed: 75 minutes. Smile. Bite Stick.</p><p>Current brains only: no notes, calculators or similar gadgets. For full points, show all your working clearly.</p></div><div class="problems"><ol>
+<li><p>Below, draw the abstract ‘big picture’ of <span class="math inline">\(A\vec{x} = \vec{b}\)</span> for the case where <span class="math inline">\(\vec{b} = \vec{p} + \vec{e}\)</span> indicating<br />
+(a) the four fundamental spaces and their dimensions (in terms of <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, and <span class="math inline">\(r\)</span>),<br />
+(b) where <span class="math inline">\(\vec{0}\)</span>, <span class="math inline">\(\vec{x}_\ast\)</span>, <span class="math inline">\(\vec{x_r}\)</span>, <span class="math inline">\(\vec{x_n}\)</span>, <span class="math inline">\(\vec{b}\)</span>, <span class="math inline">\(\vec{p}\)</span>, and <span class="math inline">\(\vec{e}\)</span> live,<br />
+(c) where <span class="math inline">\(A\)</span> sends vectors to from row space,<br />
+(d) where <span class="math inline">\(A\)</span> sends vectors to from nullspace (leave out what <span class="math inline">\(A^{\rm T}\)</span> does),<br />
+(e) which space is <span class="math inline">\(R^n\)</span> and which is <span class="math inline">\(R^m\)</span>, and<br />
+(f) the orthogonality of subspaces.<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><img src="../figures/linearalgebra_bigpicture4.png" alt="image" /></p>
+</div></details></li>
+<li><p>Questions 2, 3, 4, and 5 all concern the same matrix <span class="math inline">\(A\)</span>.</p>
+<p>For these questions, you will not need to do any row reduction as it has been done for you. If you find yourself doing row reduction, then you should stop.</p>
+<p>Given <span class="math display">\[A = 
+  \left[
+    \begin{array}{cccc}
+      1 &amp; 1 &amp; -2 &amp; 5  \\
+      2 &amp; 3 &amp; -4 &amp; 13 \\
+      2 &amp; 2 &amp; -4 &amp; 10  \\
+    \end{array}
+  \right]\]</span><br />
+and that <span class="math inline">\([A\, |\, \vec{b}\, ]\)</span> reduces to<br />
+<span class="math display">\[[R\, |\, \vec{d}\, ] = 
+  \left[
+    \begin{array}{cccc|c}
+      1 &amp;  0 &amp; -2 &amp; 2 &amp; 3b_1 - b_2 \\
+      0 &amp;  1 &amp; 0 &amp; 3 &amp; b_2 - 2b_1 \\
+      0 &amp;  0 &amp; 0 &amp; 0 &amp; b_3 - 2b_1 \\
+    \end{array}
+  \right]\]</span><br />
+and <span class="math inline">\(A^{\rm T}\)</span> reduces to <span class="math display">\[\left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 2 \\
+      0 &amp; 1 &amp; 0 \\
+      0 &amp; 0 &amp; 0 \\
+      0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right]\]</span></p>
+<p>where <span class="math inline">\(\vec{b} = [\, b_1\ b_2\ b_3\, ]^{\rm T}\)</span>, determine/identify the following:</p>
+<ol>
+<li><p><span class="math inline">\(A\)</span>’s dimensions <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u><span class="math inline">\(m=3\)</span> and <span class="math inline">\(n=4\)</span></u>.</p>
+</div></details></li>
+<li><p><span class="math inline">\(A\)</span>’s rank <span class="math inline">\(r\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u><span class="math inline">\(r=2\)</span></u>.</p>
+</div></details></li>
+<li><p>The dimension of <span class="math inline">\(A\)</span>’s column space:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>dim <span class="math inline">\(C(A) = r = 2\)</span></u>.</p>
+</div></details></li>
+<li><p>The dimension of <span class="math inline">\(A\)</span>’s nullspace:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>dim <span class="math inline">\(N(A) = n-r = 2\)</span></u>.</p>
+</div></details></li>
+<li><p>The dimension of <span class="math inline">\(A\)</span>’s row space:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>dim <span class="math inline">\(C(A^{\rm T}) = r = 2\)</span></u>.</p>
+</div></details></li>
+<li><p>The dimension of <span class="math inline">\(A\)</span>’s left nullspace:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>dim <span class="math inline">\(N(A^{\rm T}) = m - r = 1\)</span></u>.</p>
+</div></details></li>
+<li><p>The pivot columns of <span class="math inline">\(A\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>Columns 1 and 2</u>.</p>
+</div></details></li>
+<li><p>The free columns of <span class="math inline">\(A\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><u>Columns 3 and 4</u>.</p>
+</div></details></li>
+</ol></li>
+<li><ol>
+<li><p>Find a basis for the column space of <span class="math inline">\(A\)</span> by finding a form for all possible <span class="math inline">\(\vec{b}\)</span> for which <span class="math inline">\(A\vec{x} = \vec{b}\)</span> has a solution.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>From the row reduced form of <span class="math inline">\([A \, |\, \vec{b}\, ]\)</span>, we see that we must have <span class="math inline">\(b_3 - 2b_1= 0\)</span>. for a solution to exist. All vectors <span class="math inline">\(\vec{b}\)</span> for which this is true gives us column space.</p>
+<p>We can write one of these variables in terms of the others, e.g., <span class="math inline">\(b_3 = 2b_1\)</span> (<span class="math inline">\(b_1 = 1/2 b_3\)</span> also works).</p>
+<p>So: <span class="math display">\[\vec{b} 
+      = 
+      \left[
+        \begin{array}{c}
+          b_1 \\
+          b_2 \\
+          b_3 \\
+        \end{array}
+      \right]
+      = 
+      \left[
+        \begin{array}{c}
+          b_1 \\
+          b_2 \\
+          2b_1 \\
+        \end{array}
+      \right]
+      = 
+      b_1
+      \left[
+        \begin{array}{c}
+          1 \\
+          0 \\
+          2 \\
+        \end{array}
+      \right]
+      +
+      b_2
+      \left[
+        \begin{array}{c}
+          0 \\
+          1  \\
+          0 \\
+        \end{array}
+      \right]\]</span> where <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_2 \in R\)</span>.</p>
+<p>Finally, we can identify a basis: <span class="math display">\[\left\{
+        \left[
+          \begin{array}{c}
+            1 \\
+            0 \\
+            2 \\
+          \end{array}
+        \right],
+        \left[
+          \begin{array}{c}
+            0 \\
+            1  \\
+            0 \\
+          \end{array}
+        \right]
+        \right\}\]</span></p>
+</div></details></li>
+<li><p>Find an alternative basis for <span class="math inline">\(A\)</span>’s column space using a connection between <span class="math inline">\(R\)</span>’s columns and <span class="math inline">\(A\)</span>’s columns. State what this connection is.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The pivot columns of <span class="math inline">\(R\)</span> show us which columns of <span class="math inline">\(A\)</span> may be considered an independent set. Since the pivot columns are 1 and 2, we then have another acceptable basis for <span class="math inline">\(C(A)\)</span>: <span class="math display">\[\left\{
+        \left[
+          \begin{array}{c}
+            1 \\
+            2 \\
+            2 \\
+          \end{array}
+        \right],
+        \left[
+          \begin{array}{c}
+            1 \\
+            3  \\
+            2 \\
+          \end{array}
+        \right]
+        \right\}\]</span></p>
+</div></details></li>
+<li><p>Finally, find a basis of <span class="math inline">\(C(A)\)</span> a third way using the reduced form of <span class="math inline">\(A^{\rm T}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>This is easy: we just read off the non-zero rows of <span class="math inline">\(A^{\rm T}\)</span> to find the same basis as we did in part (a): <span class="math display">\[\left\{
+        \left[
+          \begin{array}{c}
+            1 \\
+            0 \\
+            2 \\
+          \end{array}
+        \right],
+        \left[
+          \begin{array}{c}
+            0 \\
+            1  \\
+            0 \\
+          \end{array}
+        \right]
+        \right\}\]</span></p>
+</div></details></li>
+</ol></li>
+<li><ol>
+<li><p>Find a basis for the nullspace of <span class="math inline">\(A\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For <span class="math inline">\(A\)</span>’s nullspace, we have to find all <span class="math inline">\(\vec{x}\)</span> for which <span class="math inline">\(A\vec{x} = \vec{0}\)</span> is true.</p>
+<p>Setting <span class="math inline">\(\vec{b}=0\)</span> in the reduced row form of <span class="math inline">\([A \, |\, \vec{b}\, ]\)</span>, we have two equations: <span class="math display">\[x_1 -2x_3 + 2x_4 = 0 \mbox{\ and \ }
+      x_2 +3x_4 = 0.\]</span> We rearrange to express the pivot variables in terms of the free variables: <span class="math display">\[x_1 = 2x_3 - 2x_4 \mbox{\ and \ }
+      x_2 = - 3 x_4.\]</span> Substituting into <span class="math inline">\(\vec{x}\)</span> we obtain <span class="math display">\[\vec{x} 
+      = 
+      \left[
+        \begin{array}{c}
+          x_1 \\
+          x_2 \\
+          x_3 \\
+          x_4 \\
+        \end{array}
+      \right]
+      = 
+      \left[
+        \begin{array}{c}
+          2x_3 -2x_4\\
+          -3 x_4 \\
+          x_3 \\
+          x_4 \\
+        \end{array}
+      \right]
+      = 
+      x_3
+      \left[
+        \begin{array}{c}
+          2 \\
+          0 \\
+          1 \\
+          0 \\
+        \end{array}
+      \right]
+      +
+      x_4 
+      \left[
+        \begin{array}{c}
+          -2 \\
+          -3 \\
+          0 \\
+          1 \\
+        \end{array}
+      \right]\]</span> where <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_4 \in R\)</span>.</p>
+<p>Our basis is: <span class="math display">\[\left\{
+        \left[
+          \begin{array}{c}
+            2 \\
+            0 \\
+            1 \\
+            0 \\
+          \end{array}
+        \right],
+        \left[
+          \begin{array}{c}
+            -2 \\
+            -3 \\
+            0 \\
+            1 \\
+          \end{array}
+        \right]
+      \right\}\]</span></p>
+</div></details></li>
+<li><p>Find a basis for the row space of <span class="math inline">\(A\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>A basis for row space is given by the non-zero rows in the reduced row echelon form: <span class="math display">\[\left\{
+      \left[
+        \begin{array}{c}
+          1 \\
+          0 \\
+          -2 \\
+          2 \\
+        \end{array}
+      \right],
+      \left[
+        \begin{array}{c}
+          0 \\
+          1 \\
+          0 \\
+          3 \\
+        \end{array}
+      \right]
+    \right\}\]</span></p>
+</div></details></li>
+<li><p>Find a basis for the left nullspace of <span class="math inline">\(A\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We have to find all solutions to <span class="math inline">\(\vec{y}^{\rm T}A = \vec{0}^{\rm T}\)</span> or equivalently all solutions to <span class="math inline">\(A^{\rm T} \vec{y} = \vec{0}\)</span>. Using the reduced row version of <span class="math inline">\(A^{\rm T}\)</span>, we have two equations: <span class="math display">\[y_1 + 2y_3 = 0 \mbox{ \ and \ } y_2 = 0.\]</span> We next express <span class="math inline">\(y_1\)</span> and <span class="math inline">\(y_2\)</span> in terms of <span class="math inline">\(y_3\)</span>: <span class="math display">\[y_1 = - 2y_3  \mbox{ \ and \ } y_2 = 0\cdot y_3.\]</span> So: <span class="math display">\[\vec{y}
+  =
+  \left[
+    \begin{array}{c}
+      y_1 \\
+      y_2 \\
+      y_3 \\
+    \end{array}
+  \right]
+  = 
+  \left[
+    \begin{array}{c}
+      -2y_3 \\
+      0\cdot y_3 \\
+      y_3 \\
+    \end{array}
+  \right]
+  = 
+  y_3 
+  \left[
+    \begin{array}{c}
+      -2 \\
+      0 \\
+      1 \\
+    \end{array}
+  \right]\]</span> where <span class="math inline">\(y_3 \in R\)</span>. Check that this works with original <span class="math inline">\(A\)</span>... yes.</p>
+<p>Our basis here is thus: <span class="math display">\[\left\{
+    \left[
+      \begin{array}{c}
+        -2 \\
+        0 \\
+        1 \\
+      \end{array}
+    \right]
+  \right\}\]</span></p>
+</div></details></li>
+</ol></li>
+<li><ol>
+<li><p>Show that only one of <span class="math inline">\(\vec{b}_1 = [2, 1, 4]^{\rm T}\)</span> and <span class="math inline">\(\vec{b}_2 = [2, 1, 5 ]^{\rm T}\)</span> belongs to <span class="math inline">\(A\)</span>’s column space.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For <span class="math inline">\(\vec{b}\)</span> to belong to <span class="math inline">\(A\)</span>’s column space, its entries must satisfy <span class="math inline">\(b_3 -2b_1=0\)</span>.</p>
+<p>Check <span class="math inline">\(\vec{b_1}\)</span>: <span class="math inline">\(4 - 2\cdot 2 = 0\)</span>. Okay.</p>
+<p>Check <span class="math inline">\(\vec{b_2}\)</span>: <span class="math inline">\(5 - 2\cdot 2 = 1\)</span>. Not good.</p>
+</div></details></li>
+<li><p>For the vector above that does belong to <span class="math inline">\(A\)</span>’s column space, find the general solution to <span class="math inline">\(A\vec{x} = \vec{b}\)</span>. Identify which part of your solution is <span class="math inline">\(\vec{x}_p\)</span> and which is <span class="math inline">\(\vec{x}_h\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For <span class="math inline">\(\vec{b_1}\)</span>, the reduced form of <span class="math inline">\([A\, |\, \vec{b}\, ]\)</span> is <span class="math display">\[\left[
+    \begin{array}{cccc|c}
+      1 &amp; 0 &amp; -2 &amp; 2 &amp; 5\\
+      0 &amp; 1 &amp; 0 &amp; 3 &amp; -3 \\
+      0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right]\]</span> We proceed as for finding the nullspace by rearranging the two equations to find the pivot variables in terms of the free variables: <span class="math display">\[\vec{x} 
+  = 
+  \left[
+    \begin{array}{c}
+      5 + 2x_3 - 2x_4 \\
+      -3 + -3x_4  \\
+      x_3 \\
+      x_4 \\
+    \end{array}
+  \right]
+  = 
+  \underbrace{
+  \left[
+    \begin{array}{c}
+      5 \\
+      -3 \\
+      0 \\
+      0 \\
+    \end{array}
+  \right]
+  }_{x_p}
+  +
+  \underbrace{
+    x_3 
+    \left[
+      \begin{array}{c}
+        2 \\
+        0 \\
+        1 \\
+        0 \\
+      \end{array}
+    \right]
+    +
+    x_4
+    \left[
+      \begin{array}{c}
+        -2 \\
+        -3 \\
+        0 \\
+        1 \\
+      \end{array}
+    \right]
+  }_{x_h}\]</span> where <span class="math inline">\(x_3\)</span> and <span class="math inline">\(x_4 \in R\)</span>.</p>
+<p>Note that <span class="math inline">\(x_p \not \in C(A^{\rm T})\)</span>, i.e., the particular solution is a combination of a vector in row space and a vector in null space.</p>
+</div></details></li>
+</ol></li>
+<li><ol>
+<li><p>For <span class="math inline">\(A =
+\left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    1 &amp; 1 \\
+    0 &amp; 1 \\
+  \end{array}
+\right]\)</span> and <span class="math inline">\(\vec{b}
+=
+\left[
+  \begin{array}{cc}
+    3 \\
+    0 \\
+    0 \\
+  \end{array}
+\right]\)</span>, solve the normal equation <span class="math inline">\(A^{\rm T} A \vec{x}^\ast = A^{\rm T} \vec{b}\)</span> to find <span class="math inline">\(\vec{x}^\ast\)</span>, the least squares solution to <span class="math inline">\(A\vec{x} = \vec{b}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First, <span class="math inline">\(A^{\rm T} A  = 
+  \left[
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 2 \\
+    \end{array}
+  \right]\)</span> and <span class="math inline">\(A^{\rm T} \vec{b} = 
+  \left[
+    \begin{array}{c}
+      3 \\
+      0 \\
+    \end{array}
+  \right].\)</span></p>
+<p>Our problem becomes <span class="math display">\[\left[
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 2 \\
+    \end{array}
+  \right]
+  \vec{x}^\ast
+  = 
+  \left[
+    \begin{array}{c}
+      3 \\
+      0 \\
+    \end{array}
+  \right].\]</span> We can find the solution via row reduction or by premultiplying both sides by the inverse of <span class="math inline">\(\left[
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 2 \\
+    \end{array}
+  \right]
+  =  
+  \frac{1}{3}
+  \left[
+    \begin{array}{cc}
+      2 &amp; -1 \\
+      -1 &amp; 2 \\
+    \end{array}
+  \right].\)</span> We therefore have <span class="math display">\[\vec{x}^\ast 
+  = 
+  \frac{1}{3}
+  \left[
+    \begin{array}{cc}
+      2 &amp; -1 \\
+      -1 &amp; 2 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{c}
+      3 \\
+      0 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      2 \\
+      -1 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>Using the <span class="math inline">\(\vec{x}^\ast\)</span> you found above, find <span class="math inline">\(\vec{p}\)</span>, the part of <span class="math inline">\(\vec{b}\)</span> that lives in column space. (Hint: <span class="math inline">\(A\vec{x}^\ast = \vec{p}\)</span>.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\vec{p} = A \vec{x}^\ast = 
+  \left[
+    \begin{array}{c}
+      2 \\
+      1 \\
+      -1 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>Hence find <span class="math inline">\(\vec{e}\)</span>, the part of <span class="math inline">\(\vec{b}\)</span> that lives in left nullspace, and check that <span class="math inline">\(\vec{e}^{\rm T} A = \vec{0}^{\rm T}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\vec{e} = \vec{b} - \vec{p}
+  = 
+  \left[
+    \begin{array}{c}
+      1 \\
+      -1 \\
+      1 \\
+    \end{array}
+  \right].\]</span> And we have <span class="math inline">\(\vec{e}^{\rm T} A = [\, 0 \ 0\, ]\)</span>.</p>
+</div></details></li>
+</ol></li>
+<li><p>(a) Create an example 3 by 3 matrix whose pivot columns are 1 and 2 and whose column space is spanned by the vectors <span class="math inline">\(\left[
+  \begin{array}{c}
+    -2 \\
+    3 \\
+    1 \\
+  \end{array}
+\right]\)</span> and <span class="math inline">\(\left[
+  \begin{array}{c}
+    1 \\
+    2 \\
+    2 \\
+  \end{array}
+\right]\)</span> and whose nullspace is spanned by <span class="math inline">\(\left[
+  \begin{array}{c}
+    -1 \\
+    1 \\
+    3 \\
+  \end{array}
+\right].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We start by placing the column vectors in the first two columns (this is arbitrary but simple, we could do other things): <span class="math display">\[A = 
+  \left[
+    \begin{array}{ccc}
+      -2 &amp; 1 &amp; a \\
+      3 &amp; 2 &amp; b \\
+      1 &amp; 2 &amp; c \\
+    \end{array}
+  \right].\]</span> We determine the unknowns by requiring <span class="math inline">\((-1, 1, 3)\)</span> to be a null vector. This is a special kind of null vector—it means that each row must sum to 0. The answer is <span class="math display">\[A = 
+  \left[
+    \begin{array}{ccc}
+      -2 &amp; 1 &amp; -1 \\
+      3 &amp; 2 &amp; 1/3 \\
+      1 &amp; 2 &amp; -1/3 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details>
+<p>(b) Without reducing the example matrix you found, deduce the reduced row echelon form <span class="math inline">\(R\)</span> of all matrices as specified in (a).</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We know our matrix has rank <span class="math inline">\(r=2\)</span>. This is because (1) the column space is at least 2 dimensional meaning <span class="math inline">\(r \ge 2\)</span>, and (2) the nullspace is at least 1 dimensional meaning <span class="math inline">\(n - r \ge 1 \Rightarrow r \le 2\)</span>; these restrictions taken together show we have <span class="math inline">\(r=2\)</span>. Our <span class="math inline">\(R\)</span> must be of the form <span class="math display">\[R = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; a \\
+      0 &amp; 1 &amp; b \\
+      0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right].\]</span> We must have the same null vector and this gives <span class="math display">\[R =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 1/3 \\
+      0 &amp; 1 &amp; -1/3 \\
+      0 &amp; 0 &amp; 0 \\
+    \end{array}
+  \right].\]</span></p>
+<p>We could have performed row reduction on the <span class="math inline">\(A\)</span> found in part (a), but this is a stronger way to sort things out.</p>
+</div></details></li>
+<li><p>Consider a general <span class="math inline">\(m\)</span> by <span class="math inline">\(m\)</span> projection matrix <span class="math inline">\(P=A (A^{\rm T}A)^{-1} A^{\rm T}\)</span>. <span class="math inline">\(A\)</span> is <span class="math inline">\(m\)</span> by <span class="math inline">\(n\)</span> and its columns form a basis for an <span class="math inline">\(n\)</span>-dimensional subspace of <span class="math inline">\(R^m\)</span>, aka <span class="math inline">\(A\)</span>’s column space <span class="math inline">\(C(A)\)</span>.</p>
+<ol>
+<li><p>Show that <span class="math inline">\(P^2 = P\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We have <span class="math display">\[P^2 = [A (A^{\rm T}A)^{-1} A^{\rm T}] [ A (A^{\rm T}A)^{-1} A^{\rm T}]\]</span> <span class="math display">\[= A (A^{\rm T}A)^{-1} [A^{\rm T} A ] (A^{\rm T}A)^{-1} A^{\rm T}\]</span> <span class="math display">\[= A (A^{\rm T}A)^{-1} I  A^{\rm T}\]</span> <span class="math display">\[= A (A^{\rm T}A)^{-1}  A^{\rm T} = P\]</span></p>
+</div></details></li>
+<li><p>Given that <span class="math inline">\(P^2 = P\)</span>, show that <span class="math inline">\((I-P)^2 = (I-P)\)</span> where <span class="math inline">\(I\)</span> is the <span class="math inline">\(m\)</span> by <span class="math inline">\(m\)</span> identity matrix.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[(I - P)^2 = (I - P)(I-P) = I^2 - P I - IP + P^2\]</span> <span class="math display">\[= I - P - P + P  = I - P.\]</span></p>
+<p><span class="math inline">\((I-P)\)</span> therefore has the qualities of a projection matrix.</p>
+</div></details></li>
+<li><p>Given <span class="math inline">\(P\)</span> projects a vector <span class="math inline">\(\vec{b}\)</span> onto <span class="math inline">\(A\)</span>’s column space, what does <span class="math inline">\(I-P\)</span> do to <span class="math inline">\(\vec{b}\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(I - P\)</span> projects <span class="math inline">\(\vec{b}\)</span> onto <span class="math inline">\(A\)</span>’s left null space.</p>
+<p><span class="math display">\[(I-P) \vec{b} = I\vec{b} - P\vec{b} = \vec{b} - \vec{p} = \vec{e}\]</span>.</p>
+</div></details></li>
+</ol></li>
+</ol>
+</div></section>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

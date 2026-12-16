@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 2: Zork &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-zork-1-300x.png" alt="Pencil sketch of Zork"><img class="sketch" loading="lazy" src="../../sketches/level-logos-zork-2-300x.png" alt="Pencil sketch of Zork"></div><h1>Level 2: Zork (1977)</h1><p class="lede">Week 2 &middot; <a href="https://en.wikipedia.org/wiki/Zork">about the game</a></p><p><b>Episodes:</b> <a href="../../episodes/03a/">3a</a>, <a href="../../episodes/04a/">4a</a>, <a href="../../episodes/04b/">4b</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<li><p>Apply elimination to the 2 by 3 augmented matrix <span class="math inline">\([ \ A \ \ \vec{b} \ ]\)</span> for the equation given below. Do this using elimination matrix <span class="math inline">\(E_{21}\)</span>. What is the triangular system <span class="math inline">\(U\vec{x} = \vec{c}\)</span> ? What is the solution <span class="math inline">\(\vec{x}\)</span> ? <span class="math display">\[\left[
+    \begin{array}{cc}
+      2 &amp; 3 \\
+      4 &amp; 1 \\
+    \end{array}
+    \right]
+  \left[
+    \begin{array}{c}
+      x_1 \\
+      x_2 \\
+    \end{array}
+    \right]
+  = 
+  \left[
+    \begin{array}{c}
+      4 \\
+      -2 \\
+    \end{array}
+    \right]\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The augmented matrix is <span class="math display">\[\left[
+      \begin{array}{cc|c}
+        2 &amp; 3 &amp; 4 \\
+        4 &amp; 1 &amp; -2 \\
+      \end{array}
+      \right].\]</span> The first pivot is 2 and the multiplier is <span class="math inline">\(l_{21}=4/2=2\)</span>. The elimination matrix is then <span class="math display">\[E_{21}
+    =
+    \left[
+      \begin{array}{cc}
+        1 &amp; 0 \\
+        -l_{21} &amp; 1 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{cc}
+        1 &amp; 0 \\
+        -2 &amp; 1 \\
+      \end{array}
+      \right].\]</span> We perform elimination by premultiplying <span class="math inline">\([\ A\ |\ \vec{b}\ ]\)</span> with <span class="math inline">\(E_{21}\)</span>: <span class="math display">\[E_{21}
+    [\ A\ |\ \vec{b}\ ]
+    =
+    \left[
+      \begin{array}{cc}
+        1 &amp; 0 \\
+        -2 &amp; 1 \\
+      \end{array}
+      \right]
+    \left[
+      \begin{array}{cc|c}
+        2 &amp; 3 &amp; 4 \\
+        4 &amp; 1 &amp; -2 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{cc|c}
+        2 &amp; 3 &amp; 4 \\
+        0 &amp; -5 &amp; -10 \\
+      \end{array}
+      \right]
+    = [\ U\ |\ \vec{c}\ ]\]</span> where we have identified <span class="math inline">\(U\)</span> and <span class="math inline">\(\vec{c}\)</span>. We find <span class="math inline">\(\vec{x}\)</span> via back substitution. The second row is <span class="math inline">\(-5x_2 = -10\)</span> which gives <span class="math inline">\(x_2=2\)</span>. We next put <span class="math inline">\(x_2=2\)</span> into the first row, <span class="math inline">\(2x_1 + 3\times(2) = 4\)</span>, which gives <span class="math inline">\(x_1=-1\)</span>. Our solution is thus <span class="math inline">\(\vec{x} 
+    =
+    \left[
+      \begin{array}{c}
+        -1 \\
+        2 \\
+      \end{array}
+      \right]\)</span>.</p>
+</div></details></li>
+<li><p>Write down the 3 by 3 matrices that produce the following elimination or permutation steps:</p>
+<ol>
+<li><p><span class="math inline">\(E_{21}\)</span> subtracts 4 times row 1 from row 2.</p></li>
+<li><p><span class="math inline">\(E_{32}\)</span> subtracts -3 times row 2 from row 3.</p></li>
+<li><p><span class="math inline">\(P_{23}\)</span> swaps rows 2 and 3.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> <span class="math inline">\(E_{21} =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        -4 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 1 \\
+      \end{array}
+      \right]\)</span>, <strong>(b)</strong> <span class="math inline">\(E_{32} =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+        0 &amp; -(-3) &amp; 1 \\
+      \end{array}
+      \right]\)</span>,<br />
+and <strong>(c)</strong> <span class="math inline">\(P_{23} =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 1 \\
+        0 &amp; 1 &amp; 0 \\
+      \end{array}
+      \right].\)</span></p>
+</div></details></li>
+<li><p>Which three matrices <span class="math inline">\(E_{21}\)</span>, <span class="math inline">\(E_{31}\)</span>, and <span class="math inline">\(E_{32}\)</span> put <span class="math inline">\(A\)</span> into triangular form <span class="math inline">\(U\)</span>? What is <span class="math inline">\(U\)</span> here? <span class="math inline">\(A = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 0 \\
+      -2 &amp; 2 &amp; 0 \\
+      4 &amp; 6 &amp; 1 \\
+    \end{array}
+    \right]\)</span> and <span class="math inline">\(E_{32} E_{31} E_{21} A  = U\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First pivot is 1 (entry at (1,1) in <span class="math inline">\(A\)</span>). We can see the first two multipliers straight away: <span class="math inline">\(l_{21} = -2/1 = -2\)</span> and <span class="math inline">\(l_{31} = 4/1 = 4\)</span>. Therefore, <span class="math display">\[E_{21} 
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        -l_{21} &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 1 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        2 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 1 \\
+      \end{array}
+      \right],\]</span> and <span class="math display">\[E_{31} 
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+        -l_{31} &amp; 0 &amp; 1 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+        -4 &amp; 0 &amp; 1 \\
+      \end{array}
+      \right].\]</span> Now use these matrices to ‘clean up’ the entries in the second and third rows: <span class="math display">\[E_{31} E_{21} A 
+    = 
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 1 &amp; 0 \\
+        0 &amp; 4 &amp; 0 \\
+        0 &amp; 2 &amp; 1 \\
+      \end{array}
+      \right].\]</span> Now the second pivot (<span class="math inline">\(=4\)</span>) is revealed and we have <span class="math inline">\(l_{32}=2/4=1/2\)</span>. So, <span class="math display">\[\left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+        0 &amp; -l_{32} &amp; 1 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+        0 &amp; -1/2 &amp; 1 \\
+      \end{array}
+      \right]\]</span> and <span class="math display">\[U = E_{32} E_{31} E_{21} A 
+    = 
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 1 &amp; 0 \\
+        0 &amp; 4 &amp; 0 \\
+        0 &amp; 0 &amp; 1 \\
+      \end{array}
+      \right].\]</span></p>
+</div></details></li>
+<li><p>Show that <span class="math inline">\((A+B)^2\)</span> is different from <span class="math inline">\(A^2 + 2AB + B^2\)</span>, when <span class="math display">\[A = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 2 \\
+      0 &amp; 0 \\
+    \end{array}
+    \right]
+  \ \
+  \mbox{and}
+  \ \
+  B = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      3 &amp; 0 \\
+    \end{array}
+    \right].\]</span> Write down the correct rule for <span class="math inline">\((A+B)(A+B)\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[(A + B)^2
+    = 
+    \left[
+      \begin{array}{cc}
+        1+1 &amp; 2+0 \\
+        0+3 &amp; 0+0 \\
+      \end{array}
+      \right]^2
+    =
+    \left[
+      \begin{array}{cc}
+        2 &amp; 2 \\
+        3 &amp; 0 \\
+      \end{array}
+      \right]
+    \left[
+      \begin{array}{cc}
+        2 &amp; 2 \\
+        3 &amp; 0 \\
+      \end{array}
+      \right]
+    = 
+    \left[
+      \begin{array}{cc}
+        10 &amp; 4 \\
+        6 &amp; 6 \\
+      \end{array}
+      \right].\]</span> <span class="math display">\[A^2 + 2AB + B^2
+    =
+    \left[
+      \begin{array}{cc}
+        1 &amp; 2 \\
+        0 &amp; 0 \\
+      \end{array}
+      \right]^2
+    +
+    2
+    \left[
+      \begin{array}{cc}
+        1 &amp; 2 \\
+        0 &amp; 0 \\
+      \end{array}
+      \right]
+    \left[
+      \begin{array}{cc}
+        1 &amp; 0 \\
+        3 &amp; 0 \\
+      \end{array}
+      \right]
+    +
+    \left[
+      \begin{array}{cc}
+        1 &amp; 0 \\
+        3 &amp; 0 \\
+      \end{array}
+      \right]^2\]</span> <span class="math display">\[=
+    \left[
+      \begin{array}{cc}
+        1 &amp; 2 \\
+        0 &amp; 0 \\
+      \end{array}
+      \right]
+    +
+    \left[
+      \begin{array}{cc}
+        14 &amp; 0 \\
+        0 &amp; 0 \\
+      \end{array}
+      \right]
+    +
+    \left[
+      \begin{array}{cc}
+        1 &amp; 0 \\
+        3 &amp; 0 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{cc}
+        16 &amp; 2 \\
+        3 &amp; 0 \\
+      \end{array}
+      \right]
+    \ne (A + B)^2.\]</span></p>
+<p><strong>Important!:</strong> Order of multiplication of matrices matters. The correct rule is <span class="math display">\[(A+B)^2 = (A+B)(A+B) = 
+    A(A+B) + B(A+B) =
+    A^2 + AB + BA + B^2.\]</span> So only if <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> commute (i.e., <span class="math inline">\(AB=BA\)</span>) can we say that <span class="math inline">\((A+B)^2 = A^2 + 2AB + B^2\)</span>.</p>
+</div></details></li>
+<li><p>True or false (briefly explain why):</p>
+<ol>
+<li><p>If <span class="math inline">\(A^2\)</span> is defined then <span class="math inline">\(A\)</span> is necessarily square.</p></li>
+<li><p>If <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> are defined then <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are square.</p></li>
+<li><p>If <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> are defined then <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> are square.</p></li>
+<li><p>If <span class="math inline">\(AB=B\)</span> then <span class="math inline">\(A=I\)</span> (where <span class="math inline">\(I\)</span> is the identity matrix and the matrix <span class="math inline">\(B\)</span> is not filled with zilches (0s)).</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><strong>True</strong>. In general, if <span class="math inline">\(B \cdot C\)</span> is well defined only if <span class="math inline">\(B\)</span> is an <span class="math inline">\(m\times\)</span><span class="math inline">\(k\)</span> matrix and <span class="math inline">\(C\)</span> is a <span class="math inline">\(k\times\)</span><span class="math inline">\(n\)</span> matrix. In other words, the the ‘inner dimensions’ of the product must match. Therefore, if <span class="math inline">\(A\cdot A\)</span> is to be well defined and <span class="math inline">\(A\)</span> is an <span class="math inline">\(m\times n\)</span> matrix, then <span class="math inline">\(n=m\)</span>, meaning <span class="math inline">\(A\)</span> must be square.</p></li>
+<li><p><strong>False</strong>. <span class="math inline">\(A\)</span> could have dimensions <span class="math inline">\(m\times n\)</span> and <span class="math inline">\(B\)</span> could have dimensions <span class="math inline">\(n\times m\)</span>, with <span class="math inline">\(m \ne n\)</span>. Both <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> are well defined but the matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are not square. Note that the dimensions of the products <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> are different, being <span class="math inline">\(m\times m\)</span> and <span class="math inline">\(n\times n\)</span> respectively, and that <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> are both square matrices.</p></li>
+<li><p><strong>True</strong>. This follows from the answer to (b) above.</p></li>
+<li><p><strong>False</strong>. For example: <span class="math display">\[A B = 
+      \left[
+        \begin{array}{cc}
+          1 &amp; 0 \\
+          0 &amp; 0 \\
+        \end{array}
+        \right]
+      \left[
+        \begin{array}{cc}
+          3 &amp; 0 \\
+          0 &amp; 0 \\
+        \end{array}
+        \right]
+      =
+      \left[
+        \begin{array}{cc}
+          3 &amp; 0 \\
+          0 &amp; 0 \\
+        \end{array}
+        \right]
+      = B,\]</span> but <span class="math inline">\(A \ne I\)</span>. (Note: if <span class="math inline">\(B\)</span> has an inverse, then we must have <span class="math inline">\(A=I\)</span>.)</p></li>
+</ol>
+</div></details></li>
+<li><p>Multiply <span class="math inline">\(AB\)</span> using columns times rows: <span class="math display">\[AB
+  =
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      2 &amp; 4 \\
+      2 &amp; 1 \\
+    \end{array}
+    \right]
+  \left[
+    \begin{array}{ccc}
+      3 &amp; 3 &amp; 0 \\
+      1 &amp; 2 &amp; 1 \\
+    \end{array}
+    \right].\]</span> (You are calculating ‘outer products’ instead of inner products as we did in Episode 4a and 4b.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\begin{array}{rcl}
+      AB
+      &amp; 
+      =
+      &amp;
+      \left[
+        \begin{array}{c}
+          1 \\
+          2 \\
+          2 \\
+        \end{array}
+        \right]
+      \left[
+        \begin{array}{ccc}
+          3 &amp; 3 &amp; 0 \\
+        \end{array}
+        \right]
+      +
+      \left[
+        \begin{array}{c}
+          0 \\
+          4 \\
+          1 \\
+        \end{array}
+        \right]
+      \left[
+        \begin{array}{ccc}
+          1 &amp; 2 &amp; 1 \\
+        \end{array}
+        \right]
+      \\
+      &amp; 
+      =  
+      &amp; 
+      \left[
+        \begin{array}{c}
+          1\cdot[3 \ 3 \ 0] \\
+          2\cdot[3 \ 3 \ 0] \\
+          2\cdot[3 \ 3 \ 0] \\
+        \end{array}
+        \right]
+      +
+      \left[
+        \begin{array}{c}
+          0\cdot[1 \ 2 \ 1] \\
+          4\cdot[1 \ 2 \ 1] \\
+          1\cdot[1 \ 2 \ 1] \\
+        \end{array}
+        \right]
+      \\
+      &amp;
+      =
+      &amp; 
+      \left[
+        \begin{array}{ccc}
+          3 &amp; 3 &amp; 0 \\
+          6 &amp; 6 &amp; 0 \\
+          6 &amp; 6 &amp; 0 \\
+        \end{array}
+        \right]
+      +
+      \left[
+        \begin{array}{ccc}
+          0 &amp; 0 &amp; 0 \\
+          4 &amp; 8 &amp; 4 \\
+          1 &amp; 2 &amp; 1 \\
+        \end{array}
+        \right]
+      = 
+      \left[
+        \begin{array}{ccc}
+          3 &amp; 3 &amp; 0 \\
+          10 &amp; 14 &amp; 4 \\
+          7 &amp; 8 &amp; 1 \\
+        \end{array}
+        \right]
+\end{array}\]</span></p>
+</div></details></li>
+<li><p>Find all the powers <span class="math inline">\(A^2\)</span>, <span class="math inline">\(A^3\)</span>, <span class="math inline">\(\ldots\)</span> and <span class="math inline">\(AB\)</span>, <span class="math inline">\((AB)^2\)</span>, <span class="math inline">\(\ldots\)</span> for <span class="math display">\[A = 
+  \left[
+    \begin{array}{cc}
+      .5 &amp; .5 \\
+      .5 &amp; .5 \\
+    \end{array}
+    \right]\]</span> and <span class="math display">\[B = 
+  \left[
+    \begin{array}{cc}
+      1 &amp;  0 \\
+      0 &amp; -1 \\
+    \end{array}
+    \right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> Observe that <span class="math display">\[A^2 
+    = 
+    \left[
+      \begin{array}{cc}
+        .5 &amp; .5 \\
+        .5 &amp; .5 \\
+      \end{array}
+      \right]
+    \left[
+      \begin{array}{cc}
+        .5 &amp; .5 \\
+        .5 &amp; .5 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{cc}
+        .5 &amp; .5 \\
+        .5 &amp; .5 \\
+      \end{array}
+      \right]
+    = A.\]</span> So, <span class="math inline">\(A^n = A\)</span> for all <span class="math inline">\(n=1,2, \ldots\)</span></p>
+<p><strong>(b)</strong> First, <span class="math display">\[AB
+    = 
+    \left[
+      \begin{array}{cc}
+        .5 &amp; .5 \\
+        .5 &amp; .5 \\
+      \end{array}
+      \right]
+    \left[
+      \begin{array}{cc}
+        1 &amp; 0 \\
+        0 &amp; -1 \\
+      \end{array}
+      \right]
+    = 
+    \left[
+      \begin{array}{cc}
+        .5 &amp; -.5 \\
+        .5 &amp; -.5 \\
+      \end{array}
+      \right].\]</span> Next, <span class="math display">\[(AB)^2
+    = 
+    \left[
+      \begin{array}{cc}
+        .5 &amp; -.5 \\
+        .5 &amp; -.5 \\
+      \end{array}
+      \right]
+    \left[
+      \begin{array}{cc}
+        .5 &amp; -.5 \\
+        .5 &amp; -.5 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{cc}
+        0 &amp; 0 \\
+        0 &amp; 0 \\
+      \end{array}
+      \right].\]</span> And this means that <span class="math inline">\((AB)^n = 
+    \left[
+      \begin{array}{cc}
+        0 &amp; 0 \\
+        0 &amp; 0 \\
+      \end{array}
+      \right]\)</span> for all <span class="math inline">\(n=2, 3, 4, \ldots\)</span> (The matrix <span class="math inline">\(AB\)</span> is said to be <em>nilpotent</em>.)</p>
+</div></details></li>
+<li><p>Find all matrices <span class="math inline">\(A = 
+  \left[
+    \begin{array}{cc}
+      a &amp; b \\
+      c &amp; d \\
+    \end{array}
+    \right]\)</span> that satisfy <span class="math display">\[A
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      1 &amp; 1 \\
+    \end{array}
+    \right]
+  =
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      1 &amp; 1 \\
+    \end{array}
+    \right]
+  A.\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First multiply out the matrices to find: <span class="math display">\[\left[
+      \begin{array}{cc}
+        a+b &amp; a+b \\
+        c+d &amp; c+d \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{cc}
+        a+c &amp; b+d \\
+        a+c &amp; b+d \\
+      \end{array}
+      \right].\]</span> Comparing entries (1,1), (1,2), (2,1), and (2,2) in order, we must have <span class="math inline">\(b=c\)</span>, <span class="math inline">\(a=d\)</span>, <span class="math inline">\(a=d\)</span>, and <span class="math inline">\(b=c\)</span>. There are only two different equations here giving us <span class="math display">\[A = 
+    \left[
+      \begin{array}{cc}
+        a &amp; b \\
+        b &amp; a \\
+      \end{array}
+      \right]\]</span> where <span class="math inline">\(a\)</span> and <span class="math inline">\(b \in R\)</span>. Note that, as it should be, the identity matrix is included here for <span class="math inline">\(a=1\)</span> and <span class="math inline">\(b=0\)</span>.</p>
+</div></details></li>
+<li><p>(2 pts)</p>
+<p>Matlab action: Compute the following <span class="math display">\[\mathbf{A} = 
+  \frac{1}{\sqrt{2}}
+  \left[
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      1 &amp; 1 \\
+    \end{array}
+    \right]
+  \cdot
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      0 &amp; \frac{1}{2} \\
+    \end{array}
+    \right]
+  \cdot
+  \frac{1}{\sqrt{2}}
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      -1 &amp; 1 \\
+    \end{array}
+    \right].\]</span></p>
+<p>Incredibly, the above product of three matrices will be one very useful way to view <span class="math inline">\(A\)</span>. More later.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(A 
+    = 
+    \left[
+      \begin{array}{cc}
+        3/4 &amp; 1/4 \\
+        1/4 &amp; 3/4 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{cc}
+        0.75 &amp; 0.25 \\
+        0.25 &amp; 0.75 \\
+      \end{array}
+      \right].\)</span></p>
+</div></details></li>
+<li><p>(4 pts)</p>
+<p>Matlab action:</p>
+<p>For the <span class="math inline">\(A\)</span> you found in the previous question, compute (a) <span class="math inline">\(A^2\)</span>, (b) <span class="math inline">\(A^{5}\)</span>, (c) <span class="math inline">\(A^{10}\)</span>, and (d) <span class="math inline">\(A^{100}\)</span>.</p>
+<p>What appears to be happening? We’ll fully understand what’s going on in about 10 more weeks.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) <span class="math inline">\(A^2
+    =
+    \left[
+      \begin{array}{cc}
+        0.625 &amp; 0.375 \\
+        0.375 &amp; 0.625 \\
+      \end{array}
+      \right].\)</span></p>
+<p>(b) <span class="math inline">\(A^2
+    =
+    \left[
+      \begin{array}{cc}
+        0.5156 &amp; 0.4844 \\
+        0.4844 &amp; 0.5156 \\
+      \end{array}
+      \right].\)</span></p>
+<p>(c) <span class="math inline">\(A^2
+    =
+    \left[
+      \begin{array}{cc}
+        0.5005 &amp; 0.4995 \\
+        0.4995 &amp; 0.5005 \\
+      \end{array}
+      \right].\)</span></p>
+<p>(d) <span class="math inline">\(A^2
+    =
+    \left[
+      \begin{array}{cc}
+        0.500 &amp; 0.500 \\
+        0.500 &amp; 0.500 \\
+      \end{array}
+      \right].\)</span></p>
+</div></details></li>
+<li><p>(Bonus, 1 point)</p>
+<p>List five of the numerous peculiarities of the very curious species ornithorhynchus anatinus.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Aspects of the excellent animal that is the platypus:</p>
+<ul>
+<li><p>One of two mammals that lays eggs (aka monotremes; the other is the echidna);</p></li>
+<li><p>Duckbill;</p></li>
+<li><p>Poisonous spurs on its hind legs;</p></li>
+<li><p>Use of electroreception to locate other organism—they apparently pick up muscle movement by detecting electrical signals;</p></li>
+<li><p>Lives underwater;</p></li>
+<li><p>Webbed feet;</p></li>
+<li><p>Legs are on the sides, in the manner of a reptile;</p></li>
+<li><p>Platypuses are legendary matrixologists.</p></li>
+</ul>
+<p>In summary, the platypus is an excellent and peculiar little beast.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../01/">&larr; Level 1</a><a href="../03/">Level 3 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

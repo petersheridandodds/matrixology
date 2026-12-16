@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 1: Pong &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-1-300x.png" alt="Pencil sketch of Pong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-2-300x.png" alt="Pencil sketch of Pong"></div><h1>Level 1: Pong (1972)</h1><p class="lede">Week 1 &middot; <a href="https://en.wikipedia.org/wiki/Pong">about the game</a></p><p><b>Episodes:</b> <a href="../../episodes/01a/">1a</a>, <a href="../../episodes/01b/">1b</a>, <a href="../../episodes/02a/">2a</a>, <a href="../../episodes/02b/">2b</a>, <a href="../../episodes/02c/">2c</a>, <a href="../../episodes/02d/">2d</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<li><p>Compute each <span class="math inline">\(A\vec{x}\)</span> by dot products of the rows with the column vector:<br />
+(a) <span class="math inline">\(\left[
+    \begin{array}{ccc}
+      -4 &amp; 1 &amp; 2 \\
+      1 &amp; 2 &amp; 4 \\
+      -2 &amp; 3 &amp; 1 \\
+    \end{array}
+    \right]
+  \left[
+    \begin{array}{c}
+      2 \\
+      2 \\
+      3 \\
+    \end{array}
+    \right]\)</span> (b) <span class="math inline">\(\left[
+    \begin{array}{cccc}
+      0 &amp; 1 &amp; 2 &amp; 1 \\
+      2 &amp; 1 &amp; 0 &amp; 0 \\
+      1 &amp; 2 &amp; 1 &amp; 0 \\
+      0 &amp; 0 &amp; 1 &amp; 2 \\
+    \end{array}
+    \right]
+  \left[
+    \begin{array}{c}
+      1 \\
+      1 \\
+      1 \\
+      2 \\
+    \end{array}
+    \right]\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) <span class="math inline">\(\left[
+      \begin{array}{ccc}
+        -4 &amp; 1 &amp; 2 \\
+        1 &amp; 2 &amp; 4 \\
+        -2 &amp; 3 &amp; 1 \\
+      \end{array}
+      \right]
+    \left[
+      \begin{array}{c}
+        2 \\
+        2 \\
+        3 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{c}
+        -4 \cdot 2 + 1 \cdot 2 + 2 \cdot 3 \\
+        1\cdot 2 + 2 \cdot 2 + 4 \cdot 3 \\
+        -2 \cdot 2 + 3 \cdot 2 + 1 \cdot 3 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{c}
+        0 \\
+        18 \\
+        5 \\
+      \end{array}
+      \right]\)</span></p>
+<p>(b) <span class="math inline">\(\left[
+      \begin{array}{cccc}
+        0 &amp; 1 &amp; 2 &amp; 1 \\
+        2 &amp; 1 &amp; 0 &amp; 0 \\
+        1 &amp; 2 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 1 &amp; 2 \\
+      \end{array}
+      \right]
+    \left[
+      \begin{array}{c}
+        1 \\
+        1 \\
+        1 \\
+        2 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{c}
+        0 \cdot 1 + 1 \cdot 1 + 2 \cdot 1 + 1 \cdot 2 \\
+        2 \cdot 1 + 1 \cdot 1 + 0 \cdot 1 + 0 \cdot 2 \\
+        1 \cdot 1 + 2 \cdot 1 + 1 \cdot 1 + 0 \cdot 2 \\
+        0 \cdot 1 + 0 \cdot 1 + 1 \cdot 1 + 2 \cdot 2 \\
+      \end{array}
+      \right]
+    =
+    \left[
+      \begin{array}{c}
+        5 \\
+        3 \\
+        4 \\
+        5 \\
+      \end{array}
+      \right]\)</span></p>
+</div></details></li>
+<li><p>Write the following system of linear equations in (a) column form and (b) matrix form: <span class="math display">\[\begin{array}{ccccccc}
+    7x_1 &amp; +  &amp; x_2  &amp; + &amp; 2x_3 &amp; = &amp; 4  \\
+    x_1 &amp; +  &amp; 2x_2  &amp; - &amp; 9x_3 &amp; = &amp; 3  \\
+    3x_1  &amp; +  &amp; 3x_2 &amp; - &amp; 3x_3 &amp; = &amp; -1 \\
+  \end{array}\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) <span class="math inline">\(\left[\begin{array}{c}-7 \cr 1 \cr 3 \end{array}\right]
+    x_1
+    +
+    \left[\begin{array}{c}1 \cr 2 \cr 3 \end{array}\right]
+    x_2
+    +
+    \left[\begin{array}{c}2 \cr -9 \cr 3 \end{array}\right]
+    x_3
+    =
+    \left[\begin{array}{c}4 \cr 3 \cr -1 \end{array}\right]\)</span></p>
+<p>(b) <span class="math inline">\(\left[
+      \begin{array}{ccc}
+        -7 &amp; 1 &amp; 2 \\
+        1 &amp; 2 &amp; -9 \\
+        3 &amp; 3 &amp; 3 \\
+      \end{array}
+      \right]
+    \left[\begin{array}{c}x_1 \cr x_2 \cr x_3\end{array}\right]
+    =
+    \left[\begin{array}{c}4 \cr 3 \cr -1\end{array}\right]\)</span></p>
+</div></details></li>
+<li><p>Solve the following system using elimination and back substitution, and draw the row and column pictures: <span class="math display">\[\begin{array}{ccccc}
+    x_1 &amp; - &amp; 2x_2 &amp; = &amp; 0 \\
+    x_1 &amp; + &amp; x_2  &amp; = &amp; 6.\\
+  \end{array}\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Solve using elimination: New Eq. 2 = Eq. 2 - <span class="math inline">\((1/1) \times\)</span> Eq. 1: <span class="math display">\[\begin{array}{ccccc}
+      x_1 &amp; - &amp; 2x_2 &amp; = &amp; 0 \\
+      &amp;  &amp; 3x_2  &amp; = &amp; 6.\\
+    \end{array}\]</span> Back substitution: <span class="math inline">\(x_2=2\)</span> and <span class="math inline">\(x_1=4\)</span>.</p>
+<p><img src="../figures/figa1q3_scan.png" alt="image" /></p>
+</div></details></li>
+<li><p>Reduce this system to upper triangular form (<span class="math inline">\(U\vec{x}= \vec{c}\)</span>) by row operations: <span class="math display">\[\begin{array}{ccccccc}
+    x_1 &amp; + &amp; 2x_2 &amp; + &amp; x_3 &amp; = &amp; 3 \\
+    3x_1 &amp; + &amp; 2x_2 &amp; - &amp; x_3 &amp; = &amp; 9 \\
+    2x_1  &amp; +&amp; 8x_2 &amp; + &amp; x_3 &amp; = &amp; 11. \\
+  \end{array}\]</span> Write down the three pivots and the three multipliers used in the row operations. Solve by back subsitution for <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, and <span class="math inline">\(x_3\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The multiplier <span class="math inline">\(l_{ij}\)</span> always takes the form of<br />
+</p>
+<div class="center">
+<p><span class="math inline">\(l_{ij}=\)</span> entry in <span class="math inline">\((i,j)\)</span> location / <span class="math inline">\(j\)</span>th pivot.</p>
+</div>
+<p>New Eq. 2 = Eq. 2 - <span class="math inline">\((3/1) \times\)</span> Eq. 1 (where <span class="math inline">\(l_{21}=3/1=3\)</span>): <span class="math display">\[\begin{array}{ccccccc}
+      x_1 &amp; + &amp; 2x_2 &amp; + &amp; x_3 &amp; = &amp; 3 \\
+      &amp;  &amp; -4x_2 &amp; - &amp; 4x_3 &amp; = &amp; 0 \\
+      2x_1  &amp; +&amp; 8x_2 &amp; + &amp; x_3 &amp; = &amp; 11. \\
+    \end{array}\]</span> New Eq. 3 = Eq. 3 - <span class="math inline">\((2/1) \times\)</span> Eq. 1 (where <span class="math inline">\(l_{31}=2/1=2\)</span>): <span class="math display">\[\begin{array}{ccccccc}
+      x_1 &amp; + &amp; 2x_2 &amp; + &amp; x_3 &amp; = &amp; 3 \\
+      &amp;  &amp; -4x_2 &amp; - &amp; 4x_3 &amp; = &amp; 0 \\
+      &amp;  &amp; 4x_2 &amp; - &amp; x_3 &amp; = &amp; 5. \\
+    \end{array}\]</span> New Eq. 3 = Eq. 3 - <span class="math inline">\((4/-4) \times\)</span> Eq. 2 (where <span class="math inline">\(l_{32}=4/-4=-1\)</span>): <span class="math display">\[\begin{array}{ccccccc}
+      x_1 &amp; + &amp; 2x_2 &amp; + &amp; x_3 &amp; = &amp; 3 \\
+      &amp;  &amp; -4x_2 &amp; - &amp; 4x_3 &amp; = &amp; 0 \\
+      &amp;  &amp;     &amp;   &amp; -5x_3 &amp; = &amp; 5. \\
+    \end{array}\]</span></p>
+<p>The pivots are 1, -4, and -5.</p>
+<p>Note: a common mistake is to record the pivots you used to form the three multipliers: 1, 1, and -4; but this involves the first pivot twice (1) and the second pivot once (-4). The pivots are the entries on the diagonal of <span class="math inline">\(U\)</span>, the matrix resulting from performing row reduction on <span class="math inline">\(A\)</span>.</p>
+<p>Back substitution:</p>
+<p>Eq 3 gives <span class="math inline">\(-5 x_3 = 5 \Rightarrow x_3 = -1\)</span>.</p>
+<p>Substitute <span class="math inline">\(x_3\)</span> into equation 2 to find <span class="math inline">\(x_2=1\)</span>.</p>
+<p>Substitute <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_3\)</span> into equation 1 to find <span class="math inline">\(x_1=2\)</span>.</p>
+<p>Solution is <span class="math inline">\(\vec{x} = \left[\begin{array}{c}2 \cr 1 \cr -1\end{array}\right]\)</span>.</p>
+<p>Check by direct subsitution into origional equation... it works!</p>
+</div></details></li>
+<li><p>(a) Which value of <span class="math inline">\(k\)</span> forces a row exchange when you carry out elimination on the following set of linear equations?: <span class="math display">\[\begin{array}{ccccccc}
+    x_1 &amp; + &amp; k x_2 &amp; &amp;  &amp; = &amp; 0 \\
+    3x_1 &amp; - &amp; 3x_2 &amp; + &amp; 3x_3 &amp; = &amp; 0 \\
+    &amp; &amp; x_2 &amp; + &amp; x_3 &amp; = &amp; 0. \\
+  \end{array}\]</span> (b) Which value of <span class="math inline">\(k\)</span> leads to a “missing” third pivot? (By missing, we mean we find <span class="math inline">\(D_3 = 0\)</span>.)<br />
+(c) How many solutions exist when the third pivot is zero: 0, 1, or <span class="math inline">\(\infty\)</span>?</p>
+<p><a href="https://www.youtube.com/watch?v=OcgnwAEfmxs">Video hint: Some visual help on setting this problem up</a></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) To perform the first step of elimination, subtract 3/1 <span class="math inline">\(\times\)</span> equation 1 from equation 2: <span class="math display">\[\begin{array}{ccccccc}
+      x_1 &amp; - &amp; kx_2 &amp; &amp;  &amp; = &amp; 0 \\
+      &amp;  &amp; b(-3 - 3k)x_2 &amp; +  &amp; 3x_3 &amp; = &amp; 0 \\
+      &amp; &amp; x_2 &amp; + &amp; x_3 &amp; = &amp; 0. \\
+    \end{array}\]</span> By inspection, if <span class="math inline">\(k=-1\)</span>, the second pivot will be 0 and we would need to swap rows 2 and 3 to proceed.</p>
+<p>(b) Assume <span class="math inline">\(k \ne -1\)</span>, and continue on from above. Note that the second pivot is now <span class="math inline">\((-3 - 3k)\)</span>. The next step is to subtract <span class="math inline">\(1/(-3 -3k) \times\)</span> row 2 from row 3: <span class="math display">\[\begin{array}{ccccccc}
+      x_1 &amp; - &amp; kx_2 &amp; &amp;  &amp; = &amp; 0 \\
+      &amp;  &amp; (-3 - 3k)x_2 &amp; +  &amp; 3x_3 &amp; = &amp; 0 \\
+      &amp; &amp;  &amp; + &amp; (1-3/(-3-3k)) x_3 &amp; = &amp; 0. \\
+    \end{array}\]</span> The third pivot disappears when <span class="math inline">\(1-3/(-3-3k)=0\)</span> which occurs when <span class="math inline">\(k=-2\)</span>.</p>
+<p>(c) If the third pivot is missing, we can either have <span class="math inline">\(0\)</span> or an infinity of solutions. Note that the equations are consistent because the third equation reads <span class="math inline">\(0 = 0\)</span>. We can see that the first two equations are for planes that are not parallel to each other, and therefore, we will have infinitely many solutions (the planes hit each other along a line).</p>
+<p>Later in the course, we’ll come up with a much more sophisticated and cleaner way of determining how many solutions there are. It’s going to be super-duper.</p>
+</div></details></li>
+<li><p>How must <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_2\)</span> be related if a solution is possible for the following system?: <span class="math display">\[\begin{array}{ccccc}
+    2 x_1 &amp; - &amp;  x_2 &amp; = &amp; b_1 \\
+    6 x_1 &amp; - &amp; 3 x_2 &amp; = &amp; b_2. \\
+  \end{array}\]</span> Draw the column picture showing example values of <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_2\)</span> that (a) allow a solution and (b) make the system unsolvable.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Carry out row elimination: New Eq. 2 = Eq. 2 - <span class="math inline">\((6/2)\times\)</span> Eq. 1: <span class="math display">\[\begin{array}{ccccc}
+      2 x_1 &amp; - &amp;  x_2 &amp; = &amp; b_1 \\
+      &amp;   &amp;   0 &amp; = &amp; b_2-3b_1. \\
+    \end{array}\]</span> We have no second pivot. For equations to be consistent, we must have <span class="math inline">\(0=0\)</span> on the second line meaning <span class="math inline">\(b_2 = 3b_1\)</span>.</p>
+<p><img src="../figures/figa1q5_v2_scan.png" alt="image" /></p>
+</div></details></li>
+<li><p>Write out the following sentence while making the correct choice for each of the four parentheses.</p>
+<p>For four linear equations in two unknowns <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, the row picture will show <strong>(2 or 4)</strong> <strong>(lines or planes)</strong> in <strong>(2 or 4)</strong>-dimensional space. The column picture is in <strong>(2 or 4)</strong>-dimensional space.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For four linear equations in two unknowns <span class="math inline">\(x_1\)</span> <span class="math inline">\(x_2\)</span>, the row picture will show <strong>4</strong> <strong>lines</strong> in <strong>2</strong>-dimensional space. The column picture is in <strong>4</strong>-dimensional space.</p>
+</div></details></li>
+<li><p>For which two values of <span class="math inline">\(a\)</span> will elimination fail on <span class="math display">\[A 
+  =
+  \left[
+    \begin{array}{cc}
+      a &amp; 2 \\
+      a &amp; a \\
+    \end{array}
+    \right]\mbox{?}\]</span> By failure, we mean that at least one pivot is zero. Explain what the problem is for each value.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Elimination fails (or breakdowns occur) if at least one pivot is 0.</p>
+<p>First observe that if <span class="math inline">\(a=0\)</span>, the first pivot is 0 and we are potentially in some trouble. <span class="math inline">\(A\)</span> now looks like this: <span class="math inline">\(\left[
+      \begin{array}{cc}
+        0 &amp; 2 \\
+        0 &amp; 0 \\
+      \end{array}
+      \right]\)</span></p>
+<p>(Note: If we are solving <span class="math inline">\(A\vec{x} = \vec{b} = [b_1, b_2]^{\rm T}\)</span>, then our row picture is <span class="math inline">\(2x_2 = b_1\)</span> and <span class="math inline">\(0 = b_2\)</span>. Only if <span class="math inline">\(b_2=0\)</span> will we have a solution and in that case there will be infinitely many lying along the line <span class="math inline">\(2x_2=b_1\)</span>.)</p>
+<p>If <span class="math inline">\(a \ne 0\)</span>, then we can carry out elimination on <span class="math inline">\(A\)</span>:</p>
+<p><span class="math inline">\(R2&#39; = R2 - (a/a) \times R1 \Rightarrow\)</span> <span class="math inline">\(\left[
+      \begin{array}{cc}
+        a &amp; 2 \\
+        0 &amp; a - 2 \\
+      \end{array}
+      \right].\)</span> Our second pivot is 0 when <span class="math inline">\(a=2\)</span>.</p>
+<p>(Note: when <span class="math inline">\(a=2\)</span>, the row picture is <span class="math inline">\(2x_1 + 2x_2 = b_1\)</span> and <span class="math inline">\(0 = b_2\)</span>. As for <span class="math inline">\(a=0\)</span>, we must have <span class="math inline">\(b_2=0\)</span> for a solution to exist and in that case we will have infinitely many lying on the line <span class="math inline">\(2x_1 + 2x_2 = b_1\)</span>.)</p>
+</div></details></li>
+<li><p>Note: For Matlab questions, please just write down the answers you obtain—no need to print anything out.</p>
+<p>Solve the following system directly using Matlab: <span class="math display">\[\begin{array}{ccccc}
+    x_1 &amp; + &amp; 3x_2 &amp; = &amp; -9 \\
+    3x_1 &amp; + &amp; x_2  &amp; = &amp; 5.\\
+  \end{array}\]</span></p>
+<p>Do this by first rewriting the system as <span class="math inline">\(A \vec{x} = \vec{b}\)</span> and then solve using Matlab’s backslash operator:</p>
+<pre><code>&gt;&gt; x = A \ b</code></pre>
+<p>Note: <span class="math inline">\(A\)</span> is a very special kind of matrix. More later.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(A = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 3 \\
+      3 &amp; 1 \\
+    \end{array}
+    \right]\)</span> and <span class="math inline">\(\vec{b}
+  = 
+  \left[\begin{array}{c}-9 \cr 5\end{array}\right]\)</span>.</p>
+<p>Enter into Matlab as follows:<br />
+<code> &gt;&gt; A = [ 1 3 ; 3 1 ];</code><br />
+<code>&gt;&gt; b = [-9 ; 5]; </code></p>
+<p>Using Matlab, we find: <span class="math inline">\(\vec{x}
+  =
+  \left[\begin{array}{c}3 \cr -4\end{array}\right],\)</span> which checks out.</p>
+</div></details></li>
+<li><p>Let <span class="math inline">\(H\)</span> denote the <span class="math inline">\(n \times n\)</span> Hilbert matrix, whose <span class="math inline">\((i,j)\)</span> entry is <span class="math inline">\(1 / (i+j -1)\)</span>. Write a matlab program to solve <span class="math inline">\(H\vec{x} =
+  \vec{b}\)</span> where <span class="math inline">\(\vec{b}\)</span> is the length <span class="math inline">\(n\)</span> vector of all ones, for <span class="math inline">\(n = 2, 5,
+  10\)</span>.</p>
+<p>Help 1—generate <span class="math inline">\(H\)</span> of size <span class="math inline">\(n \times n\)</span> with the built-in Matlab command <strong>hilb</strong>:</p>
+<pre><code>&gt;&gt; n = 10;
+&gt;&gt; H = hilb(n);</code></pre>
+<p>See <a href="http://www.mathworks.com/help/matlab/ref/hilb.html" class="uri">http://www.mathworks.com/help/matlab/ref/hilb.html</a> for more.</p>
+<p>Help 2—generate <span class="math inline">\(\vec{b}\)</span> using <strong>ones</strong>:</p>
+<pre><code>&gt;&gt; n = 10;
+&gt;&gt; b = ones(n,1);</code></pre>
+<p>Help 3—You will need to use use the backslash command <span class="math inline">\(x = H \backslash b\)</span>.</p>
+<p>Observation for later: If we solved this problem by hand, <span class="math inline">\(\vec{x}\)</span> would contain only integers.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Matlab’s output <span class="math inline">\(\vec{x}_c\)</span> is shown below for each <span class="math inline">\(n\)</span>. Surprisingly, for <span class="math inline">\(n = 10\)</span>, only the leading three digits in the computed solution vector <span class="math inline">\(\vec{x}_c\)</span> are correct. The computed solution <span class="math inline">\(\vec{x}_c\)</span> grows away from the true solution to the problem <span class="math inline">\(H\vec{x} = \vec{b}\)</span> at a rate of roughly one digit for each dimension <span class="math inline">\(n\)</span>. This is a consequence of the rows and columns of the Hilbert matrix being so close to linearly dependent (pivots close to 0). Gaussian elimination is an unstable algorithm for matrices of this type.</p>
+<p><strong>(a)</strong> <span class="math inline">\(n=2\)</span>: <span class="math inline">\(\vec{x}_c=
+  \left[\begin{array}{c}-2 \cr 6\end{array}\right]\)</span></p>
+<p><strong>(b)</strong> <span class="math inline">\(n=5\)</span>: <span class="math inline">\(\vec{x}_c=
+  \left[\begin{array}{c}
+    5 \cr
+    -120 \cr
+    630 \cr
+    -1120 \cr
+    630
+  \end{array}\right]\)</span></p>
+<p><strong>(c)</strong></p>
+<p><span class="math inline">\(\vec{x}_c = 
+  \left[
+    \begin{array}{c}
+      -10\\
+      990.83\\
+      -23756.42\\
+      240207.69\\
+      -1261106.68\\
+      3783360.38\\
+      -6726034.14\\
+      7001619.37\\
+      -3937874.17\\
+      923704.14\\ 
+    \end{array}
+    \right]\)</span></p>
+</div></details></li>
+<li><p>(bonus question, 1 point)</p>
+<p>Australia’s land area as a percentage of the land area of the US’s 48 contiguous states is closest to (a) 5%, (b) 10%, (c) 20%, (d) 50%, or (e) 100%?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(e) 100% (really!).</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><span></span><a href="../02/">Level 2 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

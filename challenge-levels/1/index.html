@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge level 1 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/" class=on>Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Challenge levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-1-300x.png" alt="Pencil sketch of Pong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-zork-1-300x.png" alt="Pencil sketch of Zork"><img class="sketch" loading="lazy" src="../../sketches/level-logos-space-invaders-1-300x.png" alt="Pencil sketch of Space Invaders"></div><h1>Challenge level 1</h1><p class="lede">Week 4. Covers levels 1&ndash;3: <a href="../../levels/01/">Level 1</a>, <a href="../../levels/02/">Level 2</a>, <a href="../../levels/03/">Level 3</a>.</p><p><b>Episodes:</b> <a href="../../episodes/01a/">1a</a>, <a href="../../episodes/01b/">1b</a>, <a href="../../episodes/02a/">2a</a>, <a href="../../episodes/02b/">2b</a>, <a href="../../episodes/02c/">2c</a>, <a href="../../episodes/02d/">2d</a>, <a href="../../episodes/03a/">3a</a>, <a href="../../episodes/04a/">4a</a>, <a href="../../episodes/04b/">4b</a>, <a href="../../episodes/05a/">5a</a>, <a href="../../episodes/05b/">5b</a>, <a href="../../episodes/05c/">5c</a>, <a href="../../episodes/05d/">5d</a>, <a href="../../episodes/06a/">6a</a>, <a href="../../episodes/06b/">6b</a>, <a href="../../episodes/07a/">7a</a>, <a href="../../episodes/07b/">7b</a></p><p>Take the <a href="#practice">practice version</a> first, under real conditions, then the <a href="#real">challenge level</a> itself. Solutions are folded away under every problem.</p><section class="exam" id="practice"><h2>Practice challenge level</h2><div class="rules"><p>Total points: 24 (3 points per question); Time allowed: 75 minutes.</p><p>Current brains only: no notes, calculators or similar gadgets. For full points, show all your working clearly.</p></div><div class="problems"><ol>
+<li><p>Find the inverse of <span class="math inline">\(A
+=
+  \left[
+  \begin{array}{cc}
+    1 &amp; 1 \\
+    3 &amp; 4 \\
+  \end{array}
+  \right]\)</span> by performing Gauss-Jordan elimination on <span class="math inline">\(\left[\ A \ | \ I \ \right]\)</span>. Clearly indicate the row operations you perform.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\left[ 
+    \ A \ | \ I \ 
+  \right]
+  =
+  \left[
+  \begin{array}{cc|cc}
+    1 &amp; 1 &amp; 1 &amp; 0 \\
+    3 &amp; 4 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{row2}&#39;\\ \scriptsize\text{= row2 $-$}\\ \scriptsize\text{3 row1}\end{array}\;
+  \left[
+  \begin{array}{cc|cc}
+    1 &amp; 1 &amp; 1 &amp; 0 \\
+    0 &amp; 1 &amp; -3 &amp; 1 \\
+  \end{array}
+  \right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row1}&#39;\\ \scriptsize\text{= row1 $-$}\\ \scriptsize\text{1 row2}\end{array}\;
+  \left[
+  \begin{array}{cc|cc}
+    1 &amp; 0 &amp; 4 &amp; -1 \\
+    0 &amp; 1 &amp; -3 &amp; 1 \\
+  \end{array}
+  \right]
+  =
+  \left[ 
+    \ I \ | \ A^{-1} \ 
+  \right]\]</span> So we have <span class="math inline">\(A^{-1}
+  =
+  \left[
+  \begin{array}{cc}
+    4 &amp; -1 \\
+    -3 &amp; 1 \\
+  \end{array}
+  \right]\)</span> and a quick check shows that this is the right answer.</p>
+</div></details></li>
+<li><p>Consider the following system of linear equations expressed in matrix form as <span class="math inline">\(A\vec{x} = \vec{b}\)</span>: <span class="math display">\[\left[
+  \begin{array}{cc}
+    2  &amp; 0 \\
+    -1 &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{c}
+    x_1  \\
+    x_2  \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    2 \\
+    3 \\
+  \end{array}
+  \right].\]</span> The solution is <span class="math inline">\(\vec{x} = 
+  \left[
+  \begin{array}{c}
+    x_1  \\
+    x_2  \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    1 \\
+    4 \\
+  \end{array}
+  \right].\)</span></p>
+<p>Write down the row equations for this problem and draw the ‘row picture.’</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The row equations are <span class="math display">\[\begin{array}{ccccc}
+    2x_1 &amp;  &amp;  &amp; = &amp; 2, \\
+    -x_1 &amp; + &amp; x_2 &amp; = &amp; 3. \\
+  \end{array}\]</span></p>
+<p>The corresponding picture is of two lines intersecting at a single point:<br />
+<img src="../figures/rowpic.png" alt="image" /></p>
+</div></details></li>
+<li><p>For the same system given in Q2. above, write down the equation for and draw the ‘column picture.’</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The column picture sees <span class="math inline">\(\vec{b}\)</span> as a combination of the columns of <span class="math inline">\(A\)</span>: <span class="math display">\[\left[
+  \begin{array}{c}
+    2 \\
+    -1 \\
+  \end{array}
+  \right]
+  x_1
+  +
+  \left[
+  \begin{array}{c}
+    0 \\
+    1 \\
+  \end{array}
+  \right]
+  x_2
+  =
+  \left[
+  \begin{array}{c}
+    2 \\
+    3 \\
+  \end{array}
+  \right].\]</span> And the column picture looks like this: <img src="../figures/colpic.png" alt="image" /></p>
+</div></details></li>
+<li><p>A 3x3 matrix <span class="math inline">\(A\)</span> has multipliers <span class="math inline">\(l_{21}=2\)</span>, <span class="math inline">\(l_{31}=-1\)</span>, and <span class="math inline">\(l_{32}=3\)</span>.</p>
+<p><strong>(a)</strong> Write down the elimination matrices <span class="math inline">\(E_{21}\)</span>, <span class="math inline">\(E_{31}\)</span>, and <span class="math inline">\(E_{32}\)</span>, and also <span class="math inline">\(L\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[E_{21}
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    -2 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right], 
+  \
+  E_{31}
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    1 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right],\]</span> <span class="math display">\[E_{32}
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    0 &amp; -3 &amp; 1 \\
+  \end{array}
+  \right],
+  \ \mbox{and} \
+  L
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    2 &amp; 1 &amp; 0 \\
+    -1 &amp; 3 &amp; 1 \\
+  \end{array}
+  \right].\]</span></p>
+</div></details>
+<p><strong>(b)</strong> If <span class="math inline">\(U =
+  \left[
+  \begin{array}{ccc}
+    2 &amp; -2 &amp; 1 \\
+    0 &amp; 3 &amp; 0 \\
+    0 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right],\)</span> what is <span class="math inline">\(A\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[A = LU
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    2 &amp; 1 &amp; 0 \\
+    -1 &amp; 3 &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{ccc}
+    2 &amp; -2 &amp; 1 \\
+    0 &amp; 3 &amp; 0 \\
+    0 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{ccc}
+    2 &amp; -2 &amp; 1 \\
+    4 &amp; -1 &amp; 2 \\
+    -2 &amp; 11 &amp; -2 \\
+  \end{array}
+  \right]\]</span></p>
+</div></details>
+<p><strong>(c)</strong> In the order they appear, what are the pivots of <span class="math inline">\(A\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>From <span class="math inline">\(U\)</span>’s diagonal, we have 2, 3, and -1.</p>
+</div></details></li>
+<li><p>Solve <span class="math inline">\(A\vec{x}=\vec{b}\)</span> for <span class="math inline">\(\vec{x}\)</span> using forward and back substitution given <span class="math inline">\(A=LU\)</span> where <span class="math display">\[L =
+  \left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    3 &amp; 1 \\
+  \end{array}
+  \right]
+  \ \mbox{and} \
+  U =
+  \left[
+  \begin{array}{cc}
+    -2 &amp; 3 \\
+    0  &amp; 2 \\
+  \end{array}
+  \right]\]</span> and <span class="math display">\[\vec{b}
+  =
+  \left[
+  \begin{array}{c}
+    1 \\
+    5 \\
+  \end{array}
+  \right]\]</span> (Hint: solve <span class="math inline">\(L\vec{c}=\vec{b}\)</span> first and then <span class="math inline">\(U\vec{x} = \vec{c}\)</span>.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First solve <span class="math inline">\(L\vec{c}=\vec{b}\)</span>: <span class="math display">\[\left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    3 &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{c}
+    c_1 \\
+    c_2 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    1 \\
+    5 \\
+  \end{array}
+  \right].\]</span> Forward substitution: the first equation gives <span class="math inline">\(c_1=1\)</span> which we then plug into the second equation to find <span class="math inline">\(c_2=2\)</span>. Now we can solve <span class="math inline">\(U\vec{x} = \vec{c}\)</span>: <span class="math display">\[\left[
+  \begin{array}{cc}
+    -2 &amp; 3 \\
+    0 &amp; 2 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{c}
+    x_1 \\
+    x_2 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    1 \\
+    2 \\
+  \end{array}
+  \right].\]</span> Back subsitution: Second equation is <span class="math inline">\(2x_2=2\)</span> which gives <span class="math inline">\(x_2=1\)</span>. The first equation is then <span class="math inline">\(-2x_1 + 3\cdot1 = 1\)</span> which gives <span class="math inline">\(x_1=1\)</span>. Our overall solution is then <span class="math display">\[\left[
+  \begin{array}{c}
+    x_1 \\
+    x_2 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    1 \\
+    1 \\
+  \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>For <strong>(a)</strong> and <strong>(b)</strong>, carry out the following matrix multiplications:</p>
+<p><strong>(a)</strong> <span class="math inline">\(\left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{cc}
+    2  \\
+    1  \\
+    -1 \\
+  \end{array}
+  \right]\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>A <span class="math inline">\((1\times3)\)</span> matrix <span class="math inline">\(\times\)</span> a <span class="math inline">\((3\times1)\)</span> matrix gives a <span class="math inline">\((1\times1)\)</span> matrix. <span class="math display">\[\left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{cc}
+    2  \\
+    1  \\
+    -1 \\
+  \end{array}
+  \right] 
+  = 
+  \left[
+  \begin{array}{c}
+    3\times2 + 0\times1 + -1\times-1 \\
+  \end{array}
+  \right]
+  = 7.\]</span></p>
+</div></details>
+<p><strong>(b)</strong> <span class="math inline">\(\left[
+  \begin{array}{cc}
+    2  \\
+    1  \\
+    -1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right]\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>A <span class="math inline">\((3\times1)\)</span> matrix <span class="math inline">\(\times\)</span> a <span class="math inline">\((1\times3)\)</span> matrix gives a <span class="math inline">\((3\times3)\)</span> matrix. <span class="math display">\[\left[
+  \begin{array}{cc}
+    2  \\
+    1  \\
+    -1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right] 
+  =
+  \left[
+    \begin{array}{c}
+      2\times\left[
+        \begin{array}{ccc}
+          3 &amp; 0 &amp; -1 \\
+        \end{array}
+      \right] \\
+      1\times\left[
+        \begin{array}{ccc}
+          3 &amp; 0 &amp; -1 \\
+        \end{array}
+      \right] \\
+      -1\times\left[
+        \begin{array}{ccc}
+          3 &amp; 0 &amp; -1 \\
+        \end{array}
+      \right] \\
+    \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{ccc}
+    6 &amp; 0 &amp; -2 \\
+    3 &amp; 0 &amp; -1 \\
+    -3 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right]\]</span></p>
+</div></details>
+<p>Find the transpose of the following matrix:<br />
+<strong>(c)</strong> <span class="math inline">\(\left[
+  \begin{array}{cc}
+    3 &amp; 0 \\
+    1 &amp; -1 \\
+    7 &amp; 2 \\
+    -5 &amp; \mbox{☕} \\
+  \end{array}
+  \right]\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(\left[
+  \begin{array}{cccc}
+    3 &amp; 1 &amp; 7 &amp; -5 \\
+    0 &amp; -1 &amp; 2 &amp; \mbox{☕} \\
+  \end{array}
+  \right]\)</span></p>
+</div></details></li>
+<li><p>Given the linear systems of equations <span class="math display">\[\left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+    0 &amp; 1 &amp; 1 \\
+    0 &amp; 1 &amp; c \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{c}
+    x_1 \\
+    x_2 \\
+    x_3 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    2 \\
+    3 \\
+    3 \\
+  \end{array}
+  \right],\]</span> for which values of <span class="math inline">\(c\)</span> will there be<br />
+<strong>(a)</strong> one (unique) solution,<br />
+<strong>(b)</strong> infinitely many solutions,<br />
+and <strong>(c)</strong> no solutions?</p>
+<p>(Hint: not all of these outcomes may be possible.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We need to perform only one elimination step to reach an upper triangular system: <span class="math display">\[\left[
+    \begin{array}{ccc|c}
+      3 &amp; 0 &amp; -1 &amp; 2 \\
+      0 &amp; 1 &amp; 1  &amp; 3 \\
+      0 &amp; 1 &amp; c  &amp; 3 \\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{row3}&#39;\\ \scriptsize\text{= row3 $-$}\\ \scriptsize\text{1 row2}\end{array}\;
+  \left[
+    \begin{array}{ccc|c}
+      3 &amp; 0 &amp; -1 &amp; 2 \\
+      0 &amp; 1 &amp; 1  &amp; 3 \\
+      0 &amp; 0 &amp; c-1  &amp; 0 \\
+    \end{array}
+  \right].\]</span> We now see that if <span class="math inline">\(c=1\)</span>, the bottom row is all zeros and we must have infinitely many solutions.</p>
+<p>When <span class="math inline">\(c \ne 1\)</span>, we have <span class="math inline">\((c-1)x_3=0\)</span>, meaning <span class="math inline">\(x_3=0\)</span>. All the pivots are non-zero and hence we have a unique solution.</p>
+<p>There is no value of <span class="math inline">\(c\)</span> for which there are no solutions.</p>
+</div></details></li>
+<li><p>True or false (no need to explain) and two quick questions:</p>
+<p><strong>(a)</strong> True or False: If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are non-square rectangular matrices, then <span class="math inline">\(AB\)</span> is also non-square (a non-square matrix has unequal numbers of rows and columns): <u></u>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>False. If <span class="math inline">\(A\)</span> is <span class="math inline">\(m\times k\)</span> and <span class="math inline">\(B\)</span> is <span class="math inline">\(k\times m\)</span>, then <span class="math inline">\(AB\)</span> will be <span class="math inline">\(m\times m\)</span>.</p>
+</div></details>
+<p><strong>(b)</strong> True or False: The inverse of the product <span class="math inline">\(AB^{-1}C\)</span> is <span class="math inline">\(C^{-1}BA^{-1}\)</span>: <u></u>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>True. The order is reversed and the inverse of <span class="math inline">\(B^{-1}\)</span> is <span class="math inline">\(B\)</span>.</p>
+</div></details>
+<p><strong>(c)</strong> True or False: If <span class="math inline">\(A\vec{x} = \vec{0}\)</span> has a solution <span class="math inline">\(\vec{x} \ne \vec{0}\)</span> then <span class="math inline">\(A\)</span>’s inverse <span class="math inline">\(A^{-1}\)</span> does not exist: <u></u>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>True. Otherwise, we could apply <span class="math inline">\(A^{-1}\)</span> to both sides and find <span class="math inline">\(A^{-1}A\vec{x} = A^{-1}\vec{0}\)</span> which gives <span class="math inline">\(\vec{x}=\vec{0}\)</span>, a contradiction.</p>
+</div></details>
+<p><strong>(d)</strong> True or False: If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are square then <span class="math inline">\(AB = BA\)</span>: <u></u>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>False! In general, two square matrices do not commute.</p>
+</div></details>
+<p><strong>(e)</strong> Reexpress <span class="math inline">\((A^{\rm T}BC^{\rm T}D)^{\rm T}\)</span> as a product of the appropriate subset of <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span>, <span class="math inline">\(D\)</span>, <span class="math inline">\(A^{\rm T}\)</span>, <span class="math inline">\(B^{\rm T}\)</span>, <span class="math inline">\(C^{\rm T}\)</span>, and <span class="math inline">\(D^{\rm T}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\((A^{\rm T}BC^{\rm T}D)^{\rm T}
+=
+D^{\rm T} C B^{\rm T} A\)</span></p>
+</div></details>
+<p><strong>(f)</strong> Write down the (weird and not so useful) 3 by 3 ‘elimination matrix’ that would carry out the following row operations: <span class="math inline">\(R_1&#39; = R_1\)</span>, <span class="math inline">\(R_2&#39; = 3R_2 -4R_1 +3R_3\)</span>, and <span class="math inline">\(R_3&#39; = 7R_3\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[E =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    -4 &amp; 3 &amp; 3 \\
+    0 &amp; 0 &amp; 7 \\
+  \end{array}
+  \right]\]</span></p>
+</div></details>
+<p><strong>The Bonus Doodlefest Page:</strong></p>
+<p>If you like, feel free to draw matrixology themed things.</p>
+<p>Challenge: Improve upon the lame branding of “<span class="math inline">\(LU\)</span> factorization.”</p></li>
+</ol>
+</div></section><section class="exam" id="real"><h2>Challenge level 1</h2><div class="rules"><p>Total points: 24 (3 points per question); Time allowed: 75 minutes. Smile.</p><p>Current brains only: no notes, calculators or similar gadgets. For full points, show all your working clearly.</p></div><div class="problems"><ol>
+<li><p>Consider the following system of linear equations expressed in matrix form as <span class="math inline">\(A\vec{x} = \vec{b}\)</span>: <span class="math display">\[\left[
+  \begin{array}{cc}
+    2  &amp; 1 \\
+    -1 &amp; 3 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{c}
+    x_1  \\
+    x_2  \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    6 \\
+    4 \\
+  \end{array}
+  \right].\]</span> The solution is <span class="math inline">\(\vec{x} = 
+  \left[
+  \begin{array}{c}
+    x_1  \\
+    x_2  \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    2 \\
+    2 \\
+  \end{array}
+  \right].\)</span></p>
+<p>Write down the row equations for this problem and draw the ‘row picture.’</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The row equations are <span class="math display">\[\begin{array}{ccccc}
+    2x_1 &amp; + &amp; x_2 &amp; = &amp; 6, \\
+    -x_1 &amp; + &amp; 3x_2 &amp; = &amp; 4. \\
+  \end{array}\]</span></p>
+<p>The corresponding picture is of two lines intersecting at a single point:<br />
+<img src="../figures/figrowpic11m215m1_noname.png" alt="image" /></p>
+</div></details></li>
+<li><p>For the same system given in the preceding question, write down the equation for and draw the ‘column picture.’</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The column picture sees <span class="math inline">\(\vec{b}\)</span> as a combination of the columns of <span class="math inline">\(A\)</span>: <span class="math display">\[\left[
+  \begin{array}{c}
+    2 \\
+    -1 \\
+  \end{array}
+  \right]
+  x_1
+  +
+  \left[
+  \begin{array}{c}
+    1 \\
+    3 \\
+  \end{array}
+  \right]
+  x_2
+  =
+  \left[
+  \begin{array}{c}
+    6 \\
+    4 \\
+  \end{array}
+  \right].\]</span> And the column picture looks like this: <img src="../figures/figcolpic11m215m1_noname.png" alt="image" /></p>
+</div></details></li>
+<li><p>Find the inverse of <span class="math inline">\(A
+=
+  \left[
+  \begin{array}{cc}
+    2 &amp; 1 \\
+    6 &amp; 6 \\
+  \end{array}
+  \right]\)</span> by performing Gauss-Jordan elimination on either (a) <span class="math inline">\(A Z = I\)</span> where <span class="math inline">\(Z\)</span> is the right inverse of <span class="math inline">\(A\)</span> and <span class="math inline">\(I\)</span> is the 2x2 identity matrix or (b) the augmented matrix <span class="math inline">\([\ A\ |\ I\ ]\)</span>.</p>
+<p>Hint: If you choose (a), you will need to find two elimination matrices <span class="math inline">\(E_{21}\)</span> and <span class="math inline">\(E_{12}\)</span> and the inverse of the pivot matrix <span class="math inline">\(D^{-1}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) First we eliminate the <span class="math inline">\((2,1)\)</span> entry using <span class="math inline">\(E_{21}
+=
+  \left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    -3 &amp; 1 \\
+  \end{array}
+  \right]:\)</span> <span class="math display">\[E_{21} A 
+=
+  \left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    -3 &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{cc}
+    2 &amp; 1 \\
+    6 &amp; 6 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{cc}
+    2 &amp; 1 \\
+    0 &amp; 3 \\
+  \end{array}
+  \right].\]</span></p>
+<p>Next, eliminate entry <span class="math inline">\((1,2)\)</span> using <span class="math inline">\(E_{12}
+=
+  \left[
+  \begin{array}{cc}
+    1 &amp; -1/3 \\
+    0 &amp; 1 \\
+  \end{array}
+  \right]:\)</span> <span class="math display">\[E_{12} E_{21} A 
+=
+  \left[
+  \begin{array}{cc}
+    1 &amp; -1/3 \\
+    0 &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{cc}
+    2 &amp; 1 \\
+    0 &amp; 3 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{cc}
+    2 &amp; 0 \\
+    0 &amp; 3 \\
+  \end{array}
+  \right].\]</span> Last, we multiply by the inverse of the pivot matrix <span class="math inline">\(D^{-1}
+=
+\left[
+  \begin{array}{cc}
+    1/2 &amp; 0 \\
+    0 &amp; 1/3 \\
+  \end{array}
+\right]:\)</span> <span class="math display">\[D^{-1} E_{12} E_{21} A 
+=
+\left[
+  \begin{array}{cc}
+    1/2 &amp; 0 \\
+    0 &amp; 1/3 \\
+  \end{array}
+\right]
+\left[
+  \begin{array}{cc}
+    2 &amp; 0 \\
+    0 &amp; 3 \\
+  \end{array}
+\right]
+=
+\left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    0 &amp; 1 \\
+  \end{array}
+\right].\]</span> So we have ‘undone’ <span class="math inline">\(A\)</span>. Returning to our equation <span class="math inline">\(A Z = I\)</span>, we see we have to act on the right hand side to find <span class="math inline">\(Z = D^{-1} E_{12} E_{21} I\)</span> = <span class="math display">\[\left[
+  \begin{array}{cc}
+    1/2 &amp; 0 \\
+    0 &amp; 1/3 \\
+  \end{array}
+\right]
+  \left[
+  \begin{array}{cc}
+    1 &amp; -1/3 \\
+    0 &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    -3 &amp; 1 \\
+  \end{array}
+  \right]
+\left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    0 &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[=
+\left[
+  \begin{array}{cc}
+    1/2 &amp; 0 \\
+    0 &amp; 1/3 \\
+  \end{array}
+\right]
+  \left[
+  \begin{array}{cc}
+    1 &amp; -1/3 \\
+    0 &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    -3 &amp; 1 \\
+  \end{array}
+  \right]\]</span> <span class="math display">\[=
+\left[
+  \begin{array}{cc}
+    1/2 &amp; 0 \\
+    0 &amp; 1/3 \\
+  \end{array}
+\right]
+  \left[
+  \begin{array}{cc}
+    2 &amp; -1/3 \\
+    -3 &amp; 1 \\
+  \end{array}
+  \right]
+=
+\left[
+  \begin{array}{cc}
+    1 &amp; -1/6 \\
+    -1 &amp; 1/3 \\
+  \end{array}
+\right]
+=
+\frac{1}{6}
+\left[
+  \begin{array}{cc}
+    6 &amp; -1 \\
+    -6 &amp; 2 \\
+  \end{array}
+\right].\]</span></p>
+<p>(b) The augmented matrix approach: <span class="math display">\[\left[ 
+    \ A \ | \ I \ 
+  \right]
+  =
+  \left[
+  \begin{array}{cc|cc}
+    2 &amp; 1 &amp; 1 &amp; 0 \\
+    6 &amp; 6 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{row2}&#39;\\ \scriptsize\text{= row2 $-$}\\ \scriptsize\text{3 row1}\end{array}\;
+  \left[
+  \begin{array}{cc|cc}
+    2 &amp; 1 &amp; 1 &amp; 0 \\
+    0 &amp; 3 &amp; -3 &amp; 1 \\
+  \end{array}
+  \right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row1}&#39;\\ \scriptsize\text{= row1 $-$}\\ \scriptsize\text{1/3 row2}\end{array}\;
+  \left[
+  \begin{array}{cc|cc}
+    2 &amp; 0 &amp; 2 &amp; -1/3 \\
+    0 &amp; 3 &amp; -3 &amp; 1 \\
+  \end{array}
+ \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;=\text{row 1/(2)}\\ \scriptsize\text{row 2}&#39;=\text{row 2/(3)}\end{array}\;
+  \left[
+  \begin{array}{cc|cc}
+    1 &amp; 0 &amp; 1 &amp; -1/6 \\
+    0 &amp; 1 &amp; -1 &amp; 1/3 \\
+  \end{array}
+ \right]\]</span> <span class="math display">\[=
+  \left[ 
+    \ I \ | \ A^{-1} \ 
+  \right]\]</span> Again we have <span class="math inline">\(A^{-1}
+  =
+\frac{1}{6}
+  \left[
+  \begin{array}{cc}
+    6 &amp; -1 \\
+    -6 &amp; 2 \\
+  \end{array}
+  \right]\)</span>.</p>
+</div></details></li>
+<li><p>A 3x3 matrix <span class="math inline">\(A\)</span> has multipliers <span class="math inline">\(l_{21}=2\)</span>, <span class="math inline">\(l_{31}=-1\)</span>, and <span class="math inline">\(l_{32}=3\)</span>.</p>
+<p><strong>(a)</strong> Write down the elimination matrices <span class="math inline">\(E_{21}\)</span>, <span class="math inline">\(E_{31}\)</span>, and <span class="math inline">\(E_{32}\)</span>, their inverses <span class="math inline">\(E_{21}^{-1}\)</span>, <span class="math inline">\(E_{31}^{-1}\)</span>, and <span class="math inline">\(E_{32}^{-1}\)</span>, and also <span class="math inline">\(L\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[E_{21}
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    -2 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right], 
+  \
+  E_{31}
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    1 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right],\]</span> <span class="math display">\[E_{32}
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    0 &amp; -3 &amp; 1 \\
+  \end{array}
+  \right],
+  E_{21}^{-1}
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    +2 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right],\]</span> <span class="math display">\[E_{31}^{-1}
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    -1 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right], 
+  E_{32}^{-1}
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    0 &amp; +3 &amp; 1 \\
+  \end{array}
+  \right],\]</span> <span class="math display">\[\ \mbox{and} \
+  L
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    2 &amp; 1 &amp; 0 \\
+    -1 &amp; 3 &amp; 1 \\
+  \end{array}
+  \right].\]</span></p>
+</div></details>
+<p><strong>(b)</strong> If <span class="math inline">\(U =
+  \left[
+  \begin{array}{ccc}
+    2 &amp; -2 &amp; 1 \\
+    0 &amp; 3 &amp; 0 \\
+    0 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right],\)</span> what is <span class="math inline">\(A\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[A = LU
+  =
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    2 &amp; 1 &amp; 0 \\
+    -1 &amp; 3 &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{ccc}
+    2 &amp; -2 &amp; 1 \\
+    0 &amp; 3 &amp; 0 \\
+    0 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{ccc}
+    2 &amp; -2 &amp; 1 \\
+    4 &amp; -1 &amp; 2 \\
+    -2 &amp; 11 &amp; -2 \\
+  \end{array}
+  \right]\]</span></p>
+</div></details>
+<p><strong>(c)</strong> In the order they appear, what are the pivots of <span class="math inline">\(A\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>From <span class="math inline">\(U\)</span>’s diagonal, we have 2, 3, and -1.</p>
+</div></details>
+<p><strong>(d)</strong> For a general 3x3 matrix, write down the formula for <span class="math inline">\(L\)</span> in terms of the inverses of the elimination matrices.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(\mathbf{L}
+  = 
+  \mathbf{E}_{21}^{-1}
+  \mathbf{E}_{31}^{-1}
+  \mathbf{E}_{32}^{-1}
+  \mathbf{A}.\)</span></p>
+</div></details></li>
+<li><p>Solve <span class="math inline">\(A\vec{x}=\vec{b}\)</span> for <span class="math inline">\(\vec{x}\)</span> using forward and back substitution given <span class="math inline">\(A=LU\)</span> where <span class="math display">\[L =
+  \left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    3 &amp; 1 \\
+  \end{array}
+  \right]
+  \ \mbox{and} \
+  U =
+  \left[
+  \begin{array}{cc}
+    -2 &amp; 3 \\
+    0  &amp; 2 \\
+  \end{array}
+  \right]\]</span> and <span class="math display">\[\vec{b}
+  =
+  \left[
+  \begin{array}{c}
+    1 \\
+    5 \\
+  \end{array}
+  \right]\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First solve <span class="math inline">\(L\vec{c}=\vec{b}\)</span>: <span class="math display">\[\left[
+  \begin{array}{cc}
+    1 &amp; 0 \\
+    3 &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{c}
+    c_1 \\
+    c_2 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    1 \\
+    5 \\
+  \end{array}
+  \right].\]</span> Forward substitution: the first equation gives <span class="math inline">\(c_1=1\)</span> which we then plug into the second equation to find <span class="math inline">\(c_2=2\)</span>. Now we can solve <span class="math inline">\(U\vec{x} = \vec{c}\)</span>: <span class="math display">\[\left[
+  \begin{array}{cc}
+    -2 &amp; 3 \\
+    0 &amp; 2 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{c}
+    x_1 \\
+    x_2 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    1 \\
+    2 \\
+  \end{array}
+  \right].\]</span> Back subsitution: Second equation is <span class="math inline">\(2x_2=2\)</span> which gives <span class="math inline">\(x_2=1\)</span>. The first equation is then <span class="math inline">\(-2x_1 + 3\cdot1 = 1\)</span> which gives <span class="math inline">\(x_1=1\)</span>. Our overall solution is then <span class="math display">\[\left[
+  \begin{array}{c}
+    x_1 \\
+    x_2 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    1 \\
+    1 \\
+  \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>Carry out the following matrix multiplications:</p>
+<p><strong>(a)</strong> <span class="math inline">\(\left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{cc}
+    2  \\
+    1  \\
+    -1 \\
+  \end{array}
+  \right]\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>A <span class="math inline">\((1\times3)\)</span> matrix <span class="math inline">\(\times\)</span> a <span class="math inline">\((3\times1)\)</span> matrix gives a <span class="math inline">\((1\times1)\)</span> matrix. <span class="math display">\[\left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{cc}
+    2  \\
+    1  \\
+    -1 \\
+  \end{array}
+  \right] 
+  = 
+  \left[
+  \begin{array}{c}
+    3\times2 + 0\times1 + -1\times-1 \\
+  \end{array}
+  \right]
+  = 7.\]</span></p>
+</div></details>
+<p><strong>(b)</strong> <span class="math inline">\(\left[
+  \begin{array}{cc}
+    2  \\
+    1  \\
+    -1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right]\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>A <span class="math inline">\((3\times1)\)</span> matrix <span class="math inline">\(\times\)</span> a <span class="math inline">\((1\times3)\)</span> matrix gives a <span class="math inline">\((3\times3)\)</span> matrix. <span class="math display">\[\left[
+  \begin{array}{cc}
+    2  \\
+    1  \\
+    -1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+  \end{array}
+  \right] 
+  =
+  \left[
+    \begin{array}{c}
+      2\times\left[
+        \begin{array}{ccc}
+          3 &amp; 0 &amp; -1 \\
+        \end{array}
+      \right] \\
+      1\times\left[
+        \begin{array}{ccc}
+          3 &amp; 0 &amp; -1 \\
+        \end{array}
+      \right] \\
+      -1\times\left[
+        \begin{array}{ccc}
+          3 &amp; 0 &amp; -1 \\
+        \end{array}
+      \right] \\
+    \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{ccc}
+    6 &amp; 0 &amp; -2 \\
+    3 &amp; 0 &amp; -1 \\
+    -3 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right]\]</span></p>
+</div></details>
+<p><strong>(c)</strong> <span class="math inline">\(\left[
+  \begin{array}{ccc}
+    1 &amp; 3 &amp; 2 \\
+    0 &amp; -2 &amp; 4 \\
+    0 &amp; 0  &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 3/2 &amp; -8 \\
+    0 &amp; -1/2 &amp; 2 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right]\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Carry this out using the standard dot product definition of matrix multiplication. <span class="math display">\[\left[
+  \begin{array}{ccc}
+    1 &amp; 3 &amp; 2 \\
+    0 &amp; -2 &amp; 4 \\
+    0 &amp; 0  &amp; 1 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 3/2 &amp; -8 \\
+    0 &amp; -1/2 &amp; 2 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{ccc}
+    (1+0+0) &amp; (3/2-3/2+0) &amp; (-8+6+2) \\
+    (0+0+0) &amp; (0+1+0) &amp; (0-4+4) \\
+    (0+0+0) &amp; (0+0+0) &amp; (0+0+1) \\
+  \end{array}
+  \right]\]</span> <span class="math display">\[=
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right].\]</span> (The matrices are inverses of each other...)</p>
+</div></details></li>
+<li><p>Given the linear systems of equations <span class="math display">\[\left[
+  \begin{array}{ccc}
+    3 &amp; 0 &amp; -1 \\
+    0 &amp; 1 &amp; c \\
+    0 &amp; 3 &amp; 2 \\
+  \end{array}
+  \right]
+  \left[
+  \begin{array}{c}
+    x_1 \\
+    x_2 \\
+    x_3 \\
+  \end{array}
+  \right]
+  =
+  \left[
+  \begin{array}{c}
+    2 \\
+    3 \\
+    9 \\
+  \end{array}
+  \right],\]</span> for which values of <span class="math inline">\(c\)</span> will there be<br />
+<strong>(a)</strong> a unique solution, <strong>(b)</strong> infinitely many solutions, and/or <strong>(c)</strong> no solutions?<br />
+Hint: not all these cases may be possible.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We need to perform only one elimination step to reach an upper triangular system: <span class="math display">\[\left[
+    \begin{array}{ccc|c}
+      3 &amp; 0 &amp; -1 &amp; 2 \\
+      0 &amp; 1 &amp; c  &amp; 3 \\
+      0 &amp; 3 &amp; 2  &amp; 9 \\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{row3}&#39;\\ \scriptsize\text{= row3 $-$}\\ \scriptsize\text{3 row2}\end{array}\;
+  \left[
+    \begin{array}{ccc|c}
+      3 &amp; 0 &amp; -1 &amp; 2 \\
+      0 &amp; 1 &amp; c  &amp; 3 \\
+      0 &amp; 0 &amp; 2-3c  &amp; 0 \\
+    \end{array}
+  \right].\]</span> We now see that if <span class="math inline">\(c=2/3\)</span>, the bottom row is all zeros and we must have infinitely many solutions.</p>
+<p>When <span class="math inline">\(c \ne 2/3\)</span>, we have <span class="math inline">\((2-3c)x_3=0\)</span> for the third equation, meaning <span class="math inline">\(x_3=0\)</span>. All the pivots are non-zero and hence we have a unique solution.</p>
+<p>We also see that are therefore no values of <span class="math inline">\(c\)</span> for which we have no solution.</p>
+</div></details></li>
+<li><p>Four true or false (no need to explain) and two quick questions:</p>
+<p><strong>(a)</strong> If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are non-square rectangular matrices, then if <span class="math inline">\(AB\)</span> can be computed, then it is also non-square (a non-square matrix has unequal numbers of rows and columns): <u></u>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>False. If <span class="math inline">\(A\)</span> is <span class="math inline">\(m\times k\)</span> and <span class="math inline">\(B\)</span> is <span class="math inline">\(k\times m\)</span>, then <span class="math inline">\(AB\)</span> will be <span class="math inline">\(m\times m\)</span>.</p>
+</div></details>
+<p><strong>(b)</strong> The inverse of the product <span class="math inline">\(AB^{-1}C\)</span> is <span class="math inline">\(C^{-1}BA^{-1}\)</span>: <u></u>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>True. The order is reversed and the inverse of <span class="math inline">\(B^{-1}\)</span> is <span class="math inline">\(B\)</span>.</p>
+</div></details>
+<p><strong>(c)</strong> If <span class="math inline">\(A\)</span> is square and <span class="math inline">\(A\vec{x} = \vec{0}\)</span> has a solution <span class="math inline">\(\vec{x} \ne \vec{0}\)</span> then <span class="math inline">\(A\)</span>’s inverse <span class="math inline">\(A^{-1}\)</span> does not exist: <u></u>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>True. Otherwise, we could apply <span class="math inline">\(A^{-1}\)</span> to both sides and find <span class="math inline">\(A^{-1}A\vec{x} = A^{-1}\vec{0}\)</span> which gives <span class="math inline">\(\vec{x}=\vec{0}\)</span>, a contradiction.</p>
+</div></details>
+<p><strong>(d)</strong> If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are square then <span class="math inline">\(AB = BA\)</span>: <u></u>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>False! In general, two square matrices do not commute.</p>
+</div></details>
+<p><strong>(e)</strong> If <span class="math inline">\(A\)</span> is 33 by 22 what shape is <span class="math inline">\(L\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(L\)</span> must be 33 by 33 (<span class="math inline">\(U\)</span> is the same shape as <span class="math inline">\(A\)</span>).</p>
+</div></details>
+<p><strong>(f)</strong> With what kind of elimination matrix <span class="math inline">\(E\)</span> would we perform the following row operations all at once:<br />
+<span class="math inline">\(R1&#39; = R1\)</span>,<br />
+<span class="math inline">\(R2&#39;= 2R2 - 3R1 +6R3\)</span>,<br />
+and <span class="math inline">\(R3&#39; = R3 + R1 + R2\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[E = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      -3 &amp; 2 &amp; 6 \\
+      1 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]\]</span></p>
+</div></details></li>
+</ol>
+</div></section>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

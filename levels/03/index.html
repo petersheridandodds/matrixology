@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 3: Space Invaders &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-space-invaders-1-300x.png" alt="Pencil sketch of Space Invaders"><img class="sketch" loading="lazy" src="../../sketches/level-logos-space-invaders-2-300x.png" alt="Pencil sketch of Space Invaders"></div><h1>Level 3: Space Invaders (1978)</h1><p class="lede">Week 3</p><p><b>Episodes:</b> <a href="../../episodes/05a/">5a</a>, <a href="../../episodes/05b/">5b</a>, <a href="../../episodes/05c/">5c</a>, <a href="../../episodes/05d/">5d</a>, <a href="../../episodes/06a/">6a</a>, <a href="../../episodes/06b/">6b</a>, <a href="../../episodes/07a/">7a</a>, <a href="../../episodes/07b/">7b</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<li><p>Given a 3x3 matrix <span class="math inline">\(A\)</span> has multipliers <span class="math inline">\(l_{21}=-7/2\)</span>, <span class="math inline">\(l_{31}=-3\)</span>, and <span class="math inline">\(l_{32}=4\)</span>, write down <span class="math inline">\(E_{21}\)</span>, <span class="math inline">\(E_{31}\)</span>, <span class="math inline">\(E_{32}\)</span>, <span class="math inline">\(E_{21}^{-1}\)</span>, <span class="math inline">\(E_{31}^{-1}\)</span>, <span class="math inline">\(E_{32}^{-1}\)</span>, and the lower triangular matrix <span class="math inline">\(L\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[E_{21}
+=
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    7/2 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+\right],
+E_{31}
+=
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    3 &amp; 0 &amp; 1 \\
+  \end{array}
+\right],
+E_{32}
+=
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    0 &amp; -4 &amp; 1 \\
+  \end{array}
+\right],\]</span> <span class="math display">\[E_{21}^{-1}
+=
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    -7/2 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+\right],
+E_{31}^{-1}
+=
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    -3 &amp; 0 &amp; 1 \\
+  \end{array}
+\right],
+E_{32}^{-1}
+=
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    0 &amp; 4 &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[L = 
+E_{21}^{-1}
+E_{31}^{-1}
+E_{32}^{-1}
+A
+=
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    l_{21} &amp; 1 &amp; 0 \\
+    l_{31} &amp; l_{32} &amp; 1 \\
+  \end{array}
+\right]
+=
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    -7/2 &amp; 1 &amp; 0 \\
+    -3 &amp; 4 &amp; 1 \\
+  \end{array}
+\right]\]</span></p>
+</div></details></li>
+<li><p>Using the Gauss-Jordan method, show that the inverse of the general 2x2 matrix <span class="math display">\[A = 
+    \left[
+    \begin{array}{cc}
+      a &amp; b \\
+      c &amp; d \\
+    \end{array}
+  \right]
+  \quad
+  \mbox{is}
+  \quad
+  A^{-1} = 
+  \frac{1}{ad-bc}
+    \left[
+    \begin{array}{cc}
+      d &amp; -b \\
+      -c &amp; a \\
+    \end{array}
+  \right].\]</span> Assume <span class="math inline">\(a \ne 0\)</span> and <span class="math inline">\(ad-bc \ne 0\)</span>.</p>
+<p>Some plans: (a) Find the elimination matrices <span class="math inline">\(E_{21}\)</span> and <span class="math inline">\(E_{12}\)</span> and the pivot matrix <span class="math inline">\(D\)</span> required to turn <span class="math inline">\(A\)</span> into the identity matrix <span class="math inline">\(I\)</span> (as we did in class; you remember; it was fun...).</p>
+<p>(b) you can set up the augmented matrix as follows and reduce it until the left hand side is the identity matrix: <span class="math display">\[A = 
+    \left[
+    \begin{array}{cc|cc}
+      a &amp; b &amp; 1 &amp; 0 \\
+      c &amp; d &amp; 0 &amp; 1 \\
+    \end{array}
+  \right]\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\left[
+  \begin{array}{c|c}
+    A &amp; I \\
+  \end{array}
+\right]
+=
+\left[
+  \begin{array}{cc|cc}
+    a &amp; b &amp; 1 &amp; 0 \\
+    c &amp; d &amp; 0 &amp; 1 \\
+  \end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 2}&#39;\\ \scriptsize\text{= row 2 $-$}\\ \scriptsize\text{c/a row 1}\end{array}\;
+\left[
+  \begin{array}{cc|cc}
+    a &amp; b &amp; 1 &amp; 0 \\
+    0 &amp; d - bc/a &amp; -c/a &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;\\ \scriptsize\text{= row 1 $-$}\\ \scriptsize\text{b/(d-bc/a) row 2}\end{array}\;
+\left[
+  \begin{array}{cc|cc}
+    a &amp; 0 &amp; 1 + cb/(a(d-bc/a)) &amp; -b/(d-bc/a) \\
+    0 &amp; d - bc/a &amp; -c/a &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[=
+\left[
+  \begin{array}{cc|cc}
+    a &amp; 0 &amp; 1 + cb/(ad-bc) &amp; -ba/(ad-bc) \\
+    0 &amp; (ad - bc)/a &amp; -c/a &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[=
+\left[
+  \begin{array}{cc|cc}
+    a &amp; 0 &amp; ad/(ad-bc) &amp; -ba/(ad-bc) \\
+    0 &amp; (ad - bc)/a &amp; -c/a &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;=\text{row 1/(a)}\\ \scriptsize\text{row 2}&#39;=\text{row 2/((ad-bc)/a)}\end{array}\;
+\left[
+  \begin{array}{cc|cc}
+    1 &amp; 0 &amp; d/(ad-bc) &amp; -b/(ad-bc) \\
+    0 &amp; 1 &amp; -c/(ad-bc) &amp; a/(ad-bc) \\
+  \end{array}
+\right] = 
+\left[
+  \begin{array}{c|c}
+    I &amp; A^{-1} \\
+  \end{array}
+\right].\]</span> Factoring out <span class="math inline">\((ad-bc)\)</span> (the determinant), we end up with <span class="math display">\[A^{-1} =
+\frac{1}{ad-bc}
+\left[
+  \begin{array}{cc}
+    d &amp; -b \\
+    -c &amp; a \\
+  \end{array}
+\right].\]</span></p>
+</div></details></li>
+<li><p>Find the inverse of the following matrix using the Gauss-Jordan method: <span class="math display">\[A = 
+    \left[
+    \begin{array}{ccc}
+      2 &amp; 1 &amp; 1 \\
+      1 &amp; 2 &amp; 1 \\
+      1 &amp; 1 &amp; 2 \\
+    \end{array}
+  \right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\left[
+  \begin{array}{c|c}
+    A &amp; I \\
+  \end{array}
+\right]
+=
+\left[
+  \begin{array}{ccc|ccc}
+    2 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\
+    1 &amp; 2 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\
+    1 &amp; 1 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \\
+  \end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 2}&#39;\\ \scriptsize\text{= row 2 $-$}\\ \scriptsize\text{1/2 row 1}\end{array}\;
+\left[
+  \begin{array}{ccc|ccc}
+    2 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\
+    0 &amp; 3/2 &amp; 1/2 &amp; -1/2 &amp; 1 &amp; 0 \\
+    1 &amp; 1 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 3}&#39;\\ \scriptsize\text{= row 3 $-$}\\ \scriptsize\text{1/2 row 1}\end{array}\;
+\left[
+  \begin{array}{ccc|ccc}
+    2 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\
+    0 &amp; 3/2 &amp; 1/2 &amp; -1/2 &amp; 1 &amp; 0 \\
+    0 &amp; 1/2 &amp; 3/2 &amp; -1/2 &amp; 0 &amp; 1 \\
+  \end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 3}&#39;\\ \scriptsize\text{= row 3 $-$}\\ \scriptsize\text{1/3 row 2}\end{array}\;
+\left[
+  \begin{array}{ccc|ccc}
+    2 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\
+    0 &amp; 3/2 &amp; 1/2 &amp; -1/2 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 4/3 &amp; -1/3 &amp; -1/3 &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 2}&#39;\\ \scriptsize\text{= row 2 $-$}\\ \scriptsize\text{3/8 row 3}\end{array}\;
+\left[
+  \begin{array}{ccc|ccc}
+    2 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\
+    0 &amp; 3/2 &amp; 0 &amp; -3/8 &amp; 9/8 &amp; -3/8 \\
+    0 &amp; 0 &amp; 4/3 &amp; -1/3 &amp; -1/3 &amp; 1 \\
+  \end{array}
+\right]
+\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;\\ \scriptsize\text{= row 1 $-$}\\ \scriptsize\text{3/4 row 3}\end{array}\;
+\left[
+  \begin{array}{ccc|ccc}
+    2 &amp; 1 &amp; 0 &amp; 5/4 &amp; 1/4 &amp; -3/4 \\
+    0 &amp; 3/2 &amp; 0 &amp; -3/8 &amp; 9/8 &amp; -3/8 \\
+    0 &amp; 0 &amp; 4/3 &amp; -1/3 &amp; -1/3 &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;\\ \scriptsize\text{= row 1 $-$}\\ \scriptsize\text{2/3 row 2}\end{array}\;
+\left[
+  \begin{array}{ccc|ccc}
+    2 &amp; 0 &amp; 0 &amp; 3/2 &amp; -1/2 &amp; -1/2 \\
+    0 &amp; 3/2 &amp; 0 &amp; -3/8 &amp; 9/8 &amp; -3/8 \\
+    0 &amp; 0 &amp; 4/3 &amp; -1/3 &amp; -1/3 &amp; 1 \\
+  \end{array}
+\right]\]</span> <span class="math display">\[\;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;=\text{row 1/(2)}\\ \scriptsize\text{row 2}&#39;=\text{row 2/(3/2)}\\ \scriptsize\text{row 3}&#39;=\text{row 3/(4/3)}\end{array}\;
+\left[
+  \begin{array}{ccc|ccc}
+    1 &amp; 0 &amp; 0 &amp; 3/4 &amp; -1/4 &amp; -1/4 \\
+    0 &amp; 1 &amp; 0 &amp; -1/4 &amp; 3/4 &amp; -1/4 \\
+    0 &amp; 0 &amp; 1 &amp; -1/4 &amp; -1/4 &amp; 3/4 \\
+  \end{array}
+\right]
+=
+\left[
+  \begin{array}{c|c}
+    I &amp; A^{-1} \\
+  \end{array}
+\right].\]</span> Factoring out the 4 (which is the determinant of this particular A), we have <span class="math display">\[A =
+\frac{1}{4}
+\left[
+  \begin{array}{ccc}
+    3 &amp; -1 &amp; -1 \\
+    -1 &amp; 3 &amp; -1 \\
+    -1 &amp; -1 &amp; 3 \\
+  \end{array}
+\right].\]</span> Finally, check that it works... Okay.</p>
+</div></details></li>
+<li><p>Factorize the following matrix into the product <span class="math inline">\(LU\)</span>: <span class="math display">\[A = 
+  \left[
+    \begin{array}{cc}
+      2 &amp; 3 \\
+      6 &amp; 8 \\
+    \end{array}
+  \right].\]</span> Write down <span class="math inline">\(E_{21}\)</span> and its inverse.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[E_{21} 
+  = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      -l_{21} &amp; 1 \\
+    \end{array}
+  \right]
+  = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      -6/2 &amp; 1 \\
+    \end{array}
+  \right]
+  = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      -3 &amp; 1 \\
+    \end{array}
+  \right].\]</span> The inverse of <span class="math inline">\(E_{21}\)</span> is then <span class="math display">\[E_{21}^{-1}
+  = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      l_{21} &amp; 1 \\
+    \end{array}
+  \right]
+  = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      3 &amp; 1 \\
+    \end{array}
+  \right].\]</span> For 2x2 matrixes, <span class="math inline">\(L=E_{21}^{-1}\)</span> so we have <span class="math inline">\(L\)</span> as above. For <span class="math inline">\(U\)</span>, we compute <span class="math display">\[U = E_{21}A
+  = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      -3 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      2 &amp; 3  \\
+      6 &amp; 8 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{cc}
+      2 &amp; 3  \\
+      0 &amp; -1 \\
+    \end{array}
+  \right].\]</span> Therefore, <span class="math display">\[A = LU = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0  \\
+      3 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      2 &amp; 3  \\
+      0 &amp; -1 \\
+    \end{array}
+  \right].\]</span></p>
+</div></details></li>
+<li><p>Find the <span class="math inline">\(LDU\)</span> factorization of <span class="math display">\[A = 
+  \left[
+    \begin{array}{ccc}
+      4 &amp; 3 &amp; 7 \\
+      0 &amp; 2 &amp; -3 \\
+      0 &amp; 0 &amp; 7 \\
+    \end{array}
+  \right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Since <span class="math inline">\(A\)</span> is already in upper triangular form (i.e., <span class="math inline">\(A=U\)</span>), we do not need to perform any elimination. In effect, <span class="math inline">\(E_{21}=E_{31}=E_{32}=E_{21}^{-1}=E_{31}^{-1}=E_{32}^{-1}=L=I\)</span>, the identity matrix. The diagonal matrix <span class="math inline">\(D\)</span> is formed by the pivots of <span class="math inline">\(A\)</span> and the full <span class="math inline">\(LDU\)</span> factorization is <span class="math display">\[A = LDU = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      0 &amp; 1 &amp; 0 \\
+      0 &amp; 0 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{ccc}
+      4 &amp; 0 &amp; 0 \\
+      0 &amp; 2 &amp; 0 \\
+      0 &amp; 0 &amp; 7 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 3/4 &amp; 7/4 \\
+      0 &amp; 1 &amp; -3/2 \\
+      0 &amp; 0 &amp; 1 \\
+    \end{array}
+  \right]\]</span></p>
+</div></details></li>
+<li><p>Solve <span class="math inline">\(L\vec{c} = \vec{b}\)</span> to find <span class="math inline">\(\vec{c}\)</span>. Then solve <span class="math inline">\(U\vec{x} = \vec{c}\)</span> to find <span class="math inline">\(\vec{x}\)</span>. What is <span class="math inline">\(A\)</span>? <span class="math display">\[L = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      1 &amp; 1 &amp; 0 \\
+      1 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]
+  \quad
+  \mbox{and}
+  \quad
+  U = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      0 &amp; 1 &amp; 1 \\
+      0 &amp; 0 &amp; 1 \\
+    \end{array}
+  \right]  
+  \quad
+  \mbox{and}
+  \quad
+  \vec{b} = 
+  \left[
+    \begin{array}{c}
+      3 \\
+      3 \\
+      5 \\
+    \end{array}
+  \right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Use forward substitution to solve <span class="math inline">\(L\vec{c} = \vec{b}\)</span>: (a) first row gives <span class="math inline">\(c_1=3\)</span>; (b) second row gives <span class="math inline">\(c_1+c_2=3\)</span> meaning <span class="math inline">\(c_2=0\)</span>; and (c) third row gives <span class="math inline">\(c_1+c_2+c_3=5\)</span> which means <span class="math inline">\(c_3=2\)</span>. Thus, <span class="math inline">\(\vec{c}
+  =
+  \left[
+    \begin{array}{c}
+      3 \\
+      0 \\
+      2 \\
+    \end{array}
+  \right].\)</span> Next use back substitution to solve <span class="math inline">\(U\vec{x} = \vec{c}\)</span>: (a) third row gives <span class="math inline">\(x_3=2\)</span>; (b) second row gives <span class="math inline">\(x_2+x_3 = 0\)</span> meaning <span class="math inline">\(x_2=-2\)</span>. Last, (c) first row gives <span class="math inline">\(x_1 + x_2 + x_3 = 3\)</span> which leads to <span class="math inline">\(x_1=3\)</span> and we have <span class="math inline">\(\vec{x}
+  =
+  \left[
+    \begin{array}{c}
+      3 \\
+      -2 \\
+      2 \\
+    \end{array}
+  \right].\)</span></p>
+<p>Finally, <span class="math display">\[A = LU = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      1 &amp; 1 &amp; 0 \\
+      1 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      0 &amp; 1 &amp; 1 \\
+      0 &amp; 0 &amp; 1 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 2 &amp; 2 \\
+      1 &amp; 2 &amp; 3 \\
+    \end{array}
+  \right]\]</span></p>
+</div></details></li>
+<li><p>For which three values of <span class="math inline">\(c\)</span> is this matrix not invertible and why? <span class="math display">\[A = \left[ 
+    \begin{array}{ccc}
+      2 &amp; c &amp; c \\
+      c &amp; c &amp; c \\
+      8 &amp; 7 &amp; c \\
+    \end{array}
+  \right].\]</span> (Hint: for <span class="math inline">\(A\)</span> to be invertible, all its pivots must be <span class="math inline">\(\ne 0\)</span>.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First, when <span class="math inline">\(c=0\)</span>, <span class="math inline">\(A\)</span> is not invertible since the middle row is all 0’s. At least one pivot must then be zero.</p>
+<p>Next, if <span class="math inline">\(c=2\)</span>, the first two rows are identical and subtracting row 1 from row 2 again gives us a row of zeros. (In general: if two rows are the same, a matrix is not invertible.)</p>
+<p>Finally (and most trickily), if <span class="math inline">\(c=7\)</span>, the second and third columns will be all 7’s. Whatever row operations we perform will leave these columns equal to each other. Hence, once we create a zero in the (3,2) entry, the neighboring entry in (3,3) must also be zero, meaning the third pivot is zero.</p>
+<p>(Note: if any two columngs of <span class="math inline">\(A\)</span> are the same, it is not invertible.)</p>
+</div></details></li>
+<li><p><strong>(a)</strong> Find an example pair of 2x2 invertible matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> such that <span class="math inline">\(A + B\)</span> is not invertible.<br />
+<strong>(b)</strong> Find an example pair of 2x2 singular (i.e., non-invertible) matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> such that <span class="math inline">\(A+B\)</span> is invertible.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> <span class="math inline">\(A = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right]\)</span> and <span class="math inline">\(B = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      0 &amp; -1 \\
+    \end{array}
+  \right]\)</span> giving <span class="math inline">\(A + B = 
+  \left[
+    \begin{array}{cc}
+      2 &amp; 0 \\
+      0 &amp; 0 \\
+    \end{array}
+  \right].\)</span> There are many possibilities. For example, any invertible matrix <span class="math inline">\(A\)</span> and its negative <span class="math inline">\(A\)</span> would work.)</p>
+<p><strong>(b)</strong> Again, there are many possibilities. One example: <span class="math inline">\(A = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      0 &amp; 0 \\
+    \end{array}
+  \right]\)</span> and <span class="math inline">\(B = 
+  \left[
+    \begin{array}{cc}
+      0 &amp; 0 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right]\)</span> giving <span class="math inline">\(A + B = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right].\)</span></p>
+</div></details></li>
+<li><p>Find <span class="math inline">\(A^{\rm T}\)</span>, <span class="math inline">\(A^{-1}\)</span>, <span class="math inline">\((A^{-1})^{\rm T}\)</span>, and <span class="math inline">\((A^{\rm T})^{-1}\)</span> for <span class="math display">\[\mbox{\textbf{(a)}}
+  \
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      9 &amp; 3 \\
+    \end{array}
+  \right]\]</span> Please use the formula for the inverse of a 2<span class="math inline">\(\times\)</span>2 matrix.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We use the 2 by 2 inverse formula: <span class="math inline">\(\left[
+    \begin{array}{cc}
+      a &amp; b \\
+      c &amp; d \\
+    \end{array}
+  \right]^{-1}
+  =
+  \frac{1}{ad-bc}
+  \left[
+    \begin{array}{cc}
+      d &amp; -b \\
+      -c &amp; a \\
+    \end{array}
+  \right]\)</span> First the transpose: <span class="math display">\[A^{\rm T}
+  =
+  \left[
+    \begin{array}{cc}
+      1 &amp; 9 \\
+      0 &amp; 3 \\
+    \end{array}
+  \right].\]</span> Next, the inverse: <span class="math display">\[A^{-1} =
+  \frac{1}{3}
+  \left[
+    \begin{array}{cc}
+      3 &amp; 0 \\
+      -9 &amp; 1 \\
+    \end{array}
+  \right].\]</span> The transpose of the inverse: <span class="math display">\[(A^{-1})^{\rm T}
+  =
+  \frac{1}{3}
+  \left[
+    \begin{array}{cc}
+      3 &amp; -9 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right].\]</span> And the inverse of the transpose: <span class="math display">\[(A^{\rm T})^{-1}
+  =
+  \frac{1}{3}
+  \left[
+    \begin{array}{cc}
+      3 &amp; -9 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right].\]</span> As we expect from outlandish claims made in lectures, the last two match up. It is always true that <span class="math inline">\((A^{-1})^{\rm T} = (A^{\rm T})^{-1}\)</span>. (See if you can prove this for yourself again.)</p>
+</div></details></li>
+<li><p>If <span class="math inline">\(A=A^{\rm T}\)</span> and <span class="math inline">\(B=B^{\rm T}\)</span> (i.e., <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are symmetric) which of these matrices are symmetric?:<br />
+<strong>(a)</strong> <span class="math inline">\(ABABA\)</span>.<br />
+<strong>(b)</strong> <span class="math inline">\(A^3 - B^3\)</span>,<br />
+<strong>(c)</strong> <span class="math inline">\((A+B)(A-B)\)</span> (hint: expand this one first),<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Use the facts that <span class="math inline">\((A+B)^{\rm T} = A^{\rm T} + B^{\rm T}\)</span> and <span class="math inline">\((AB)^{\rm T} = B^{\rm T} A^{\rm T}\)</span>.</p>
+<p><strong>(a)</strong> <span class="math display">\[(ABABA)^{\rm T} = A^{\rm T}B^{\rm T}A^{\rm T}B^{\rm T}A^{\rm T} = ABABA.\]</span> Symmetric.</p>
+<p><strong>(b)</strong> <span class="math display">\[(A^3-B^3)^{\rm T} 
+  = 
+  (A^3)^{\rm T} - (B^3)^{\rm T} 
+  =
+  A^{\rm T}A^{\rm T}A^{\rm T} - B^{\rm T} B^{\rm T}B^{\rm T}
+  =A^3 - B^3.\]</span> Symmetric.</p>
+<p><strong>(c)</strong> First expand: <span class="math inline">\((A+B)(A-B) = A^2 + BA -AB -B^2\)</span>. Take transposes: <span class="math display">\[(A^2 + BA -AB -B^2)^{\rm T}
+  =
+  (A^2)^{\rm T} + (BA)^{\rm T} - (AB)^{\rm T} - (B^2)^{\rm T}\]</span> <span class="math display">\[=
+  A^{\rm T}A^{\rm T} + A^{\rm T}B^{\rm T} - B^{\rm T}A^{\rm T} - B^{\rm T}B^{\rm T}
+  =
+  A^2 + AB -BA - B^2.\]</span> This expression is generally not symmetric. It will be if <span class="math inline">\(AB=BA\)</span>, i.e., <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> commute.</p>
+</div></details></li>
+<li><p>Open up Matlab, and compute the inverses for the following three matrices.</p>
+<p>Use Matlab’s inv function:</p>
+<pre><code>&gt;&gt; inv(A)</code></pre>
+<p>Note: No need to show this, but you can check by multiplication that you have indeed found the inverse. Also check that <span class="math inline">\(A=LU\)</span> for the matrices shown.</p>
+<p>Adjacent question (unscored): anything interesting about the kinds of matrices you find for <span class="math inline">\(L^{-1}\)</span> and <span class="math inline">\(U^{-1}\)</span>?</p>
+<p>One last check (unscored): Multiply <span class="math inline">\(L^{-1}\)</span> and <span class="math inline">\(U^{-1}\)</span> <strong>in the right order</strong> to obtain <span class="math inline">\(A^{-1}\)</span>.</p>
+<p><strong>(a)</strong> <span class="math inline">\(L = 
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    -2 &amp; 1 &amp; 0 \\
+    1/2 &amp; 3 &amp; 1 \\
+  \end{array}
+\right],\)</span> <strong>(b)</strong> <span class="math inline">\(U 
+= 
+\left[
+  \begin{array}{ccc}
+    6 &amp; 4 &amp; 2 \\
+    0 &amp; -3 &amp; 3 \\
+    0 &amp; 0 &amp; 7 \\
+  \end{array}
+\right],\)</span></p>
+<p><strong>(c)</strong> <span class="math inline">\(A 
+= 
+LU
+=
+\left[
+  \begin{array}{ccc}
+    6 &amp; 4 &amp; 2 \\
+    -12 &amp; -11 &amp; -1 \\
+    3 &amp; -7 &amp; 17 \\
+  \end{array}
+\right].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> <span class="math inline">\(L^{-1} = 
+\left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    2 &amp; 1 &amp; 0 \\
+    13/2 &amp; -3 &amp; 1 \\
+  \end{array}
+\right],\)</span></p>
+<p><strong>(b)</strong> <span class="math inline">\(U^{-1} 
+= 
+\left[
+  \begin{array}{ccc}
+    0.167 &amp; 0.222 &amp; -0.143 \\
+    0 &amp; -0.333 &amp; 0.143 \\
+    0 &amp; 0 &amp; 0.143 \\
+  \end{array}
+\right]
+= 
+\left[
+  \begin{array}{ccc}
+    1/6 &amp; 2/9 &amp; -1/7 \\
+    0 &amp; -1/3 &amp; 1/7 \\
+    0 &amp; 0 &amp; 1/7 \\
+  \end{array}
+\right],\)</span></p>
+<p><strong>(c)</strong> <span class="math inline">\(A^{-1} = (LU)^{-1}\)</span> <span class="math inline">\(\simeq 
+\left[
+  \begin{array}{ccc}
+    1.5497 &amp; 0.6508 &amp; -0.1429 \\
+    -1.5952 &amp; -0.7619 &amp; 0.1429 \\
+    -0.9286 &amp; -0.4286 &amp; 0.1429 \\
+  \end{array}
+\right]
+=
+\frac{1}{126}
+\left[
+  \begin{array}{ccc}
+    194 &amp; 82 &amp; -18  \\
+    -201 &amp; -96 &amp; 18 \\
+    -117 &amp; -54 &amp; 18 \\
+  \end{array}
+\right]\)</span></p>
+<p>Inverses of lower triangular matrices are lower triangular and inverses of upper triangular matrices are upper triangular.</p>
+<p>Why?</p>
+</div></details></li>
+<li><p>Find the LU factorization of the following matrices using your BFF Matlab. Use Matlab’s lu command:</p>
+<pre><code>&gt;&gt; [L,U,P] = lu(A)</code></pre>
+<p><strong>(a)</strong> <span class="math inline">\({ 
+\left[\begin{array}{rrr}
+3&amp;1&amp;2\\6&amp;3&amp;4\\3&amp; 1&amp; 5\\\end{array}\right]
+}\)</span>    <strong>(b)</strong> <span class="math inline">\({ 
+\left[\begin{array}{rrr}
+4&amp;2&amp;0\\4&amp;4&amp;2\\2&amp; 2&amp; 3\\\end{array}\right]
+}\)</span>    <strong>(c)</strong> <span class="math inline">\({
+\left[\begin{array}{rrrr}
+1&amp;-1&amp;1&amp;2\\0&amp;2&amp;1&amp;0\\1&amp; 3&amp; 4&amp;4\\0&amp;2&amp;1&amp;-1\\\end{array}\right]
+}\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><strong>a</strong> <span class="math inline">\({ \left[\begin{array}{rrr}
+1&amp;0&amp;0\\2&amp;1&amp;0\\1&amp;0&amp; 1\end{array}\right]
+\left[\begin{array}{rrr}
+3&amp;1&amp;2\\0&amp;1&amp;0\\0&amp; 0&amp; 3\\\end{array}\right]
+}\)</span></p>
+<p><strong>b</strong> <span class="math inline">\({ \left[\begin{array}{ccc}
+1&amp;0&amp;0\\1&amp;1&amp;0\\\frac{1}{2}&amp;\frac{1}{2}&amp; 1\end{array}\right]
+\left[\begin{array}{rrr}
+4&amp;2&amp;0\\0&amp;2&amp;2\\0&amp; 0&amp; 2\\\end{array}\right]
+}\)</span></p>
+<p><strong>c</strong> <span class="math inline">\({ \left[\begin{array}{rrrr}
+1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\1&amp;2&amp; 1&amp;0\\0&amp;1&amp;0&amp;1\end{array}\right]
+\left[\begin{array}{rrrr}
+1&amp;-1&amp;1&amp;2\\0&amp;2&amp;1&amp;0\\0&amp; 0&amp; 1&amp;2\\0&amp;0&amp;0&amp;-1\\\end{array}\right]
+}\)</span></p>
+<p>Note that if you used matlab’s built-in "lu" function, your matrices will likely be different than those I’m reporting here. Matlab’s built-in decomposition uses a modification to the method we’ve discussed, referred to as "partial pivoting", where rows are swapped to ensure that the pivot is as large as possible.</p>
+</div></details></li>
+<li><p>The bonus one pointer:</p>
+<p>Apart from the platypus, one other kind of mammal lays eggs. What’s the name of this crazy beast and what are its young (possibly) called?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The echidna; the young are called puggles.</p>
+<p>More here: <a href="http://en.wikipedia.org/wiki/Echidna">http://en.wikipedia.org/wiki/Echidna</a>.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../02/">&larr; Level 2</a><a href="../04/">Level 4 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

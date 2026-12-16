@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 10: Tetris &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-tetris-1-300x.png" alt="Pencil sketch of Tetris"><img class="sketch" loading="lazy" src="../../sketches/level-logos-tetris-2-300x.png" alt="Pencil sketch of Tetris"></div><h1>Level 10: Tetris (1984)</h1><p class="lede">Weeks 13&ndash;14</p><p><b>Episodes:</b> <a href="../../episodes/23a/">23a</a>, <a href="../../episodes/23b/">23b</a>, <a href="../../episodes/23c/">23c</a>, <a href="../../episodes/23d/">23d</a>, <a href="../../episodes/24a/">24a</a>, <a href="../../episodes/24b/">24b</a>, <a href="../../episodes/24c/">24c</a>, <a href="../../episodes/25a/">25a</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><p><strong>Reminder:</strong> This assignment cannot be dropped.</p>
+<ol>
+<li><p>(Q 4, 6.5) Show that the function <span class="math inline">\(f(x_1,x_2) = x_1^2 + 4x_1x_2 + 3x_2^2\)</span> does not have a minimum at <span class="math inline">\((0,0)\)</span> even though it has positive coefficients.</p>
+<p>Do this by rewriting <span class="math inline">\(f(x_1,x_2)\)</span> as <span class="math inline">\(\left[\begin{array}{c} x_1 \ \ x_2 \end{array}\right] \mathbf{A} \left[\begin{array}{c}x_1 \\ x_2\end{array}\right]\)</span> and finding the pivots of <span class="math inline">\(\mathbf{A}\)</span> and noting their signs (and explaining why the signs of the pivots matter).</p>
+<p>Write <span class="math inline">\(f\)</span> as a difference of squares and find a point <span class="math inline">\((x_1,x_2)\)</span> where <span class="math inline">\(f\)</span> is negative.</p>
+<p>Note of caution: All of this signs matching for pivots and eigenvalues falls apart if we have to do row swaps in our reduction.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First, we can rewrite our function as <span class="math display">\[\left[\begin{array}{c} x_1 \ \ x_2 \end{array}\right] 
+    f(x_1,x_2)
+    = 
+    \left[\begin{array}{c} x_1 \ \ x_2\end{array}\right] \mathbf{A} \left[\begin{array}{c}x_1 \\ x_2\end{array}\right]
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp;  2 \\
+        2 &amp;  3 \\
+      \end{array}
+    \right]
+    \left[\begin{array}{c}x_1 \\ x_2\end{array}\right].\]</span> We need to do one step of row reduction to reveal the pivots: <span class="math display">\[\mathbf{A} = 
+        \left[
+      \begin{array}{ccc}
+        1 &amp;  2 \\
+        2 &amp;  3 \\
+      \end{array}
+    \right]
+    \;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39; = \text{R2 $-$ 2 R1}\end{array}\;
+        \left[
+      \begin{array}{ccc}
+        1 &amp;  2 \\
+        0 &amp;  -1 \\
+      \end{array}
+    \right].\]</span> The pivots are 1 and -1 so we must have one positive and one negative eigenvalue: <span class="math inline">\(f\)</span> is therefore not positive definite.</p>
+<p>Completing the square: <span class="math display">\[f(x_1,x_2) = x_1^2 + 4x_1x_2 + 3x_2^2
+    = (x_1+2x_2)^2 -4x_2^2 + 3x_2^2
+    = 1 \cdot (x_1+2x_2)^2  -1 \cdot (x_2)^2.\]</span> Note the appearance of the pivots 1 and -1 in front of the squares. As we saw in class, the <span class="math inline">\(\mathbf{L}\mathbf{U}\)</span> factorization of symmetric matrices, <span class="math inline">\(\mathbf{A} = L D L^{\rm T}\)</span>, is behind all of this.</p>
+</div></details></li>
+<li><p>(Q 9, 6.5) Find the 3 by 3 matrix <span class="math inline">\(\mathbf{A}\)</span> and its pivots, rank, eigenvalues, and determinant: <span class="math display">\[\left[\begin{array}{c}x_1 \ \ x_2 \ \ x_3 \end{array}\right]
+  \left[
+    \begin{array}{ccc}
+      &amp; &amp; \\
+      &amp; \mathbf{A}  &amp; \\
+      &amp; &amp; \\
+    \end{array}
+  \right]
+  \left[\begin{array}{c}x_1 \\ x_2 \\ x_3 \end{array}\right]
+  = 4(x_1 - x_2 + 2x_3 )^2.\]</span></p>
+<p>Is this matrix positive definite, semi-positive definite, or neither?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Expanding <span class="math inline">\(4(x_1 - x_2 + 2x_3 )^2\)</span> we have <span class="math display">\[4x_1^2 
+  +4x_2^2
+  +16x_3^2
+  -8x_1x_2
+  -16x_2x_3
+  + 16x_3x_1\]</span> and this can be written as <span class="math display">\[\left[\begin{array}{c}x_1 \ \ x_2 \ \ x_3 \end{array}\right]
+  \left[
+    \begin{array}{ccc}
+      4 &amp; -4 &amp; 8\\
+      -4 &amp; 4 &amp; -8\\
+      8 &amp; -8 &amp; 16\\
+    \end{array}
+  \right]
+  \left[\begin{array}{c}x_1 \\ x_2 \\ x_3 \end{array}\right].\]</span> We can now find the pivots of <span class="math inline">\(\mathbf{A}\)</span> (much easier than finding the eigenvalues): <span class="math display">\[\left[
+    \begin{array}{ccc}
+      4 &amp; -4 &amp; 8\\
+      -4 &amp; 4 &amp; -8\\
+      8 &amp; -8 &amp; 16\\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39;\\ \scriptsize\text{= R2 $-$}\\ \scriptsize\text{-1 R1}\end{array}\;
+  \left[
+    \begin{array}{ccc}
+      4 &amp; -4 &amp; 8\\
+      0 &amp; 0 &amp;  0 \\
+      8 &amp; -8 &amp; 16\\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{R3}&#39;\\ \scriptsize\text{= R3 $-$}\\ \scriptsize\text{2 R1}\end{array}\;
+  \left[
+    \begin{array}{ccc}
+      4 &amp; -4 &amp; 8\\
+      0 &amp; 0 &amp;  0 \\
+      0 &amp; 0 &amp;  0 \\
+    \end{array}
+  \right].\]</span> The pivots are 4, 0, 0 and our matrix is therefore semi-positive definite.</p>
+<p>Some bonus sneaky grooviness: we can see straight away that <span class="math inline">\(\mathbf{A}\)</span> is a rank one matrix: <span class="math display">\[\mathbf{A} 
+  = 
+  \left[\begin{array}{c}2 \\ -2 \\ 4 \end{array}\right]
+  \left[\begin{array}{c}2 \ \ -2 \ \ 4 \end{array}\right]
+  = 
+  24
+  \left[\begin{array}{c}1/\sqrt{6} \\ -1/\sqrt{6} \\ 2/\sqrt{6} \end{array}\right]
+  \left[\begin{array}{c}1/\sqrt{6} \ \ -1/\sqrt{6} \ \ 2/\sqrt{6} \end{array}\right].\]</span> We now have <span class="math inline">\(\mathbf{A}\)</span> in its spectral decomposition form: <span class="math display">\[\mathbf{A} = \sum_{i=1}^{n} \lambda_n \hat{v}_i \hat{v}_i^{\rm T}.\]</span> So the eigenvalues are 24, 0, and 0, which means that <span class="math inline">\(\mathbf{A}\)</span> is semi-positive definite.</p>
+<p>Another way to see this: we know from the pivots that two of the eigenvalues are 0. Since the trace of <span class="math inline">\(\mathbf{A}\)</span> is the sum of the eigenvalues, we have that the trace of <span class="math inline">\(\mathbf{A}\)</span> must be <span class="math inline">\(\lambda_1 + 0 + 0 = \lambda_1\)</span>. Checking <span class="math inline">\(\mathbf{A}\)</span>, we have <span class="math inline">\(\lambda_1 = 24\)</span>.</p>
+<p>The determinant of <span class="math inline">\(\mathbf{A}\)</span> is zilch since we have 0 eigenvalues.</p>
+</div></details></li>
+<li><p>(following set of questions based on Q 7, Section 6.7)</p>
+<p>Singular Value Decomposition = Happiness.</p>
+<p>Consider <span class="math display">\[\mathbf{A} = 
+\left[
+  \begin{array}{ccc}
+    1 &amp; 1 &amp;  0 \\
+    0 &amp; 1 &amp;  1 \\
+  \end{array}
+\right].\]</span></p>
+<ol>
+<li><p>What are <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, and <span class="math inline">\(r\)</span> for this matrix?</p></li>
+<li><p>What are the dimensions of <span class="math inline">\(\mathbf{U}\)</span>, <span class="math inline">\(\boldsymbol\Sigma\)</span>, and <span class="math inline">\(\mathbf{V}\)</span>?</p></li>
+<li><p>Calculate <span class="math inline">\(\mathbf{A}^{\rm T} \mathbf{A}\)</span> and <span class="math inline">\(\mathbf{A} \mathbf{A}^{\rm T}\)</span>.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><span class="math inline">\(m=2\)</span>, <span class="math inline">\(n=3\)</span>, and <span class="math inline">\(r=2\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbf{U}\)</span> is 2x2, <span class="math inline">\(\boldsymbol\Sigma\)</span> is 2x3, and <span class="math inline">\(\mathbf{V}\)</span> is 3x3.</p></li>
+<li><p><span class="math display">\[\mathbf{A}^{\rm T} \mathbf{A} 
+  = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      1 &amp; 1 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp;  0 \\
+      0 &amp; 1 &amp;  1 \\
+    \end{array}
+  \right]
+  = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 0 \\
+      1 &amp; 2 &amp; 1 \\
+      0 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]\]</span> and <span class="math display">\[\mathbf{A} \mathbf{A}^{\rm T}
+  = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp;  0 \\
+      0 &amp; 1 &amp;  1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      1 &amp; 1 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 2 \\
+    \end{array}
+  \right].\]</span></p></li>
+</ol>
+</div></details></li>
+<li><p>For the matrix <span class="math inline">\(\mathbf{A}\)</span> given above, find the eigenvalues and eigenvectors of <span class="math inline">\(\mathbf{A}^{\rm T} \mathbf{A}\)</span>, and thereby construct <span class="math inline">\(\mathbf{V}\)</span> and <span class="math inline">\(\boldsymbol\Sigma\)</span>.</p>
+<p>See this tweet for some post-it based help: <a href="https://twitter.com/matrixologyvox/status/593540446845947904">https://twitter.com/matrixologyvox/status/593540446845947904</a></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Okay, we have to solve <span class="math inline">\(|\mathbf{A} - \lambda I | = 0\)</span>. Using the ‘big formula’ and going across the top row (to take advantage of the 0 in the (1,3) entry), we have: <span class="math display">\[0
+    =
+    \left|
+    \begin{array}{ccc}
+      1-\lambda &amp; 1 &amp; 0 \\
+      1 &amp; 2-\lambda &amp; 1 \\
+      0 &amp; 1 &amp; 1-\lambda \\
+    \end{array}
+  \right|
+  =
+  (1-\lambda)
+  \left|
+    \begin{array}{cc}
+      2-\lambda &amp; 1 \\
+      1 &amp; 1-\lambda \\
+    \end{array}
+  \right|
+  -
+  1
+    \left|
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      0 &amp; 1-\lambda \\
+    \end{array}
+  \right|\]</span> <span class="math display">\[= (1-\lambda)[(2-\lambda)(1-\lambda)-(1)(1)]
+  -(1)(1-\lambda)-(0)(1)\]</span> <span class="math display">\[=
+  -\lambda^3 
+  4\lambda^2
+  -3\lambda\]</span> <span class="math display">\[= -\lambda(\lambda-3)(\lambda-1).\]</span> Our eigenvalues are <span class="math inline">\(\lambda_1=3\)</span>, <span class="math inline">\(\lambda_2=1\)</span>, and <span class="math inline">\(\lambda_1=0\)</span>. Ordering for largest to smallest is important here.</p>
+<p>We notice a couple of things: (1) The eigenvalues are all <span class="math inline">\(\ge 0\)</span>. This is good as these are the squares of our singular values, the <span class="math inline">\(\sigma_i\)</span>. (2) One eigenvalue is 0. This makes sense as the rank <span class="math inline">\(r=2\)</span> which means that we have two non-zero singular values.</p>
+<p>Our singular values are the square roots of the eigenvalues: <span class="math display">\[\sigma_1=\sqrt{3} 
+  \mbox{\ and \ }
+  \sigma_2=1.\]</span> Note that there are only two singular values as <span class="math inline">\(\mathbf{A}\)</span> is 2x3.</p>
+<p>Next task: find the eigenvectors.</p>
+<ol>
+<li><p>For <span class="math inline">\(\lambda_1 = 3\)</span>, we solve <span class="math inline">\((\mathbf{A}^{\rm T}\mathbf{A}-3I)\vec{v}_1  = \vec{0}\)</span>. <span class="math display">\[\left[
+      \begin{array}{ccc}
+        -2 &amp; 1 &amp; 0 \\
+        1 &amp; -1 &amp; 1 \\
+        0 &amp; 1 &amp; -2 \\
+      \end{array}
+    \right]
+    \vec{v}_1 
+    = \vec{0}.\]</span> You can do this be inspection, or by systematically finding the nullspace vector, or however you please. By inspection: <span class="math inline">\(\vec{v}_1 = \left[\begin{array}{c}1 \\ 2 \\ 1\end{array}\right]\)</span>. Normalizing, we have <span class="math inline">\(\hat{v}_1 = \frac{1}{\sqrt{6}} \left[\begin{array}{c}1 \\ 2 \\ 1\end{array}\right]\)</span>.</p></li>
+<li><p>For <span class="math inline">\(\lambda_2 = 1\)</span>, we solve <span class="math inline">\((\mathbf{A}^{\rm T}\mathbf{A}-I)\vec{v}_2  = \vec{0}\)</span>: <span class="math display">\[\left[
+      \begin{array}{ccc}
+        0 &amp; 1 &amp; 0 \\
+        1 &amp; 1 &amp; 1 \\
+        0 &amp; 1 &amp; 0 \\
+      \end{array}
+    \right]
+    \vec{v}_2
+    = \vec{0}.\]</span> By inspection: <span class="math inline">\(\vec{v}_2 = \left[\begin{array}{c}1 \\ 0 \\ -1\end{array}\right]\)</span> and the normalized eigenvector is <span class="math inline">\(\hat{v}_2 = \frac{1}{\sqrt{2}} \left[\begin{array}{c}1 \\ 0 \\ -1\end{array}\right]\)</span>.</p></li>
+<li><p>For <span class="math inline">\(\lambda_3 = 0\)</span>, solve <span class="math inline">\((\mathbf{A}^{\rm T}\mathbf{A}-0I)\vec{v}_3  = \vec{0}\)</span>: <span class="math display">\[\left[
+      \begin{array}{ccc}
+        1 &amp; 1 &amp; 0 \\
+        1 &amp; 2 &amp; 1 \\
+        0 &amp; 1 &amp; 1 \\
+      \end{array}
+    \right]
+    \vec{v}_3 
+    = \vec{0}.\]</span> By inspection: <span class="math inline">\(\vec{v}_3 = \left[\begin{array}{c}1 \\ -1 \\ 1\end{array}\right]\)</span> and the normalized eigenvector is <span class="math inline">\(\hat{v}_3 = \frac{1}{\sqrt{3}} \left[\begin{array}{c}1 \\ -1 \\ 1\end{array}\right]\)</span>.</p>
+<p>We can now write down <span class="math inline">\(\mathbf{V} = [ \hat{v}_1 | \hat{v}_2 |\hat{v}_3]\)</span>: <span class="math display">\[\mathbf{V} 
+    =
+    \left[
+      \begin{array}{ccc}
+        \frac{1}{\sqrt{6}} &amp; \frac{1}{\sqrt{2}}  &amp; \frac{1}{\sqrt{3}} \\
+        \frac{2}{\sqrt{6}} &amp; 0                   &amp; \frac{-1}{\sqrt{3}} \\
+        \frac{1}{\sqrt{6}} &amp; \frac{-1}{\sqrt{2}} &amp; \frac{1}{\sqrt{3}} \\
+      \end{array}
+    \right].\]</span> And the <span class="math inline">\(\boldsymbol\Sigma\)</span> matrix is <span class="math display">\[\left[
+      \begin{array}{ccc}
+        \sqrt{3} &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+      \end{array}
+    \right].\]</span></p></li>
+</ol>
+</div></details></li>
+<li><p>For the same <span class="math inline">\(\mathbf{A}\)</span>, now find the basis <span class="math inline">\(\{ \hat{u}_i \}\)</span> using the essential connection <span class="math inline">\(\mathbf{A} \hat{v}_i = \sigma_i \hat{u}_i\)</span>.</p>
+<p>Construct <span class="math inline">\(\mathbf{U}\)</span> from the basis you find.</p>
+<p>Again see this tweet for some post-it based help: <a href="https://twitter.com/matrixologyvox/status/593540446845947904">https://twitter.com/matrixologyvox/status/593540446845947904</a></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We multiply the <span class="math inline">\(\hat{v}_i\)</span> for which <span class="math inline">\(\sigma_i &gt; 0\)</span> by <span class="math inline">\(\mathbf{A}\)</span> to find the <span class="math inline">\(\hat{u}_i\)</span>. We’ll need to pull the <span class="math inline">\(\sigma_i\)</span> out to find the <span class="math inline">\(\hat{u}_i\)</span>. Recall that <span class="math inline">\(\sigma_1 = \sqrt{3}\)</span> and <span class="math inline">\(\sigma_2 = 1\)</span>. First off: <span class="math display">\[\mathbf{A} \hat{v}_1
+  = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp;  0 \\
+      0 &amp; 1 &amp;  1 \\
+    \end{array}
+  \right]
+  \frac{1}{\sqrt{6}} \left[\begin{array}{c}1 \\ 2 \\ 1\end{array}\right]\]</span> <span class="math display">\[= 
+  \frac{1}{\sqrt{6}} \left[\begin{array}{c}3 \\ 3\end{array}\right]\]</span> <span class="math display">\[= 
+  \sqrt{3}
+  \frac{1}{\sqrt{3}}\frac{1}{\sqrt{6}} \left[\begin{array}{c}3 \\ 3\end{array}\right]\]</span> <span class="math display">\[= 
+  \sqrt{3}
+  \frac{1}{3\sqrt{2}} \left[\begin{array}{c}3 \\ 3\end{array}\right]\]</span> <span class="math display">\[= 
+  \sqrt{3}
+  \frac{1}{\sqrt{2}} \left[\begin{array}{c}1 \\ 1\end{array}\right]\]</span> <span class="math display">\[= 
+  \sigma_1
+  \hat{u}_1.\]</span> Notice how when we pull out <span class="math inline">\(\sigma_1\)</span>, we (almost magically) end up with a happy little unit vector.</p>
+<p>Second vector: <span class="math display">\[\mathbf{A} \hat{v}_2
+  = 
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp;  0 \\
+      0 &amp; 1 &amp;  1 \\
+    \end{array}
+  \right]
+  \frac{1}{\sqrt{2}} \left[\begin{array}{c}1 \\ 0 \\ -1\end{array}\right]\]</span> <span class="math display">\[= 
+  \frac{1}{\sqrt{2}} \left[\begin{array}{c}1 \\ -1\end{array}\right]\]</span> <span class="math display">\[= 
+  1\cdot
+  \frac{1}{\sqrt{2}} \left[\begin{array}{c}1 \\ -1\end{array}\right]\]</span> <span class="math display">\[= 
+  \sigma_2
+  \hat{u}_2.\]</span> Smashing. Note that <span class="math inline">\(\hat{u}_1^{\rm T} \hat{u}_2 = 0\)</span> and we have an orthonormal basis for <span class="math inline">\(R^2\)</span>.</p>
+<p>Finally, <span class="math display">\[\mathbf{U}
+    =
+    \left[
+      \begin{array}{cc}
+        \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} \\
+        \frac{1}{\sqrt{2}} &amp; \frac{-1}{\sqrt{2}} \\
+      \end{array}
+    \right].\]</span></p>
+</div></details></li>
+<li><p>Next find the <span class="math inline">\(\{ \hat{u}_i \}\)</span> in a different way by finding the eigenvalues and eigenvectors of <span class="math inline">\(\mathbf{A} \mathbf{A}^{\rm T}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Eigenvalues: <span class="math display">\[0 = | \mathbf{A} \mathbf{A}^{\rm T} - \lambda I |
+  = 
+  \left[
+    \begin{array}{cc}
+      2 - \lambda &amp; 1 \\
+      1 &amp; 2 - \lambda \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[= 
+  (2-\lambda)^2 - 1\]</span> <span class="math display">\[= 
+  (2-\lambda-1)(2-\lambda+1)\]</span> <span class="math display">\[= 
+  (1-\lambda)(3-\lambda),\]</span> where we have used the difference of perfect squares.</p>
+<p>So <span class="math inline">\(\lambda_1=3\)</span> and <span class="math inline">\(\lambda_2=1\)</span> which again gives <span class="math inline">\(\sigma_1=\sqrt{3}\)</span> and <span class="math inline">\(\sigma_2=1\)</span>.</p>
+<p>Eigenvector time (la-la-la-la) for <span class="math inline">\(\lambda_1=3\)</span>: <span class="math display">\[\vec{0} = (\mathbf{A} \mathbf{A}^{\rm T} - \lambda_1 I )\vec{u}_1\]</span> <span class="math display">\[=
+  \left[
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 2 \\
+    \end{array}
+  \right]
+  - 3 I\]</span> <span class="math display">\[=
+  \left[
+    \begin{array}{cc}
+      -1 &amp; 1 \\
+      1 &amp; -1 \\
+    \end{array}
+  \right].\]</span> By inspection, we have <span class="math inline">\(\hat{u}_1 = \frac{1}{\sqrt{2}} \left[\begin{array}{c} 1 \\ 1 \end{array}\right]\)</span>.</p>
+<p>Next, <span class="math display">\[\vec{0} = (\mathbf{A} \mathbf{A}^{\rm T} - \lambda_2 I )\vec{u}_2\]</span> <span class="math display">\[=
+  \left[
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 2 \\
+    \end{array}
+  \right]
+  - 1 I\]</span> <span class="math display">\[=
+  \left[
+    \begin{array}{cc}
+      1 &amp; 1 \\
+      1 &amp; 1 \\
+    \end{array}
+  \right].\]</span> This gives <span class="math inline">\(\hat{u}_2 = \frac{1}{\sqrt{2}} \left[\begin{array}{c} 1 \\ -1 \end{array}\right]\)</span>. Note that we could have chosen <span class="math inline">\(\hat{u}_2 = \frac{1}{\sqrt{2}} \left[\begin{array}{c} -1 \\ 1 \end{array}\right]\)</span>, the negative of the one we have above.</p>
+<p>In fact, we always need to compute <span class="math inline">\(\mathbf{A}\hat{v}_i\)</span> to find out which direction <span class="math inline">\(\hat{u}_i\)</span> should take. Beyond this, we don’t need to compute the <span class="math inline">\(\hat{u}_i\)</span> directly ever as once we have <span class="math inline">\(\vec{v}_i\)</span> we need only multiply by <span class="math inline">\(\mathbf{A}\)</span> (as per the previous question). We found the <span class="math inline">\(u\)</span>’s directly here to (1) see that both ways give the same thing and (2) punish ourselves just a little more.</p>
+</div></details></li>
+<li><ol>
+<li><p>Put everything together and show that <span class="math inline">\(\mathbf{A} = \mathbf{U} \boldsymbol\Sigma \mathbf{V}^{\rm T}\)</span>.</p></li>
+<li><p>Draw the ‘big picture’ for this <span class="math inline">\(\mathbf{A}\)</span> showing which <span class="math inline">\(\hat{v}_i\)</span>’s are mapped to which <span class="math inline">\(\hat{u}_i\)</span>’s.</p></li>
+<li><p>Which basis vectors, if any, belong to the two nullspaces?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><span class="math display">\[\mathbf{U} \boldsymbol\Sigma \mathbf{V}^{\rm T} 
+    =
+    \left[
+      \begin{array}{cc}
+        \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} \\
+        \frac{1}{\sqrt{2}} &amp; \frac{-1}{\sqrt{2}} \\
+      \end{array}
+    \right]
+    \left[
+      \begin{array}{ccc}
+        \sqrt{3} &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+      \end{array}
+    \right]
+    \left[
+      \begin{array}{ccc}
+        \frac{1}{\sqrt{6}} &amp; \frac{2}{\sqrt{6}}  &amp; \frac{1}{\sqrt{6}} \\
+        \frac{1}{\sqrt{2}} &amp; 0                   &amp; \frac{-1}{\sqrt{2}} \\
+        \frac{1}{\sqrt{3}} &amp; \frac{-1}{\sqrt{3}} &amp; \frac{1}{\sqrt{3}} \\
+      \end{array}
+    \right]\]</span> <span class="math display">\[=
+    \left[
+      \begin{array}{ccc}
+        \frac{\sqrt{3}}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} &amp; 0 \\
+        \frac{\sqrt{3}}{\sqrt{2}} &amp; \frac{-1}{\sqrt{2}} &amp; 0 \\
+      \end{array}
+    \right]
+    \left[
+      \begin{array}{ccc}
+        \frac{1}{\sqrt{6}} &amp; \frac{2}{\sqrt{6}}  &amp; \frac{1}{\sqrt{6}} \\
+        \frac{1}{\sqrt{2}} &amp; 0                   &amp; \frac{-1}{\sqrt{2}} \\
+        \frac{1}{\sqrt{3}} &amp; \frac{-1}{\sqrt{3}} &amp; \frac{1}{\sqrt{3}} \\
+      \end{array}
+    \right]\]</span> <span class="math display">\[=
+    \left[
+      \begin{array}{ccc}
+        1/2 + 1/2 &amp; 1 + 0 &amp; 1/2 -1/2 \\
+        1/2 - 1/2 &amp; 1 + 0 &amp; 1/2 + 1/2  \\
+      \end{array}
+    \right]\]</span> <span class="math display">\[=
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 1 &amp; 0 \\
+        0 &amp; 1 &amp; 1 \\
+      \end{array}
+    \right].\]</span></p></li>
+<li><p><img src="../figures/a10q7b4.png" alt="image" /></p></li>
+<li><p>Left nullspace is just <span class="math inline">\(\{ \vec{0} \}\)</span>.</p>
+<p><span class="math inline">\(\mathbf{A}\)</span>’s nullspace has dimension 1 and has the basis vector <span class="math inline">\(\hat{v}_3 = \frac{1}{\sqrt{3}}\left[\begin{array}{c}1 \\ -1 \\ 1\end{array}\right].\)</span></p></li>
+</ol>
+</div></details></li>
+<li><p>Finally, for this same <span class="math inline">\(\mathbf{A}\)</span>, perform the following calculation: <span class="math display">\[\sigma_1 \hat{u}_1 \hat{v}_1^{\rm T}
+  + \sigma_2 \hat{u}_2 \hat{v}_2^{\rm T}
+  + \ldots 
+  + \sigma_r \hat{u}_r \hat{v}_r^{\rm T}\]</span> where <span class="math inline">\(r\)</span> is the rank of <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<p>You should obtain <span class="math inline">\(\mathbf{A}\)</span>...</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\sigma_1 \hat{u}_1 \hat{v}_1^{\rm T}
+  + \sigma_2 \hat{u}_2 \hat{v}_2^{\rm T}
+  = 
+  \sqrt{3}
+  \frac{1}{\sqrt{2}} \left[\begin{array}{c}1 \\ 1 \end{array}\right]
+  \frac{1}{\sqrt{6}} \left[\begin{array}{c}1 \ \ 2 \ \ 1\end{array}\right]
+  +
+  1
+  \frac{1}{\sqrt{2}} \left[\begin{array}{c}1 \\ -1 \end{array}\right]
+  \frac{1}{\sqrt{2}} \left[\begin{array}{c}1 \ \ 0 \ \ -1\end{array}\right]\]</span> <span class="math display">\[= 
+  \frac{1}{2} 
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 2 &amp; 1 \\
+        1 &amp; 2 &amp; 1 \\
+       \end{array}
+    \right]
+  +
+  \frac{1}{2}
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; -1 \\
+      -1 &amp; 0 &amp; 1 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[=
+  \frac{1}{2}
+  \left[
+    \begin{array}{ccc}
+      2 &amp; 2 &amp; 0 \\
+      0 &amp; 2 &amp; 2 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[=
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 0 \\
+      0 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right] = \mathbf{A}.\]</span></p>
+</div></details></li>
+<li><p>Matlab question.</p>
+<p>Verify the signs you found for the pivots of <span class="math inline">\(\mathbf{A}\)</span> in question 1 by using Matlab to find <span class="math inline">\(\mathbf{A}\)</span>’s eigenvalues.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Using Matlab, we find <span class="math inline">\(\lambda_1 = - 0.2361\)</span> and <span class="math inline">\(\lambda_1 =  4.2361\)</span>:</p>
+<pre><code>&gt;&gt; eig([ 1 2; 2 3])
+ans =
+   -0.2361
+    4.2361</code></pre>
+<p>One positive and one negative, matching the signs of the pivots.</p>
+</div></details></li>
+<li><p>Matlab question.</p>
+<p>Use Matlab to compute the SVD for the matrix <span class="math inline">\(\mathbf{A}\)</span> you explored in questions 3–8.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<pre><code>&gt;&gt; [U,Sigma,V] = svd([ 1 1 0 ; 0 1 1])
+U =
+-0.7071   -0.7071
+-0.7071    0.7071
+Sigma =
+1.7321         0         0
+0         1.0000         0
+V =
+-0.4082   -0.7071    0.5774
+-0.8165    0.0000   -0.5774
+-0.4082    0.7071    0.5774</code></pre>
+</div></details></li>
+<li><p>(The bonus one pointer)</p>
+<p>Where does the fearsome kiwi rank among among rattites and what’s unusual about the kiwi egg?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The kiwi is the smallest of all struthious birds.</p>
+<p>A kiwi egg can weight up to 1/4 of the mother’s own weight, which is believed to be the highest ratio of all birds.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../09/">&larr; Level 9</a><span></span></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

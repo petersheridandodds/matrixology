@@ -115,7 +115,7 @@
       if (!t0) t0 = t;
       const s = (t - t0) / 1000;
       show(Math.floor(s / 4.5) % steps.length);
-      if (st.step === 2 || st.step === 3) {
+      if (st.step === 3 || st.step === 4) {
         const w = s * 1.3;
         st.xn = clampTo(D.nul, {x: D.nul.cx + 38 * Math.cos(w), y: D.nul.cy + 30 * Math.sin(w)});
         draw();

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 7: Galaga &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-galaga-1-300x.png" alt="Pencil sketch of Galaga"><img class="sketch" loading="lazy" src="../../sketches/level-logos-galaga-2-300x.png" alt="Pencil sketch of Galaga"></div><h1>Level 7: Galaga (1981)</h1><p class="lede">Week 9</p><p><b>Episodes:</b> <a href="../../episodes/16a/">16a</a>, <a href="../../episodes/16b/">16b</a>, <a href="../../episodes/16c/">16c</a>, <a href="../../episodes/16d/">16d</a>, <a href="../../episodes/16e/">16e</a>, <a href="../../episodes/17a/">17a</a>, <a href="../../episodes/17b/">17b</a>, <a href="../../episodes/18a/">18a</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<li><p>(Q 5, Section 4.4) Find two orthogonal vectors in the plane <span class="math inline">\(x_1 + x_2 + 2x_3 = 0\)</span>. Make these vectors into an orthonormal basis.</p>
+<p>Do this by (a) finding a basis for the null space of the matrix <span class="math inline">\(\mathbf{A} = [\, 1 \   1\  2\,]\)</span> and (b) using the Gram-Schmidt Process to generate an orthogonal basis.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First solve <span class="math inline">\(\mathbf{A} \vec{x} = \vec{0}\)</span>. The matrix is already in reduced row echelon form and the first column is a pivot column, the other two are free.</p>
+<p>As usual, express the pivot variable in terms of the free variables: <span class="math inline">\(x_1 = -x_2 - 2x_3\)</span>. All nullspace vectors therefore have the form</p>
+<p><span class="math display">\[\vec{x}
+  =
+  \left[
+    \begin{array}{c}
+      x_1 \\
+      x_2 \\
+      x_3 \\
+    \end{array}
+  \right]
+  =
+   \left[
+    \begin{array}{c}
+      -x_2-2x_3 \\
+      x_2 \\
+      x_3 \\
+    \end{array}
+  \right]
+  =
+  x_2
+  \left[
+    \begin{array}{c}
+      -1 \\
+      1 \\
+      0 \\
+    \end{array}
+  \right]
+  + x_3
+  \left[
+    \begin{array}{c}
+      -2 \\
+      0 \\
+      1 \\
+    \end{array}
+  \right],\]</span> where <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_3 \in R\)</span>.</p>
+<p>The two vectors <span class="math inline">\(\vec{a}_1
+  =
+  \left[
+    \begin{array}{c}
+      -1 \\
+      1 \\
+      0 \\
+    \end{array}
+  \right]\)</span> and <span class="math inline">\(\vec{a}_2
+  =
+  \left[
+    \begin{array}{c}
+      -2 \\
+      0 \\
+      1 \\
+    \end{array}
+  \right]\)</span> are a basis for nullspace. They are not orthogonal so if we want an orthogonal basis, we have to make one.</p>
+<p>Using the Gram-Schmidt process, we first set <span class="math inline">\(\vec{c}_1 = \vec{a}_1\)</span>. Next, we set <span class="math display">\[\vec{c}_2 = 
+  \vec{a}_2
+  - 
+  \frac{\vec{c}_1^{\textnormal{T}} \vec{a}_2 }{\vec{c}_1^{\textnormal{T}} \vec{c}_1} \vec{c}_1\]</span> The second piece is the projection of <span class="math inline">\(\vec{a}_2\)</span> onto <span class="math inline">\(\vec{c}_1\)</span>. Plugging in the numbers we have <span class="math display">\[\vec{c}_2 = 
+  \left[
+    \begin{array}{c}
+      -2 \\
+      0 \\
+      1 \\
+    \end{array}
+  \right]
+  - 
+  \frac
+  {
+  \left[
+    \begin{array}{ccc}
+      -1 &amp; 1 &amp; 0 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{c}
+      -2 \\
+      0 \\
+      1 \\
+    \end{array}
+  \right]
+}
+  {
+  \left[
+    \begin{array}{ccc}
+      -1 &amp; 1 &amp; 0 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{c}
+      -1 \\
+      1 \\
+      0 \\
+    \end{array}
+  \right]
+}
+  \left[
+    \begin{array}{c}
+      -1 \\
+      1 \\
+      0 \\
+    \end{array}
+  \right]\]</span> <span class="math display">\[= 
+  \left[
+    \begin{array}{c}
+      -2 \\
+      0 \\
+      1 \\
+    \end{array}
+  \right]
+-
+\frac{2}{2}
+\left[
+  \begin{array}{c}
+    -1 \\
+    1 \\
+    0 \\
+  \end{array}
+\right]
+=
+\left[
+  \begin{array}{c}
+    -1 \\
+    -1 \\
+    1 \\
+  \end{array}
+\right]\]</span> Finally, divide by lengths to obtain an orthonormal basis, <span class="math inline">\(\{\hat{q}_1,\hat{q}_2\}\)</span>: <span class="math display">\[\left\{
+\frac{1}{\sqrt{2}}
+\left[
+  \begin{array}{c}
+    -1 \\
+    1 \\
+    0 \\
+  \end{array}
+\right],
+\frac{1}{\sqrt{3}}
+\left[
+  \begin{array}{c}
+    -1 \\
+    -1 \\
+    1 \\
+  \end{array}
+\right]
+\right\}.\]</span></p>
+</div></details></li>
+<li><p>Now show that any orthogonal matrix <span class="math inline">\(\mathbf{Q}\)</span> preserves lengths and angles when it transforms vectors. Remember that orthogonal matrices have the special property that <span class="math inline">\(\mathbf{Q}^{\textnormal{T}}\mathbf{Q} = \mathbf{I}\)</span> (also: let’s allow <span class="math inline">\(\mathbf{Q}\)</span> to be an <span class="math inline">\(m\)</span> by <span class="math inline">\(n\)</span> matrix where <span class="math inline">\(m \ge n\)</span>—<span class="math inline">\(\mathbf{Q}\)</span> need not be square for this question).</p>
+<p>(a) Lengths: Show that <span class="math inline">\(\mathbf{Q}\vec{x}\)</span> has the same length (magnitude) as <span class="math inline">\(\vec{x}\)</span>.</p>
+<p><strong>Hint—</strong>Showing that the squares of the lengths match is sufficient.</p>
+<p>(b) Angles: Show that the cosine of the angle between two vectors <span class="math inline">\(\vec{x}\)</span> and <span class="math inline">\(\vec{y}\)</span> is the same as that for the angle between <span class="math inline">\(\mathbf{Q}\vec{x}\)</span> and <span class="math inline">\(\mathbf{Q}\vec{y}\)</span>.</p>
+<p><strong>Hint—</strong>We can show that the cosine of the angle between the <span class="math inline">\(\vec{x}\)</span> and <span class="math inline">\(\vec{y}\)</span> is the same as the cosine of the angle between <span class="math inline">\(\mathbf{Q}\vec{x}\)</span> and <span class="math inline">\(\mathbf{Q}\vec{y}\)</span>. By rearranging the dot product formula, <span class="math display">\[\vec{x}^{\textnormal{T}} \vec{y}
+  =
+  || \vec{x} || \, || \vec{y} ||
+  \cos \theta,\]</span> where <span class="math inline">\(\theta\)</span> is the angle between <span class="math inline">\(\vec{x}\)</span> and <span class="math inline">\(\vec{y}\)</span>, we have <span class="math display">\[\cos \theta =
+  \frac{\vec{x}^{\textnormal{T}} \vec{y} }
+  {  || \vec{x} || \, || \vec{y} || }.\]</span> From part (a), we already have that the bottom of this fraction doesn’t change (<span class="math inline">\(||\mathbf{Q} \vec{x} || = || \vec{x} ||\)</span> and <span class="math inline">\(||\mathbf{Q} \vec{y} || = || \vec{y} ||\)</span>), so we need to just show that the numerator remains the same.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) Note that it’s just the same and easier to show that the square of the length of <span class="math inline">\(\mathbf{Q}\vec{x}\)</span> is the same as that of <span class="math inline">\(\vec{x}\)</span>. <span class="math display">\[|| \mathbf{Q}\vec{x} ||^2 
+  = 
+  (\mathbf{Q}\vec{x})^{\textnormal{T}}
+  \mathbf{Q}\vec{x}
+  = 
+  \vec{x}^{\textnormal{T}}
+  \mathbf{Q}^{\textnormal{T}}
+  \mathbf{Q}
+  \vec{x}
+  =
+  \vec{x}^{\textnormal{T}}
+  \mathbf{I}
+  \vec{x}
+  =
+  \vec{x}^{\textnormal{T}}
+  \vec{x}
+  =
+  || \vec{x} ||^2\]</span> where we have used the excellent, exciting, and defining property of any orthogonal matrix <span class="math inline">\(\mathbf{Q}\)</span> that <span class="math inline">\(\mathbf{Q}^{\textnormal{T}} \mathbf{Q} = \mathbf{I}\)</span>.</p>
+<p>(b) From the numerator: <span class="math display">\[(\mathbf{Q}\vec{x})^{\textnormal{T}} (\mathbf{Q}\vec{y})
+  = \vec{x}^{\textnormal{T}} \mathbf{Q}^{\textnormal{T}} \mathbf{Q}\vec{y}
+  = \vec{x}^{\textnormal{T}} \mathbf{I} \vec{y}
+  = \vec{x}^{\textnormal{T}} \vec{y}.\]</span> And that will do.</p>
+</div></details></li>
+<li><p>Find all 2x2 matrices which are both symmetric (<span class="math inline">\(\mathbf{A} = \mathbf{A^{\textnormal{T}}}\)</span>) and orthogonal <span class="math inline">\(\mathbf{A}^{\textnormal{T}} \mathbf{A} = \mathbf{I}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We consider all possible 2x2 matrices to start with: <span class="math display">\[\mathbf{A}
+    =
+    \left[
+    \begin{array}{cc}
+      a &amp; b \\
+      c &amp; d \\
+    \end{array}
+    \right].\]</span></p>
+<p>We first require <span class="math inline">\(\mathbf{A} = \mathbf{A}^{\textnormal{T}}\)</span> so we immediately have <span class="math inline">\(b=c\)</span>.</p>
+<p>Next, we make <span class="math inline">\(\mathbf{A}\)</span> orthogonal: <span class="math display">\[\mathbf{I}
+    = 
+    \mathbf{A}^{\textnormal{T}} \mathbf{A} 
+    = 
+    \mathbf{A} \mathbf{A} 
+    =
+    \mathbf{A}^2
+    =
+    \left[
+    \begin{array}{cc}
+      a &amp; b \\
+      b &amp; d \\
+    \end{array}
+    \right]
+    \left[
+    \begin{array}{cc}
+      a &amp; b \\
+      b &amp; d \\
+    \end{array}
+    \right]
+    =
+    \left[
+    \begin{array}{cc}
+      a^2 + b^2 &amp; (a+d)b \\
+      (a+d)b &amp; b^2 + d^2 \\
+    \end{array}
+    \right].\]</span> We have three equations to satisfy: <span class="math inline">\(a^2 + b^2 = 1\)</span>, <span class="math inline">\(b^2 + d^2 = 1\)</span>, and <span class="math inline">\((a+d)b=0\)</span>. The latter means that either <span class="math inline">\(b=0\)</span> or <span class="math inline">\(a=-d\)</span>. If <span class="math inline">\(b=0\)</span>, then the first two equations give us <span class="math inline">\(a=\pm 1\)</span> and <span class="math inline">\(d=\pm 1\)</span>. If <span class="math inline">\(a=-d\)</span>, then we have <span class="math inline">\(b^2 = 1 - a^2 = 1 - d^2\)</span>, and therefore <span class="math inline">\(b = \pm \sqrt{1-a^2}\)</span>.</p>
+<p>Combining all of the above results, the possible forms of <span class="math inline">\(\mathbf{A}\)</span> are therefore: <span class="math display">\[\mathbf{A} 
+    =
+    \pm
+    \left[
+      \begin{array}{cc}
+        1 &amp; 0 \\
+        0 &amp; 1 \\
+      \end{array}
+    \right],\]</span> and <span class="math display">\[\mathbf{A} 
+    =
+    \left[
+      \begin{array}{cc}
+        a &amp; \pm \sqrt{1-a^2} \\
+        \pm \sqrt{1-a^2} &amp; -a \\
+      \end{array}
+    \right].\]</span></p>
+</div></details></li>
+<li><p>Consider the matrix <span class="math display">\[\mathbf{A} = 
+  \left[
+    \begin{array}{cc}
+      1 &amp; 3 \\
+      0 &amp; 1 \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right],\]</span> and its corresponding <span class="math inline">\(\mathbf{Q}\)</span> (determined by Gram-Schmidt) <span class="math display">\[\mathbf{Q} = 
+  \left[
+    \begin{array}{cc}
+      1/\sqrt{2} &amp; 2/3 \\
+      0 &amp; 1/3 \\
+      -1/\sqrt{2} &amp; 2/3 \\
+    \end{array}
+  \right],\]</span> find the upper triangular matrix <span class="math inline">\(\mathbf{R}\)</span> so that <span class="math inline">\(\mathbf{A} = \mathbf{Q}\mathbf{R}\)</span>. (Look up the formula for <span class="math inline">\(\mathbf{R}\)</span>).</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>There are two formulas actually. The easy one: take the factorization <span class="math inline">\(\mathbf{A} = \mathbf{Q}\mathbf{R}\)</span> and premultiply both sides by <span class="math inline">\(\mathbf{Q}^{\textnormal{T}}\)</span>: <span class="math display">\[\mathbf{Q}^{\textnormal{T}} \mathbf{A} = \mathbf{Q}^{\textnormal{T}} \mathbf{Q}\mathbf{R} = \mathbf{I} \mathbf{R} = \mathbf{R}.\]</span> So we have a simple way of calculating <span class="math inline">\(\mathbf{R}\)</span>. The answer is <span class="math display">\[\mathbf{R} =
+  \left[
+    \begin{array}{cc}
+      \sqrt{2} &amp; \sqrt{2} \\
+      0 &amp; 3 \\
+    \end{array}
+  \right].\]</span> Remember that <span class="math inline">\(\mathbf{R}\)</span> is always square and upper triangular.</p>
+<p>You can use the formula we put together in class too: <span class="math display">\[\mathbf{R} = 
+  \left[
+  \begin{array}{ccc}
+    \hat{q}_1^{\textnormal{T}} \vec{a}_1 &amp; \hat{q}_1^{\textnormal{T}} \vec{a}_2 &amp; \hat{q}_1^{\textnormal{T}} \vec{a}_3 \\
+    0 &amp; \hat{q}_2^{\textnormal{T}} \vec{a}_2 &amp; \hat{q}_2^{\textnormal{T}} \vec{a}_3 \\
+    0 &amp; 0 &amp; \hat{q}_3^{\textnormal{T}} \vec{a}_3 \\
+  \end{array}
+  \right]\]</span></p>
+</div></details></li>
+<li><p>(Q 5, Section 6.1) Find the eigenvalues and eigenvectors of <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{A}^2\)</span>: <span class="math display">\[\mathbf{A} = 
+  \left[
+    \begin{array}{cc}
+      -1 &amp; 3 \\
+      2 &amp;  0 \\
+    \end{array}
+  \right]
+  \
+  \mbox{and}
+  \
+  \mathbf{A}^2 
+  =
+  \left[
+    \begin{array}{cc}
+      7 &amp; -3 \\
+      -2 &amp; 6 \\
+    \end{array}
+  \right].\]</span></p>
+<p>How are the eigenvectors and eigenvalues of <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{A}^2\)</span> related?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The plan: (1) Solve <span class="math inline">\(|\mathbf{A} - \lambda \mathbf{I} | = 0\)</span> for <span class="math inline">\(\lambda\)</span> (there are <span class="math inline">\(n\)</span> of them) and (2) then find the eigenvectors.</p>
+<p>So: <span class="math display">\[0 = |\mathbf{A} - \lambda \mathbf{I}|
+  \left|
+    \begin{array}{cc}
+      -1-\lambda &amp; 3 \\
+      2 &amp;  -\lambda \\
+    \end{array}
+  \right|
+  = 
+  (-1 -\lambda)(-\lambda) - 2\cdot 3
+  = \lambda^2 + \lambda - 6
+  = (\lambda-2)(\lambda-3)\]</span> So we have two eigenvalues: <span class="math inline">\(\lambda_1=2\)</span> and <span class="math inline">\(\lambda_2=-3\)</span>.</p>
+<p>For <span class="math inline">\(\lambda_1=2\)</span>, we then solve <span class="math inline">\((\mathbf{A} - \lambda_1 \mathbf{I}) \vec{v}_1 = \vec{0}\)</span> to find the nullspace vector <span class="math inline">\(\vec{v}_1\)</span>.</p>
+<p>So: <span class="math display">\[\left[
+    \begin{array}{cc}
+      -1-\lambda_1 &amp; 3 \\
+      2 &amp;  -\lambda_1 \\
+    \end{array}
+  \right]
+  \vec{v}_1 
+  =
+  \left[
+    \begin{array}{cc}
+      -3 &amp; 3 \\
+      2 &amp;  -2  \\
+    \end{array}
+  \right]
+  \vec{v}_1
+  =
+  \vec{0}.\]</span> The solution is <span class="math display">\[\vec{v}_1
+  = 
+  c
+  \left[
+    \begin{array}{c}
+      1 \\
+      1 \\
+    \end{array}
+  \right]\]</span> where <span class="math inline">\(c \in R\)</span>. We can choose any vector we want for our eigenvector (we are really obtaining a basis for nullspace) and <span class="math inline">\(\vec{v}_1 = [ 1\, 1 ]^{\textnormal{T}}\)</span> is the nicest one.</p>
+<p>The same story for <span class="math inline">\(\lambda_2 = -3\)</span> gives <span class="math inline">\(\vec{v}_2 = [ 3\, -2 ]^{\textnormal{T}}\)</span>.</p>
+<p>For <span class="math inline">\(\mathbf{A}^2\)</span>, we go through the same efforts here to find: <span class="math inline">\(\lambda_1 = 4\)</span> and <span class="math inline">\(\vec{v}_2 = [ 1\, 1 ]^{\textnormal{T}}\)</span>, and <span class="math inline">\(\lambda_1 = 9\)</span> and <span class="math inline">\(\vec{v}_2 = [ 3\, -2 ]^{\textnormal{T}}\)</span>.</p>
+<p><span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{A}^2\)</span> have the same eigenvectors and the latter’s eigenvalues are squares of the formers.</p>
+</div></details></li>
+<li><p>Compute the eigenvalues (but not the eigenvectors) of <span class="math inline">\(\mathbf{A}^{-1}\)</span> for the <span class="math inline">\(\mathbf{A}\)</span> given above in question 5.</p>
+<p>How are the eigenvalues of <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{A}^{-1}\)</span> related?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Inverting <span class="math inline">\(\mathbf{A}\)</span> gives <span class="math display">\[\frac{1}{6}
+  \left[
+    \begin{array}{cc}
+      0 &amp; 3 \\
+      2 &amp;  1 \\
+    \end{array}
+  \right].\]</span> We do all the same work to find that <span class="math inline">\(\mathbf{A}^{-1}\)</span> has the same eigenvectors as <span class="math inline">\(\mathbf{A}\)</span> but the eigenvalues are upside down: <span class="math inline">\(\lambda_1 = 1/2\)</span> and <span class="math inline">\(\lambda_2 = -1/3\)</span>.</p>
+</div></details></li>
+<li><p>Find the eigenvalues (but not the eigenvectors) of <span class="math inline">\(\mathbf{A}+3\mathbf{I}\)</span> where for <span class="math inline">\(\mathbf{A}\)</span> as given in question 5.</p>
+<p>Now what’s the relationship between the eigenvalues of <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{A}+3\mathbf{I}\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Working away, we find the same eigenvectors but the eigenvalues have been changed (shifted) to <span class="math inline">\(\lambda_1 = 5\)</span> and <span class="math inline">\(\lambda_2 = 0\)</span>.</p>
+</div></details></li>
+<li><p>Building on your findings in the previous questions:</p>
+<p>(a) Show that if <span class="math inline">\(\mathbf{A}^{-1}\)</span> exists, then the eigenvalues of <span class="math inline">\(\mathbf{A}^{-1}\)</span> are inverses of the eigenvalues of <span class="math inline">\(\mathbf{A}\)</span>, and that they share the same eigenvectors.</p>
+<p>(b) Show that <span class="math inline">\(\lambda^2\)</span> is an eigenvalue of <span class="math inline">\(\mathbf{A}^2\)</span> if <span class="math inline">\(\lambda\)</span> is an eigenvalue of <span class="math inline">\(\mathbf{A}\)</span>, and that they share the same eigenvectors.</p>
+<p>(c) Show that <span class="math inline">\(\lambda + k\)</span> is an eigenvalue of <span class="math inline">\(\mathbf{A}+k\mathbf{I}\)</span> (where <span class="math inline">\(k\)</span> is any number and <span class="math inline">\(\mathbf{I}\)</span> is the identity matrix) if <span class="math inline">\(\lambda\)</span> is an eigenvalue of <span class="math inline">\(\mathbf{A}\)</span>, and that they share the same eigenvectors.</p>
+<p>Note: You are deriving these results for arbitrary <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> matrices.</p>
+<p><strong>Hint—</strong>please see this tweet:<br />
+<a href="https://twitter.com/matrixologyvox/status/582724638561693696">https://twitter.com/matrixologyvox/status/582724638561693696</a></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) Start with <span class="math inline">\(\mathbf{A} \vec{v} = \lambda \vec{v}\)</span>. Premultiply each side by <span class="math inline">\(\mathbf{A}^{-1}\)</span> to obtain <span class="math display">\[\mathbf{A}^{-1} \mathbf{A} \vec{v} = \mathbf{A}^{-1} \lambda \vec{v}.\]</span> The left side collapse to <span class="math inline">\(\vec{v}\)</span> and move the <span class="math inline">\(\lambda\)</span> to the other side: <span class="math display">\[1/\lambda \vec{v} = \mathbf{A}^{-1} \vec{v}.\]</span> Swap sides: <span class="math display">\[\mathbf{A}^{-1} \vec{v} = 1/\lambda \vec{v}.\]</span> This is an eigenvalue equation for <span class="math inline">\(\mathbf{A}^{-1}\)</span> and it shows that <span class="math inline">\(\vec{v}\)</span> is an eigenvector and <span class="math inline">\(1/\lambda\)</span> is the eigenvalue.</p>
+<p>(b) Again start with <span class="math inline">\(\mathbf{A} \vec{v} = \lambda \vec{v}\)</span>. Premultiply each side with <span class="math inline">\(\mathbf{A}\)</span> and then go forth as follows <span class="math display">\[\mathbf{A}^2 \vec{v} = \mathbf{A} \lambda \vec{v} = \lambda \mathbf{A} \vec{v} = \lambda \lambda \vec{v}
+  = \lambda^2 \vec{v}.\]</span> So <span class="math inline">\(\vec{v}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A}^2\)</span> with an eigenvalue <span class="math inline">\(\lambda^2\)</span>.</p>
+<p>(c) Assume <span class="math inline">\(\mathbf{A} \vec{v} = \lambda \vec{v}\)</span> and go through the following: <span class="math display">\[(\mathbf{A} + k \mathbf{I} )\vec{v} = 
+  \mathbf{A} \vec{v} + k\mathbf{I} \vec{v} =
+  \lambda \vec{v} + k\vec{v} =
+  (\lambda + k) \vec{v}.\]</span> So we have <span class="math inline">\(\vec{v}\)</span> is also an eigenvector of <span class="math inline">\(\mathbf{A}+k\mathbf{I}\)</span> and the corresponding eigenvalue is <span class="math inline">\(\lambda + k\)</span>. Grooviness.</p>
+</div></details></li>
+<li><p>(Q 2, 5.1)</p>
+<p>Given a 3 by 3 matrix <span class="math inline">\(\mathbf{A}\)</span> has determinant equal to 5, find (a) det (1/2 <span class="math inline">\(\mathbf{A}\)</span>), (b) det(-<span class="math inline">\(\mathbf{A}\)</span>), (c) det(<span class="math inline">\(\mathbf{A}^2\)</span>), and (d) det (<span class="math inline">\(\mathbf{A}^{-1}\)</span>).</p>
+<p>Here are some things you are allowed to know:</p>
+<p><span class="math inline">\(|t\mathbf{A}| = t^n |\mathbf{A}|\)</span> and <span class="math inline">\(|\mathbf{A}\mathbf{B}| = |\mathbf{A}| |\mathbf{B}|\)</span> and <span class="math inline">\(|\mathbf{I}| = 1\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) det(1/2 <span class="math inline">\(\mathbf{A}\)</span>) = <span class="math inline">\((1/2)^3\)</span> det(<span class="math inline">\(\mathbf{A}\)</span>) = 5/8.</p>
+<p>(b) det(<span class="math inline">\(-\mathbf{A}\)</span>) = <span class="math inline">\((-1)^3\)</span> det (<span class="math inline">\(\mathbf{A}\)</span>) = -5.</p>
+<p>(c) det(<span class="math inline">\(\mathbf{A}^2\)</span>) = det(<span class="math inline">\(\mathbf{A} \mathbf{A}\)</span>) = det(<span class="math inline">\(\mathbf{A}\)</span>) det (<span class="math inline">\(\mathbf{A}\)</span>) = (det(<span class="math inline">\(\mathbf{A}\)</span>))<span class="math inline">\(^2\)</span> = 25.</p>
+<p>(d) For the determinant of the inverse, start with <span class="math inline">\(\mathbf{A} \mathbf{A}^{-1} = \mathbf{I}\)</span> and compute the determinants of each side: <span class="math inline">\(|\mathbf{A} \mathbf{A}^{-1}| = |\mathbf{I}|\)</span> which gives <span class="math inline">\(|\mathbf{A}| |\mathbf{A}^{-1}| = 1\)</span>. One more step gives <span class="math inline">\(|\mathbf{A}^{-1}| = |\mathbf{A}|^{-1}\)</span>.</p>
+<p>So <span class="math inline">\(\mathbf{A}^{-1}| = 1/5\)</span>.</p>
+</div></details></li>
+<li><p>Matlab question:</p>
+<p>Use Matlab’s eig command to find the eigenvalues and eigenvectors of the matrix we studied above: <span class="math display">\[\mathbf{A} = 
+  \left[
+    \begin{array}{cc}
+      -1 &amp; 3 \\
+      2 &amp;  0 \\
+    \end{array}
+  \right].\]</span> Basic usage:</p>
+<pre><code>[V,Lambda] = eig(A)</code></pre>
+<p>The unit eigenvectors are the columns of V and the eigenvalues are on the main diagonal of Lambda.</p>
+<p>Confirm that you have a match with your pencil and paper calculations.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\mathbf{V} =
+  \left[
+    \begin{array}{cc}
+      -0.8321  &amp; -0.7071 \\
+      0.5547   &amp; -0.7071 \\
+   \end{array}
+\right]
+=
+  \left[
+    \begin{array}{cc}
+      -3/\sqrt{13}  &amp; -1/\sqrt{2} \\
+      2/\sqrt{13}   &amp; -1/\sqrt{2} \\
+   \end{array}
+\right]\]</span> and <span class="math display">\[\Lambda =
+\left[
+  \begin{array}{ccccc}
+    -3  &amp;   0 \\
+     0  &amp;   2 \\
+   \end{array}
+\right]\]</span> Everything is good.</p>
+</div></details></li>
+<li><p>Matlab question:</p>
+<p>In class, we talked about a random texter, lost on a network of paths connecting five locations labelled 1–5.</p>
+<p>We found the following transition matrix: <span class="math display">\[\mathbf{A} = 
+\left[
+  \begin{array}{ccccc}
+    0 &amp; \frac{1}{2} &amp; \frac{1}{4} &amp; 0 &amp; 0 \\
+    \frac{1}{2} &amp; 0 &amp; \frac{1}{4} &amp; 0 &amp; 0 \\
+    \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 1 &amp; 1 \\
+    0 &amp; 0 &amp; \frac{1}{4} &amp; 0 &amp; 0 \\
+    0 &amp; 0 &amp; \frac{1}{4} &amp; 0 &amp; 0 \\
+  \end{array}
+\right],\]</span> which connects the probability our magic rectangle user is at location <span class="math inline">\(i\)</span> at time <span class="math inline">\(t\)</span>, <span class="math inline">\(x_{i,t}\)</span>, via <span class="math display">\[\vec{x}_{t+1}
+=
+\mathbf{A}
+\vec{x}_{t},\]</span> where <span class="math inline">\([\vec{x}_{t}]_{i} = x_{i,t}.\)</span></p>
+<ol>
+<li><p>Find the eigenvalues and eigenvectors of <span class="math inline">\(\mathbf{A}\)</span> using Matlab.</p></li>
+<li><p>Let’s start our texter at location 3 at time <span class="math inline">\(t=0\)</span>: <span class="math display">\[\vec{x}_{0}
+  =
+  \left[
+  \begin{array}{c}
+    0 \\
+    0 \\
+    1 \\
+    0 \\
+    0 \\
+  \end{array}
+  \right].\]</span> Using Matlab to compute large powers, what does <span class="math inline">\(\vec{x}_{t}\)</span> tend toward as <span class="math inline">\(t \rightarrow \infty\)</span>? Does it matter where our texter starts?</p></li>
+<li><p>Given <span class="math inline">\(\mathbf{A}\)</span>’s eigenvalues, explain why or why not <span class="math inline">\(\mathbf{A}\)</span> is invertible.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><span class="math display">\[\mathbf{V} 
+    =
+    \left[
+      \begin{array}{ccccc}
+        0.3922 &amp;   0.5466 &amp;   0.7071 &amp;  -0.1699 &amp;  -0.0000 \\
+        0.3922 &amp;   0.5466 &amp;  -0.7071 &amp;  -0.1699 &amp;  -0.0000 \\
+        0.7845 &amp;  -0.4175 &amp;   0.0000 &amp;   0.8895 &amp;   0.0000 \\
+        0.1961 &amp;  -0.3378 &amp;  -0.0000 &amp;  -0.2749 &amp;  -0.7071 \\
+        0.1961 &amp;  -0.3378 &amp;  -0.0000 &amp;  -0.2749 &amp;   0.7071 \\
+      \end{array}
+    \right]\]</span> and <span class="math display">\[\Lambda
+    = 
+    \left[
+      \begin{array}{ccccc}
+        1.0000    &amp;     0    &amp;     0   &amp;      0   &amp;      0 \\
+        0  &amp;   0.3090   &amp;      0   &amp;      0   &amp;      0 \\
+        0  &amp;       0  &amp;  -0.5000    &amp;     0    &amp;     0 \\
+        0  &amp;        0   &amp;      0   &amp; -0.8090    &amp;     0 \\
+        0   &amp;       0   &amp;      0    &amp;     0    &amp;     0 \\
+      \end{array}
+    \right].\]</span></p></li>
+<li><p><span class="math display">\[\vec{x}_{t}
+    \rightarrow
+    \frac{1}{10}
+    \left[
+      \begin{array}{c}
+        2 \\
+        2 \\
+        4 \\
+        1 \\
+        1 \\
+      \end{array}
+    \right],\]</span> as <span class="math inline">\(t \rightarrow \infty\)</span>.</p>
+<p>Our texter’s probability of being at <span class="math inline">\(i\)</span> will not depend on where the texter starts. The <span class="math inline">\(\lambda=1\)</span> eigenvector always wins out as the other eigenvalues have magnitude less than 1.</p></li>
+<li><p><span class="math inline">\(\mathbf{A}\)</span> has one eigenvalue equal to 0 and is therefore not invertible.</p></li>
+</ol>
+</div></details></li>
+<li><p>(Bonus question, 1 point) How many players does each side have on the field in an Australian Rules Football match, and how long is a typical ground (playing area)?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Eighteen, and 150 to 165 metres (approximately 165 to 180 yards).</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../06/">&larr; Level 6</a><a href="../08/">Level 8 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 8: Pitfall! &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-1-300x.png" alt="Pencil sketch of Pitfall"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-2-300x.png" alt="Pencil sketch of Pitfall"></div><h1>Level 8: Pitfall! (1982)</h1><p class="lede">Week 10</p><p><b>Episodes:</b> <a href="../../episodes/18a/">18a</a>, <a href="../../episodes/18b/">18b</a>, <a href="../../episodes/18c/">18c</a>, <a href="../../episodes/18d/">18d</a>, <a href="../../episodes/18e/">18e</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><p><strong>Note:</strong> Most of what you need to know to get through this level is covered in Episodes 18a, 18b, 18c, 18d, and 18e starting here: <a href="http://www.uvm.edu/pdodds/teaching/courses/2016-08UVM-122/episodes/18a/">http://www.uvm.edu/pdodds/teaching/courses/2016-08UVM-122/episodes/18a/</a></p>
+<ol>
+<li><p>Using row operations, turn the following two determinants into some number multiplying the determinant of the identity matrix <span class="math inline">\(\mathbf{I}\)</span>. Remember that we showed that the normal row operation of adding a multiple of one row to another does not change the value of a determinant. However, if you divide a row or column by a number, you have to keep this number out the front (multilinearity), and if you swap two rows or swap two columns, the determinant’s sign changes.</p>
+<p>(a) <span class="math inline">\(\left|
+\begin{array}{cc}
+  2 &amp; 1 \\
+  4 &amp; 7 \\
+\end{array}
+\right|\)</span> and (b) <span class="math inline">\(\left|
+\begin{array}{cc}
+  0 &amp; 2 \\
+  3 &amp; 4 \\
+\end{array}
+\right|\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) <span class="math display">\[\left|
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      4 &amp; 7 \\
+    \end{array}
+  \right|
+  \;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R2}&#39; =\\ \text{R2 $-$ 2 R1}\end{array}\right\rgroup\end{array}\;
+  \left|
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      0 &amp; 5 \\
+    \end{array}
+  \right|
+  \;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R1}&#39; =\\ \text{R1 $-$ 1/5 R2}\end{array}\right\rgroup\end{array}\;
+  \left|
+    \begin{array}{cc}
+      2 &amp; 0 \\
+      0 &amp; 5 \\
+    \end{array}
+  \right|
+  =
+  2\cdot 5
+  \left|
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right|
+  = 2\cdot 5  \cdot 1 = 10.\]</span></p>
+<p>(b) <span class="math display">\[\left|
+    \begin{array}{cc}
+      0 &amp; 2 \\
+      3 &amp; 4 \\
+    \end{array}
+  \right|
+  \;\begin{array}{c}=\\ \scriptsize\left\lgroup\text{R1 $\leftrightarrow$ R2}\right\rgroup\end{array}\;
+  -
+  \left|
+    \begin{array}{cc}
+      3 &amp; 4 \\
+      0 &amp; 2 \\
+    \end{array}
+  \right|
+  \;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R1}&#39; =\\ \text{R1 $-$ 2 R2}\end{array}\right\rgroup\end{array}\;
+  -
+  \left|
+    \begin{array}{cc}
+      3 &amp; 0 \\
+      0 &amp; 2 \\
+    \end{array}
+  \right|
+  = - 3\cdot2
+  \left|
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right|
+  = - 3 \cdot 2 \cdot 1 = -6\]</span></p>
+</div></details></li>
+<li><p>(Q 14, 5.1) Use row operations to find <span class="math inline">\(\mathbf{U}\)</span> and therefore the determinant of <span class="math display">\[\mathbf{A} = 
+  \left[
+    \begin{array}{cccc}
+      1 &amp; 2 &amp; 3 &amp; 0 \\
+      2 &amp; 6 &amp; 6 &amp; 1 \\
+      -1 &amp; 0 &amp; 0 &amp; 3 \\
+      0 &amp; 2 &amp; 0 &amp; 7 \\
+    \end{array}
+  \right]\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[|\mathbf{A}| = 
+    \left|
+      \begin{array}{cccc}
+        1 &amp; 2 &amp; 3 &amp; 0 \\
+        2 &amp; 6 &amp; 6 &amp; 1 \\
+        -1 &amp; 0 &amp; 0 &amp; 3 \\
+        0 &amp; 2 &amp; 0 &amp; 7 \\
+      \end{array}
+    \right|
+    \;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R2}&#39; =\\ \text{R2 $-$ 2 R1}\end{array}\right\rgroup\end{array}\;
+    \left|
+      \begin{array}{cccc}
+        1 &amp; 2 &amp; 3 &amp; 0 \\
+        0 &amp; 2 &amp; 0 &amp; 1 \\
+        -1 &amp; 0 &amp; 0 &amp; 3 \\
+        0 &amp; 2 &amp; 0 &amp; 7 \\
+      \end{array}
+    \right|
+    \;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R3}&#39; =\\ \text{R3 $-$ -1 R1}\end{array}\right\rgroup\end{array}\;
+    \left|
+      \begin{array}{cccc}
+        1 &amp; 2 &amp; 3 &amp; 0 \\
+        0 &amp; 2 &amp; 0 &amp; 1 \\
+        0 &amp; 2 &amp; 3 &amp; 3 \\
+        0 &amp; 2 &amp; 0 &amp; 7 \\
+      \end{array}
+    \right|\]</span> <span class="math display">\[\;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R3}&#39; =\\ \text{R3 $-$ 1 R2}\end{array}\right\rgroup\end{array}\;
+    \left|
+      \begin{array}{cccc}
+        1 &amp; 2 &amp; 3 &amp; 0 \\
+        0 &amp; 2 &amp; 0 &amp; 1 \\
+        0 &amp; 0 &amp; 3 &amp; 2 \\
+        0 &amp; 2 &amp; 0 &amp; 7 \\
+      \end{array}
+    \right|
+    \;\begin{array}{c}=\\ \scriptsize\left\lgroup\begin{array}{c}\text{R4}&#39; =\\ \text{R4 $-$ 1 R2}\end{array}\right\rgroup\end{array}\;
+    \left|
+      \begin{array}{cccc}
+        1 &amp; 2 &amp; 3 &amp; 0 \\
+        0 &amp; 2 &amp; 0 &amp; 1 \\
+        0 &amp; 0 &amp; 3 &amp; 2 \\
+        0 &amp; 0 &amp; 0 &amp; 6 \\
+      \end{array}
+    \right|
+    = 1 \cdot 2 \cdot 3 \cdot 6 = 36.\]</span></p>
+</div></details></li>
+<li><p>(Q 24, 5.1) Back to our first factorization (of which we have such fond memories): <span class="math inline">\(\mathbf{A} = \mathbf{L}\mathbf{U}\)</span>. Consider <span class="math display">\[\mathbf{A} = 
+  \left[
+    \begin{array}{ccc}
+      3 &amp; 3 &amp; 4 \\
+      6 &amp; 8 &amp; 7 \\
+      -3 &amp; 5 &amp; -9 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      2 &amp; 1 &amp; 0 \\
+      -1 &amp; 4 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{ccc}
+      3 &amp; 3 &amp; 4 \\
+      0 &amp; 2 &amp; -1 \\
+      0 &amp; 0 &amp; -1 \\
+    \end{array}
+  \right]
+  = \mathbf{L}\mathbf{U}.\]</span> Find the determinants of (a) <span class="math inline">\(\mathbf{L}\)</span>, (b) <span class="math inline">\(\mathbf{U}\)</span>, (c) <span class="math inline">\(\mathbf{A}\)</span>, (d) <span class="math inline">\(\mathbf{U}^{-1}\)</span>, (e) <span class="math inline">\(\mathbf{L}^{-1}\)</span>, and (f) <span class="math inline">\(\mathbf{U}^{-1}\mathbf{L}^{-1}\mathbf{A}\)</span> (what is this matrix?).</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(\mathbf{L}\)</span> and <span class="math inline">\(\mathbf{U}\)</span> are triangular matrices so their determinants are simply the products of the entries on their main diagonals. We also have that <span class="math inline">\(|\mathbf{A}| = |\mathbf{L}| |\mathbf{U}|\)</span>.</p>
+<p>(a) <span class="math inline">\(|\mathbf{L}|\)</span> = 1 (always),<br />
+(b) <span class="math inline">\(|\mathbf{U}| = 3 \times 2 \times -1 = -6\)</span>,<br />
+(c) <span class="math inline">\(|\mathbf{A}| = |\mathbf{L}| |\mathbf{U}| = 1 \times -6 = -6\)</span>, (<span class="math inline">\(\mathbf{A}\)</span>’s determinant is always the same as <span class="math inline">\(\mathbf{U}\)</span>’s which is the product of the pivots;<br />
+(d) <span class="math inline">\(|\mathbf{U}^{-1}| = 1/|\mathbf{U}| = -1/6\)</span>,<br />
+(e) <span class="math inline">\(|\mathbf{L}^{-1}| = 1/|\mathbf{L}| = 1\)</span> ,<br />
+and (f) <span class="math inline">\(|\mathbf{U}^{-1}\mathbf{L}^{-1}\mathbf{A}| = |\mathbf{U}|^{-1} |\mathbf{L}|^{-1} |\mathbf{A}| = -1/6 \times 1 \times -6 = 1\)</span>. This makes excellent sense because <span class="math inline">\(\mathbf{U}^{-1}\mathbf{L}^{-1}\mathbf{A} = (\mathbf{L}\mathbf{U})^{-1} \mathbf{A} = \mathbf{A}^{-1} \mathbf{A} = \mathbf{I}\)</span>.</p>
+</div></details></li>
+<li><p>This question is about finding determinants through cofactors and capitalizing on the 0’s present in the matrix.</p>
+<p>For the matrix given above in question 2, <span class="math display">\[\mathbf{A} = 
+  \left[
+    \begin{array}{cccc}
+      1 &amp; 2 &amp; 3 &amp; 0 \\
+      2 &amp; 6 &amp; 6 &amp; 1 \\
+      -1 &amp; 0 &amp; 0 &amp; 3 \\
+      0 &amp; 2 &amp; 0 &amp; 7 \\
+    \end{array}
+  \right],\]</span> find the following:</p>
+<ol>
+<li><p>The minor matrices <span class="math inline">\(\mathbf{M}_{42}\)</span> and <span class="math inline">\(\mathbf{M}_{44}\)</span></p></li>
+<li><p>The cofactors <span class="math inline">\(C_{42}\)</span> and <span class="math inline">\(C_{44}\)</span> (write down how cofactors are connected to the minor matrices). (Hint: when computing <span class="math inline">\(|\mathbf{M}_{42}|\)</span> and <span class="math inline">\(|\mathbf{M}_{44}|\)</span>, ‘go along’ the row or column with the most 0’s).</p></li>
+<li><p>Hence find the determinant of <span class="math inline">\(\mathbf{A}\)</span> by ‘going along’ the bottom row.</p></li>
+</ol>
+<p>(Note that going along the third row or third column would have been equally good choices.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><span class="math display">\[\mathbf{M}_{42} = 
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 3 &amp; 0 \\
+        2 &amp; 6 &amp; 1 \\
+        -1 &amp; 0 &amp; 3 \\
+      \end{array}
+    \right]
+    \mbox{\ and \ }
+    \mathbf{M}_{44} = 
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 2 &amp; 3  \\
+        2 &amp; 6 &amp; 6  \\
+        -1 &amp; 0 &amp; 0  \\
+      \end{array}
+    \right].\]</span></p></li>
+<li><p><span class="math display">\[C_{42} 
+    = (-1)^{4+2} | \mathbf{M}_{42} |
+    = 
+    \left|
+      \begin{array}{ccc}
+        1 &amp; 3 &amp; 0 \\
+        2 &amp; 6 &amp; 1 \\
+        -1 &amp; 0 &amp; 3 \\
+      \end{array}
+    \right|.\]</span> Going along the first row of <span class="math inline">\(\mathbf{M}_{42}\)</span>, we have <span class="math display">\[C_{42} 
+    =
+    (-1)^{1 + 1}
+    1\times
+    \left|
+        \begin{array}{cc}
+        6 &amp; 1 \\
+        0 &amp; 3 \\
+      \end{array}
+    \right|
+    + 3 \times (-1)^{1+2}
+    \left|
+        \begin{array}{cc}
+        2 &amp; 1 \\
+        -1 &amp; 3 \\
+      \end{array}
+    \right|
+    + 0 \times (-1)^{1+3}
+    \left|
+        \begin{array}{cc}
+        2 &amp;  6\\
+        -1 &amp; 0 \\
+      \end{array}
+    \right|\]</span> <span class="math display">\[= 1\times(18-0) - 3\times(6-(-1)) = -3.\]</span> <span class="math display">\[C_{44} 
+    = (-1)^{4+4} | \mathbf{M}_{44} |
+    = 
+    \left|
+      \begin{array}{ccc}
+        1 &amp; 2 &amp; 3 \\
+        2 &amp; 6 &amp; 6 \\
+        -1 &amp; 0 &amp; 0 \\
+      \end{array}
+    \right|.\]</span> For <span class="math inline">\(C_{44}\)</span>, we go along the bottom row since it has two zilches: <span class="math display">\[C_{44} 
+    =
+    (-1)^{3 + 1}
+    (-1)\times
+    \left|
+        \begin{array}{cc}
+        2 &amp; 3 \\
+        6 &amp; 6 \\
+      \end{array}
+    \right|
+    + 0 + 0 = (-1)\times(12-18) = 6.\]</span></p></li>
+<li><p>Putting everything together by going along the bottom row of our original <span class="math inline">\(\mathbf{A}\)</span>: <span class="math display">\[|\mathbf{A}| = a_{41}C_{41} + a_{42}C_{42} + a_{43}C_{43} + a_{44}C_{44}\]</span> <span class="math display">\[= 0 \times C_{41} + 2 C_{42} + 0 \times C_{43} + 7 C_{44}
+     = 2\times -3 + 7 \times 6 = 36.\]</span> Pat yourself on the back if you got the right answer.</p></li>
+</ol>
+</div></details></li>
+<li><p>(Q1, Section 5.3)</p>
+<p>Use Cramer’s rule to solve <span class="math display">\[\begin{array}{ccccc}
+  2x_1 &amp; + &amp; 5x_2 &amp; = &amp; 1 \\
+  x_1 &amp; + &amp; 4x_2 = &amp; 2 \\
+\end{array}\]</span> Recall the rule for solving <span class="math inline">\(\mathbf{A}\vec{x} = \vec{b}\)</span> when <span class="math inline">\(\mathbf{A}\)</span> is square (<span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span>) and <span class="math inline">\(|\mathbf{A}| \ne 0\)</span>: <span class="math display">\[\vec{x}
+= 
+\frac{1}{|\mathbf{A}|}
+\left[
+\begin{array}{c}
+  |\mathbf{B}_1| \\
+  |\mathbf{B}_2| \\
+  \vdots \\
+  |\mathbf{B}_n| \\
+\end{array}
+\right]\]</span> where <span class="math inline">\(\mathbf{B}_i\)</span> is <span class="math inline">\(\mathbf{A}\)</span> with the <span class="math inline">\(i\)</span>th column replaced by <span class="math inline">\(\vec{b}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>In matrix form, our problem is to solve: <span class="math display">\[\mathbf{A} \vec{x}
+    = 
+    \left[
+      \begin{array}{cc}
+        2 &amp; 5 \\
+        1 &amp; 4 \\
+      \end{array}
+    \right]
+    \vec{x} 
+    =
+    \left[
+      \begin{array}{cc}
+        1 \\
+        2 \\
+      \end{array}
+    \right]
+    = \vec{b}.\]</span></p>
+<p>The determinants we need to find are <span class="math display">\[|\mathbf{A}| = 
+    \left|
+      \begin{array}{cc}
+        2 &amp; 5 \\
+        1 &amp; 4 \\
+      \end{array}
+    \right|,
+    |\mathbf{B}_{1}| = 
+    \left|
+      \begin{array}{cc}
+        1 &amp; 5 \\
+        2 &amp; 4 \\
+      \end{array}
+    \right|,
+    \mbox{\ and \ }
+        |\mathbf{B}_{2}| = 
+    \left|
+      \begin{array}{cc}
+        2 &amp; 1 \\
+        1 &amp; 2 \\
+      \end{array}
+    \right|.\]</span> Using the formula for 2 by 2 determinants, we have <span class="math inline">\(|\mathbf{A}| = 3\)</span>, <span class="math inline">\(|\mathbf{B}_1| = -6\)</span>, and <span class="math inline">\(|\mathbf{B}_2| = 3\)</span>. Our solution is thus <span class="math display">\[\vec{x} = 
+    \frac{1}{3}
+    \left[
+      \begin{array}{c}
+        -6 \\
+        3 \\
+      \end{array}
+    \right]
+    =
+    \left[
+      \begin{array}{c}
+        -2 \\
+        1 \\
+      \end{array}
+    \right].\]</span> Check the solution works (whirrr)... okay.</p>
+</div></details></li>
+<li><p>You too can experience the unbridled excitement of finding inverses through cofactors:</p>
+<p>(a) Find the cofactor matrix <span class="math inline">\(\mathbf{C}\)</span> of the general 2 by 2: <span class="math display">\[\mathbf{A} = 
+\left[
+  \begin{array}{cc}
+    a &amp; b \\
+    c &amp; d \\
+  \end{array}
+\right].\]</span></p>
+<p>Then find the form of the inverse: <span class="math inline">\(\mathbf{A}^{-1} = \frac{1}{|\mathbf{A}|} \mathbf{C}^{\rm T}\)</span>.</p>
+<p>(b) Do the same for <span class="math display">\[\mathbf{A} = 
+\left[
+  \begin{array}{ccc}
+    2 &amp; 3 &amp; -1 \\
+    0 &amp; 3 &amp; -2 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+\right].\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The cofactors for a 2 by 2 are determinants of 1 by 1’s with the appropriate sign from the checkerboard. The determinant of a 1 by 1 is just the single entry itself. <span class="math display">\[\mathbf{C} 
+  =
+  \left[
+    \begin{array}{cc}
+      d &amp; -c \\
+      -b &amp; a \\
+    \end{array}
+  \right].\]</span> Dividing by the determinant and taking the transpose, we have the standard form of the inverse of a 2 by 2: <span class="math display">\[\mathbf{A}^{-1} = \frac{1}{ad-bc} 
+  \left[
+    \begin{array}{cc}
+      d &amp; -b \\
+      -c &amp; a \\
+    \end{array}
+  \right].\]</span></p>
+<p>(b) The determinant of the triangular matrix is easy to calculate: <span class="math inline">\(|\mathbf{A}| = 6\)</span>. We find all the determinants of the minor matrices, apply the checkerboard of +’s and -’s and obtain <span class="math display">\[\mathbf{C} = 
+  \left[
+    \begin{array}{ccc}
+      3 &amp; 0 &amp; 0 \\
+      -3 &amp; 2 &amp; 0 \\
+      -3 &amp; 4 &amp; 6 \\
+    \end{array}
+  \right].\]</span> The inverse is thus: <span class="math display">\[\mathbf{A}^{-1} 
+  = \frac{1}{|\mathbf{A}|} \mathbf{C}^{\rm T}
+  =
+  \frac{1}{6}
+  \left[
+    \begin{array}{ccc}
+      3 &amp; -3 &amp; -3 \\
+      0 &amp; 2 &amp; 4 \\
+      0 &amp; 0 &amp; 6 \\
+    \end{array}
+  \right].\]</span> Check that this works. Bonza.</p>
+<p>Can you see that the inverse of a (lower/upper) triangular matrix will always be (lower/upper) triangular?</p>
+</div></details></li>
+<li><p>Find the eigenvalues and eigenvectors for the following matrices. Write down the algebraic multiplicities and geometric multiplicities for each eigenvalue.</p>
+<p>Steps: Solve <span class="math inline">\(|\mathbf{A}  - \lambda \mathbf{I} | = 0\)</span> to find the eigenvalues, then solve <span class="math inline">\((\mathbf{A} - \lambda \mathbf{I} ) \vec{v} =
+  \vec{0}\)</span> to find their eigenvectors (really spaces). <span class="math display">\[\mathbf{A} = 
+  \left[
+    \begin{array}{cc}
+      0 &amp; 1 \\
+      0 &amp; 0 \\
+    \end{array}
+  \right]
+  \
+  \mbox{and}
+  \
+  \mathbf{A} = 
+  \left[
+    \begin{array}{cc}
+      -1 &amp; 1 \\
+      -1 &amp; 1 \\
+    \end{array}
+  \right].\]</span></p>
+<p>Brief reminder: The number of times an eigenvalue <span class="math inline">\(\lambda\)</span> is repeated (as a solution to the characteristic equation) is its algebraic multiplicity, and the number of linearly independent eigenvectors associated with <span class="math inline">\(\lambda\)</span> is its geometric multiplicity.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For the first matrix, <span class="math inline">\(|\mathbf{A} -\lambda \mathbf{I} | = 0\)</span> gives <span class="math inline">\(\lambda^2 = 0\)</span> which means we have a repeated eigenvalue of 0: <span class="math inline">\(\lambda_1 = \lambda_2 = 0\)</span>. We say that 0 is an eigenvalue of <span class="math inline">\(\mathbf{A}\)</span> with algebraic multiplicity 2. For the eigenvectors of <span class="math inline">\(\lambda=0\)</span> we find only one eigenvector: <span class="math inline">\(\vec{v} = [1 \ 0 ]^{\rm T}\)</span>, which means our eigenvalue has geometric multiplicity 1. (We’ll see that this means that <span class="math inline">\(\mathbf{A}\)</span> cannot be diagonalized. Cue the violins.)</p>
+<p>For the second matrix, <span class="math inline">\(|\mathbf{A} -\lambda \mathbf{I} | = 0\)</span> gives <span class="math inline">\((-1-\lambda)(1-\lambda) + 1 = 0\)</span>. Some algebra shows that this leads to the equation <span class="math inline">\(\lambda^2=0\)</span>, as for our first matrix.</p>
+<p>Again we find only one eigenvector which this time is <span class="math inline">\(\vec{v} = [ 1 \ 1 ]^{\rm T}\)</span>.</p>
+<p>Finally, we say that the eigenvalue <span class="math inline">\(\lambda=0\)</span> has algebraic multiplicity 2 and geometric multiplicity 1.</p>
+</div></details></li>
+<li><p>Show that any real, symmetric 2 by 2 matrix has real eigenvalues. In other words, your mission is to find the eigenvalues of <span class="math display">\[\mathbf{A} =
+  \left[
+    \begin{array}{cc}
+      a &amp; b \\
+      b &amp; c \\
+    \end{array}
+  \right]\]</span> (where <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span> are all real), and show that the eigenvalues are real numbers.</p>
+<p>(The formula for the solutions to a quadratic equation will be your friend here. It’s always been your friend but maybe you’ve drifted apart and really it was just a simple misunderstanding. You know how these things go. Right now, it will be very friendly.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Solve the following for <span class="math inline">\(\lambda\)</span>: <span class="math display">\[0 = |\mathbf{A} - \lambda \mathbf{I}| =
+  \left[
+    \begin{array}{cc}
+      a -\lambda  &amp; b \\
+      b &amp; c - \lambda \\
+    \end{array}
+  \right]
+  = (a-\lambda)(c-\lambda) - b^2
+  = \lambda^2 -(a+c)\lambda +ac - b^2.\]</span> Using the quadratic solutions formula, we have <span class="math display">\[\lambda = \frac{1}{2}
+  \left(
+    a + c
+    \pm
+    \sqrt{(a+c)^2 - 4(ac-b^2)}
+  \right)
+  = \frac{1}{2}
+  \left(
+    a + c
+    \pm
+    \sqrt{a^2+2ac + c^2 - 4ac+4b^2)}
+  \right)\]</span> <span class="math display">\[= \frac{1}{2}
+  \left(
+    a + c
+    \pm
+    \sqrt{a^2-2ac + c^2 + 4b^2)}
+  \right)
+  = \frac{1}{2}
+  \left(
+    a + c
+    \pm
+    \sqrt{(a-c)^2 + 4b^2)}
+  \right).\]</span> What we’re worried about here is what’s under the square root sign. If this is negative, then the eigenvalues will be complex numbers and we will be sad. As we can see, we have the sum of two squares, which must always be <span class="math inline">\(\ge 0\)</span>. We are happy.</p>
+</div></details></li>
+<li><p>Matlab question:</p>
+<ol>
+<li><p>For the matrix given in question 2, <span class="math display">\[\mathbf{A} = 
+    \left[
+      \begin{array}{cccc}
+        1 &amp; 2 &amp; 3 &amp; 0 \\
+        2 &amp; 6 &amp; 6 &amp; 1 \\
+        -1 &amp; 0 &amp; 0 &amp; 3 \\
+        0 &amp; 2 &amp; 0 &amp; 7 \\
+      \end{array}
+    \right],\]</span> use Matlab to find the determinant.</p></li>
+<li><p>Find the determinant of <span class="math inline">\(\frac{1}{2} \mathbf{A}\)</span>.</p></li>
+<li><p>Find the determinant of <span class="math inline">\(\mathbf{A}^{-1}\)</span>.</p></li>
+</ol>
+<p>Note how all values are what you should expect to find.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p>Matlab says it’s still 36.</p></li>
+<li><p>2.25 (<span class="math inline">\(1/16|\mathbf{A}| = 36/2^4\)</span>).</p></li>
+<li><p>1/36 = 0.0278. Reciprocal of <span class="math inline">\(|\mathbf{A}|\)</span>.</p></li>
+</ol>
+</div></details></li>
+<li><p>Matlab question:</p>
+<p>Find the inverse of <span class="math inline">\(\mathbf{A}\)</span> given in question 2 by using the cofactor approach in question 6. Use Matlab to determine the 16 elements in the cofactor matrix and form the inverse according to our formula:</p>
+<p><span class="math inline">\(\mathbf{A}^{-1} = \frac{1}{|\mathbf{A}|} \mathbf{C}^{\rm T}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>A small script looping over the minor matrices gives: <span class="math display">\[\mathbf{A}^{-1} = 
+    \frac{1}{36}
+    \left[
+      \begin{array}{cccc}
+        36 &amp; -18 &amp; -36 &amp; 18 \\
+        -42 &amp; 21 &amp; 0 &amp; -3 \\
+        28 &amp; -8 &amp; 12 &amp; -4 \\
+        12 &amp; -6 &amp; 0 &amp; 6 \\
+      \end{array}
+    \right].\]</span></p>
+</div></details></li>
+<li><p>(Bonus, 1 point) What’s the name of the largest species of kangaroo and what’s a rough upper bound on their height?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The Red Kangaroo; males can reach around 2 metres or so (approximately 6’ 7”).</p>
+<p>If you do bump into one of these fellows, it’s best to be polite.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../07/">&larr; Level 7</a><a href="../09/">Level 9 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 6: Donkey Kong &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-donkey-kong-1-300x.png" alt="Pencil sketch of Donkey Kong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-donkey-kong-2-300x.png" alt="Pencil sketch of Donkey Kong"></div><h1>Level 6: Donkey Kong (1981)</h1><p class="lede">Week 7</p><p><b>Episodes:</b> <a href="../../episodes/12a/">12a</a>, <a href="../../episodes/13a/">13a</a>, <a href="../../episodes/13b/">13b</a>, <a href="../../episodes/14a/">14a</a>, <a href="../../episodes/14b/">14b</a>, <a href="../../episodes/14c/">14c</a>, <a href="../../episodes/14d/">14d</a>, <a href="../../episodes/15a/">15a</a>, <a href="../../episodes/15b/">15b</a>, <a href="../../episodes/15c/">15c</a>, <a href="../../episodes/15d/">15d</a>, <a href="../../episodes/15e/">15e</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<li><p>Find bases for the four subspaces associated with <span class="math inline">\(A\)</span>, possibly known as Prince Humperdinck: <span class="math display">\[\left[
+  \begin{array}{ccc}
+    1 &amp; 2 &amp; 4 \\
+    2 &amp; 4 &amp; 8 \\
+  \end{array}
+  \right]\]</span></p>
+<p>You can do this most easily and most joyfully by finding the reduced row form of both <span class="math inline">\(A\)</span> and <span class="math inline">\(A^{\rm T}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The reduced row echelon forms for <span class="math inline">\(A\)</span> and <span class="math inline">\(A^{\rm T}\)</span> are (respectively) <span class="math display">\[\left[
+  \begin{array}{ccc}
+    1 &amp; 2 &amp; 4 \\
+   0 &amp; 0 &amp; 0 \\
+  \end{array}
+  \right]
+  \
+  \mbox{and}
+  \
+  \left[
+  \begin{array}{cc}
+    1 &amp; 2 \\
+    0 &amp; 0 \\
+    0 &amp; 0 \\
+  \end{array}
+  \right]\]</span> The bases for row space and column space are therefore (respectively)<br />
+<span class="math inline">\(\left\{
+  \left[
+  \begin{array}{c}
+    1 \\
+    2 \\
+    4 \\
+  \end{array}
+  \right]
+  \right\}\)</span> and <span class="math inline">\(\left\{
+  \left[
+  \begin{array}{c}
+    1 \\
+    2 \\
+  \end{array}
+  \right]
+  \right\}.\)</span></p>
+<p>To find a basis for the nullspace, write the pivot variable(s) in terms of the free variables. Here, the pivot variable is <span class="math inline">\(x_1\)</span> and the free variables are <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_3\)</span>: <span class="math inline">\(x_1 = -2x_2 -4x_3\)</span>.</p>
+<p>The vectors of nullspace all have the form <span class="math display">\[\vec{x} =
+  \left[
+  \begin{array}{c}
+    x_1 \\
+    x_2 \\
+    x_3 \\
+  \end{array}
+  \right]
+  = 
+  \left[
+  \begin{array}{c}
+    -2x_2 - 4x_3 \\
+    x_2 \\
+    x_3 \\
+  \end{array}
+  \right]
+  =
+  x_2
+  \left[
+  \begin{array}{c}
+    -2 \\
+    1 \\
+    0 \\
+  \end{array}
+  \right]
+  + 
+  x_3
+  \left[
+  \begin{array}{c}
+    -4 \\
+    0 \\
+    1 \\
+  \end{array}
+  \right].\]</span> A basis for nullspace is thus <span class="math display">\[\left\{
+  \left[
+  \begin{array}{c}
+    -2 \\
+    1 \\
+    0 \\
+  \end{array}
+  \right]
+  ,
+  \left[
+  \begin{array}{c}
+    -4 \\
+    0 \\
+    1 \\
+  \end{array}
+  \right]
+  \right\}
+  .\]</span> Repeating the same calculation for <span class="math inline">\(A^{\rm T}\)</span> gives this basis for left nullspace: <span class="math display">\[\left\{
+  \left[
+  \begin{array}{c}
+    -2 \\
+    1 \\
+  \end{array}
+  \right]
+  \right\}
+  .\]</span></p>
+</div></details></li>
+<li><p>True or false (give a reason if true or a counterexample if false):</p>
+<ol>
+<li><p>If <span class="math inline">\(m=n\)</span> then the row space of <span class="math inline">\(A\)</span> equals the column space.</p></li>
+<li><p>The matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(-A\)</span> share the same four subspaces.</p></li>
+<li><p>If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> share the same four subspaces then <span class="math inline">\(A\)</span> is a multiple of <span class="math inline">\(B\)</span>.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><strong>False:</strong> here’s an example: <span class="math display">\[A = 
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 1 \\
+        2 &amp; 2 \\
+      \end{array}
+    \right]\]</span> The row space of <span class="math inline">\(A\)</span> <span class="math inline">\(\ne\)</span> the column space of <span class="math inline">\(A\)</span>.</p></li>
+<li><p><strong>True:</strong> multiplying by an overall nonzero constant (in this case -1) will not change the subspaces. One way to see this is to realise that the reduced row echelon forms of both <span class="math inline">\(A\)</span> and <span class="math inline">\(A^{\rm T}\)</span> will be the same.</p></li>
+<li><p><strong>False:</strong> for example, all invertible <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> matrices have the same row and column space (all of <span class="math inline">\(R^n\)</span>) and the same null and left nullspaces (just <span class="math inline">\(\{ \vec{0} \}\)</span>).</p>
+<p>To make this more clear, think about these two matrices <span class="math display">\[A = 
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 \\
+        0 &amp; 1 \\
+      \end{array}
+    \right]
+    \mbox{\ and \ }
+        B = 
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 2 \\
+        2 &amp; 1 \\
+      \end{array}
+    \right].\]</span> Both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are invertible (their determinants are non-zero) and hence have full rank. They share the same four fundamental subspaces but are clearly not multiples of each other.</p></li>
+</ol>
+</div></details></li>
+<li><p>Suppose the 3 by 3 matrix <span class="math inline">\(\mathbf{A}\)</span> is invertible (hint: what will <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span> be?). Write down bases for the four subspaces of <span class="math inline">\(\mathbf{A}\)</span>, and also for the 3 by 6 matrix <span class="math inline">\(\mathbf{B} = [ \mathbf{A}\ \mathbf{A}]\)</span> (i.e., two copies of <span class="math inline">\(\mathbf{A}\)</span> placed side by side).</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For any invertible 3 by 3 matrix <span class="math inline">\(A\)</span>, the reduced row echelon form must be <span class="math display">\[\mathbf{R}_{\mathbf{A}} = I = 
+  \left[
+  \begin{array}{ccc}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 1 \\
+  \end{array}
+  \right].\]</span> We thus have full rank (<span class="math inline">\(r=3\)</span>) for <span class="math inline">\(A\)</span>.</p>
+<p>For <span class="math inline">\(A\)</span>, nullspace and left nullspace both have dimension 0 and both have the zero vector as their basis: <span class="math inline">\(\left\{
+    \left[
+      \begin{array}{c}
+        0 \\ 
+        0 \\ 
+        0 \\ 
+      \end{array}
+    \right]
+    \right\}.\)</span> Right? Well, not really. The <span class="math inline">\(\vec{0}\)</span> vector doesn’t satisfy the requirement that a basis provides a unique representation of all points in a space. So the truth is that nullspace and left nullspace have no bases. Just awful really.</p>
+<p>You won’t be punished if you put <span class="math inline">\(\vec{0}\)</span>.</p>
+<p>Row space and column space are all of <span class="math inline">\(R^3\)</span> and natural bases would be <span class="math inline">\((1,0,0)\)</span>, <span class="math inline">\((0,1,0)\)</span>, and <span class="math inline">\((0,0,1)\)</span>.</p>
+<p>For <span class="math inline">\(B = [A \ A]\)</span>, the reduced row echelon form will be <span class="math display">\[\mathbf{R}_{\mathbf{A}} = [I \ I] = 
+    \left[
+      \begin{array}{cccccc}
+        1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 1 \\
+      \end{array}
+    \right].\]</span></p>
+<p>The rank <span class="math inline">\(r=3\)</span> again but now <span class="math inline">\(m=3\)</span> and <span class="math inline">\(n=6\)</span>.</p>
+<p>This means column space and left nullspace are the same as for <span class="math inline">\(A\)</span> alone (given above) but row space and nullspace are different.</p>
+<p>One basis for row space is simply the rows of <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>: <span class="math inline">\((1,0,0,1,0,0)\)</span>, <span class="math inline">\((0,1,0,0,1,0)\)</span>, and <span class="math inline">\((0,0,1,0,0,1)\)</span>.</p>
+<p>By inspection, a basis for null space is <span class="math inline">\((-1,0,0,1,0,0)\)</span>, <span class="math inline">\((0,-1,0,0,1,0)\)</span>, and <span class="math inline">\((0,0,-1,0,0,1)\)</span>.</p>
+</div></details></li>
+<li><p>Draw the ‘big picture’ for the following matrix: <span class="math display">\[\left[
+  \begin{array}{cc}
+    1 &amp; 2 \\
+    3 &amp; 6 \\
+  \end{array}
+  \right]\]</span> (Hint: first find the rank <span class="math inline">\(r\)</span>, and the dimensions and bases for all four subspaces.)</p>
+<p>On your diagram, please indicate subspace name, dimensions, and indicate how a point in row space maps to column space.</p>
+<p>Note: this is not the abstract big picture but rather the particular big picture of this <span class="math inline">\(A\)</span>. So please sketch the actual subspaces of <span class="math inline">\(A\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>For this <span class="math inline">\(A\)</span>, the reduced row echelon form is <span class="math display">\[\mathbf{R}_{\mathbf{A}} = 
+  \left[
+  \begin{array}{cc}
+    1 &amp; 2 \\
+    0 &amp; 0 \\
+  \end{array}
+  \right].\]</span> A basis for row space is <span class="math inline">\((1,2)\)</span> and for null space we have <span class="math inline">\((-2,1)\)</span>. For column space, <span class="math inline">\((1,3)\)</span> will do and for left null space we can choose <span class="math inline">\((-3,1)\)</span>. Note that <span class="math inline">\(A\)</span> takes the row space vector <span class="math inline">\((1,2)\)</span> to <span class="math inline">\(5(1,3)\)</span> in column space.</p>
+<p>All the subspaces have dimension 1, <span class="math inline">\(m=2\)</span>, <span class="math inline">\(n=2\)</span>, and <span class="math inline">\(r=1\)</span>.</p>
+<p>The big picture:</p>
+<p><img src="../figures/figa6q4.png" alt="image" /></p>
+</div></details></li>
+<li><p>If <span class="math inline">\(S\)</span> is a subspace of a vector space <span class="math inline">\(V\)</span>, then we use the notation <span class="math inline">\(S^\perp\)</span> for its orthogonal complement.</p>
+<ol>
+<li><p>If <span class="math inline">\(S\)</span> is the subspace of <span class="math inline">\(R^3\)</span> containing only the zero vector, what is <span class="math inline">\(S^\perp\)</span>?</p></li>
+<li><p>If <span class="math inline">\(S\)</span> is spanned by <span class="math inline">\(\left[\begin{array}{c}2 \\ 0 \\ 0\end{array}\right]\)</span> and <span class="math inline">\(\left[\begin{array}{c}0 \\ 3 \\ 0\end{array}\right]\)</span>, what is <span class="math inline">\(S^\perp\)</span>?</p></li>
+<li><p>If <span class="math inline">\(S\)</span> is spanned by <span class="math inline">\(\left[\begin{array}{c}1 \\ 1\\ 1\end{array}\right]\)</span>, what is <span class="math inline">\(S^\perp\)</span>?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p><span class="math inline">\(S^\perp\)</span> is <span class="math inline">\(R^3\)</span> itself.</p></li>
+<li><p><span class="math inline">\(S^\perp\)</span> is the <span class="math inline">\(z\)</span>-axis in <span class="math inline">\(R^3\)</span> since <span class="math inline">\(S\)</span> is the <span class="math inline">\(x-y\)</span> plane. <span class="math inline">\(S^\perp\)</span> is spanned by <span class="math inline">\(\left[\begin{array}{c}0 \\ 0 \\ 1\end{array}\right]\)</span>.</p></li>
+<li><p>Since <span class="math inline">\(S\)</span> is the line passing through the origin in the direction of <span class="math inline">\(\left[\begin{array}{c}1 \\ 1 \\ 1\end{array}\right]\)</span>, <span class="math inline">\(S^\perp\)</span> is the plane with this direction as its normal. This plane is described by the equation <span class="math inline">\(x_1 + x_2 + x_3 = 0\)</span>.</p>
+<p>(Note that we could find a basis for <span class="math inline">\(S^\perp\)</span> by solving for the nullspace of <span class="math inline">\(A = [1 \ 1 \ 1]^{\rm T}\)</span>.)</p></li>
+</ol>
+</div></details></li>
+<li><p>Construct a matrix with the required property or explain why you can’t:</p>
+<ol>
+<li><p>Row space contains <span class="math inline">\(\left[
+      \begin{array}{c}
+        4 \\
+        -2 \\
+        1 \\
+      \end{array}
+    \right]\)</span> and <span class="math inline">\(\left[
+      \begin{array}{c}
+        5 \\
+        3 \\
+        5 \\
+      \end{array}
+    \right]\)</span>, and nullspace contains <span class="math inline">\(\left[
+      \begin{array}{c}
+        1 \\
+        1 \\
+        -2 \\
+      \end{array}
+    \right].\)</span></p></li>
+<li><p><span class="math inline">\(Ax = 
+    \left[
+      \begin{array}{c}
+        2 \\
+        -1 \\
+        1 \\
+      \end{array}
+    \right]\)</span> has a solution and <span class="math inline">\(A^{\rm T}
+    \left[
+      \begin{array}{c}
+        1 \\
+        1 \\
+        1 \\
+      \end{array}
+    \right]
+    =
+    \left[
+      \begin{array}{c}
+        0 \\
+        0 \\
+        0 \\
+      \end{array}
+    \right].\)</span></p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ol>
+<li><p>All row vectors must be orthogonal to nullspace vectors. Because <span class="math inline">\(\left[
+      \begin{array}{c}
+        5 \\
+        3 \\
+        5 \\
+      \end{array}
+    \right]\)</span> and <span class="math inline">\(\left[
+      \begin{array}{c}
+        1 \\
+        1 \\
+        -2 \\
+      \end{array}
+    \right]\)</span> are not orthogonal, we <em>cannot</em> construct such a matrix.</p></li>
+<li><p>Same story as (a) but now for column space and left null space. The vector <span class="math inline">\(\vec{b} 
+      =
+      \left[
+        \begin{array}{c}
+          2 \\
+          -1 \\
+          1 \\
+        \end{array}
+      \right]\)</span> must be in column space since <span class="math inline">\(A\vec{x} =\vec{b}\)</span> has a solution. The vector <span class="math inline">\(\left[
+        \begin{array}{c}
+          1 \\
+          1 \\
+          1 \\
+        \end{array}
+      \right]\)</span> must be in left null space because it is in the nullspace of <span class="math inline">\(A^{\rm T}\)</span>.</p>
+<p>So these two vectors must be orthogonal and quick check shows they are not.</p>
+<p>We <em>cannot</em> make an <span class="math inline">\(A\)</span> that satisfies these requirements.</p></li>
+</ol>
+</div></details></li>
+<li><p>Find <span class="math inline">\(\vec{p}\)</span>, the projection of <span class="math inline">\(\vec{b}\)</span> onto the vector <span class="math inline">\(\vec{a}\)</span> given <span class="math display">\[\vec{b} = 
+    \left[
+      \begin{array}{c}
+        3 \\
+        4 \\
+        -1 \\
+      \end{array}
+    \right]
+    \ \mbox{and} \
+    \vec{a} = 
+    \left[
+      \begin{array}{c}
+        1 \\
+        1 \\
+        1 \\
+      \end{array}
+    \right].\]</span></p>
+<p>Also write down the error vector <span class="math inline">\(\vec{e}\)</span> and check for orthogonality: <span class="math inline">\(\vec{p}^{\,\textrm{T}} \vec{e} = 0\)</span> (calculus notation: <span class="math inline">\(\vec{p} \cdot \vec{e} = 0\)</span>).</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The simple formula is <span class="math display">\[\vec{p} = 
+  \frac{\vec{a}^{\rm T}\vec{b}}
+  {\vec{a}^{\rm T}\vec{a}} 
+  \vec{a}.\]</span> Here, we have <span class="math inline">\(\vec{a}^{\rm T}\vec{b} = 6\)</span> and <span class="math inline">\(\vec{a}^{\rm T}\vec{a} = 3\)</span> so <span class="math display">\[\vec{p} = 
+  \frac{6}{3}
+    \left[
+      \begin{array}{c}
+        1 \\
+        1 \\
+        1 \\
+      \end{array}
+    \right]
+    =
+    \left[
+      \begin{array}{c}
+        2 \\
+        2 \\
+        2 \\
+      \end{array}
+    \right].\]</span> For the error vector, we have <span class="math display">\[\vec{e} 
+  = \vec{b} - \vec{p}
+  = 
+  \left[
+    \begin{array}{c}
+      3 \\
+      4 \\
+      -1 \\
+    \end{array}
+  \right]
+  -
+  \left[
+    \begin{array}{c}
+      2 \\
+      2 \\
+      2 \\
+    \end{array}
+  \right]
+  = 
+  \left[
+    \begin{array}{c}
+      1 \\
+      2 \\
+      -3 \\
+    \end{array}
+  \right].\]</span> And <span class="math inline">\(\vec{p}\cdot\vec{e} = 2 + 4 - 6 = 0\)</span>.</p>
+</div></details></li>
+<li><p>(Q 3ish, Section 4.2)</p>
+<p>For the preceding problem, find the 3<span class="math inline">\(\times\)</span>3 projection matrix <span class="math inline">\(P
+  = 
+  \vec{a} \vec{a}^{\rm T} / (\vec{a}^{\rm T} \vec{a})
+  = 
+  \hat{a} \hat{a}^{\rm T}.\)</span> . Verify that <span class="math inline">\(P \vec{b} = \vec{p}\)</span> and show that <span class="math inline">\(P^2 = P\)</span>.</p>
+<p>(The value in having <span class="math inline">\(P\)</span> is that we can reuse it to project any <span class="math inline">\(\vec{b}\)</span>. I know this is exciting for you.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>First, <span class="math inline">\(\vec{a}^{\rm T}\vec{a} = 1 + 1 + 1 = 3\)</span>. <span class="math display">\[P = 
+  \frac{1}{3}
+  \left[
+    \begin{array}{c}
+      1 \\
+      1 \\
+      1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]
+  = 
+  \frac{1}{3}
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right].\]</span> Checks: <span class="math display">\[P \vec{b}
+  = 
+  \frac{1}{3}
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{ccc}
+      3 \\
+      4 \\
+      -1 \\
+    \end{array}
+  \right]
+  = 
+  \frac{1}{3}
+  \left[
+    \begin{array}{ccc}
+      6 \\
+      6 \\
+      6 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{ccc}
+      2 \\
+      2 \\
+      2 \\
+    \end{array}
+  \right].\]</span> And <span class="math display">\[P^2 = 
+  \frac{1}{3}
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]
+  \frac{1}{3}
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]
+  = 
+    \frac{1}{9}
+  \left[
+    \begin{array}{ccc}
+      3 &amp; 3 &amp; 3 \\
+      3 &amp; 3 &amp; 3 \\
+      3 &amp; 3 &amp; 3 \\
+    \end{array}
+  \right]
+  =
+  \frac{1}{3}
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+      1 &amp; 1 &amp; 1 \\
+    \end{array}
+  \right]
+  = P.\]</span></p>
+</div></details></li>
+<li><p>Matlab question:</p>
+<p>Taking the same matrix from the previous assignment: <span class="math display">\[A 
+  = 
+  \left[
+    \begin{array}{ccc}
+      1  &amp;   2  &amp;   3 \\
+      2  &amp;   3  &amp;   4 \\
+      3  &amp;   4  &amp;   5 \\
+      4  &amp;   5  &amp;   6 \\
+    \end{array}
+  \right]\]</span> use Matlab’s rref command to find the following matrices along with a basis for the row space of each:</p>
+<ol>
+<li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>,</p></li>
+<li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A} \mathbf{A}^{\textrm{T}}}\)</span>,</p></li>
+<li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A}^{\textrm{T}} \mathbf{A}}\)</span>.</p></li>
+</ol>
+<p>Optional: Note any connections between these bases. Can you explain them?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We find the reduced row echelon forms using Le Matlab and then simply read the non-zero rows of the reduced row echelon forms to obtain row space bases:</p>
+<ol>
+<li><p><span class="math display">\[\mathbf{R}_{\mathbf{A}}
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; -1 \\
+        0 &amp; 1 &amp; 2 \\
+        0 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 0 \\
+      \end{array}
+    \right]
+    \ \mbox{and} \
+    \left\{
+      \left[
+        \begin{array}{c}
+          1 \\ 
+          0 \\ 
+          -1 \\
+        \end{array}
+      \right],
+      \left[
+        \begin{array}{c}
+          0 \\ 
+          1 \\ 
+          2 \\
+        \end{array}
+      \right]
+    \right\}\]</span></p></li>
+<li><p><span class="math display">\[\mathbf{R}_{\mathbf{A} \mathbf{A}^{\textrm{T}}}
+    =
+    \left[
+      \begin{array}{cccc}
+        1 &amp; 0 &amp; -1 &amp; 2 \\
+        0 &amp; 1 &amp; 2 &amp; 3 \\
+        0 &amp; 0 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 0 &amp; 0 \\
+      \end{array}
+    \right]
+    \ \mbox{and} \
+    \left\{
+      \left[
+        \begin{array}{c}
+          1 \\ 
+          0 \\ 
+          -1 \\
+          -2 \\
+        \end{array}
+      \right],
+      \left[
+        \begin{array}{c}
+          0 \\ 
+          1 \\ 
+          2 \\
+          3 \\
+        \end{array}
+      \right]
+    \right\}\]</span></p></li>
+<li><p><span class="math display">\[\mathbf{R}_{\mathbf{A}^{\textrm{T}} \mathbf{A}}
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; -1 \\
+        0 &amp; 1 &amp; 2 \\
+        0 &amp; 0 &amp; 0 \\
+      \end{array}
+    \right]
+    \ \mbox{and} \
+    \left\{
+      \left[
+        \begin{array}{c}
+          1 \\ 
+          0 \\ 
+          -1 \\
+        \end{array}
+      \right],
+      \left[
+        \begin{array}{c}
+          0 \\ 
+          1 \\ 
+          2 \\
+        \end{array}
+      \right]
+    \right\}\]</span></p></li>
+</ol>
+<p>Optional: We see <span class="math inline">\(\mathbf{R}_{\mathbf{A}} = \mathbf{R}_{\mathbf{A}^{\textrm{T}} \mathbf{A}}\)</span>. In fact, the row spaces of these two matrices will always be the same. Note that the number of zero rows in these matrices will differ if <span class="math inline">\(m \ne n\)</span>.</p>
+<p>What’s going on? A first piece of intuition is that the <span class="math inline">\(\mathbf{A}^{\textrm{T}}\)</span> in <span class="math inline">\(\mathbf{A}^{\textrm{T}} \mathbf{A}\)</span> acts to combine the rows of <span class="math inline">\(\mathbf{A}\)</span> to form new linear combinations. We’re not changing the subspace spanned by the rows of <span class="math inline">\(\mathbf{A}\)</span>. So when we perform row reduction, we’ll end up with the same row reduced form and consequently the same row space. Note that this does not mean the bases that appear will be the same.</p>
+<p>Some extra thinking is required here. By using the way of the elimination matrix, you will find a beautiful path.</p>
+<p>Now, we’ll also find the same nullspace for <span class="math inline">\(\mathbf{A}^{\textrm{T}}\)</span> and <span class="math inline">\(\mathbf{A}^{\textrm{T}} \mathbf{A}\)</span>, since nullspace and row space are orthogonal complements within <span class="math inline">\(R^{n}\)</span>. Please see the video <a href="https://www.youtube.com/watch?v=0jNVYFmNqSc">here</a> for a full explanation (7:03).</p>
+</div></details></li>
+<li><p>Matlab question:</p>
+<p>Taking the transpose of the matrix in the preceding question <span class="math display">\[A^{\rm T}
+  = 
+  \left[
+    \begin{array}{cccc}
+      1  &amp;   2  &amp;   3  &amp;  4 \\
+      2  &amp;   3  &amp;   4  &amp;  5 \\
+      3  &amp;   4  &amp;   5  &amp;  6 \\
+    \end{array}
+  \right]\]</span> use Matlab’s rref command to find a basis for the row space of <span class="math inline">\(\mathbf{A}^{\textrm{T}}\)</span> by first finding the reduced row echelon form <span class="math inline">\(\mathbf{R}_{\mathbf{A}^{\textrm{T}}}\)</span>.</p>
+<p>In terms of <span class="math inline">\(\mathbf{A}\)</span>’s four fundamental subspaces, note which one this basis is for, and show its dimensions make sense with your knowledge of <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, and <span class="math inline">\(r\)</span>.</p>
+<p>Optional: do you see any connection to the reduced row echelon forms in the preceding question?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We have <span class="math inline">\(m=4\)</span> and <span class="math inline">\(n=3\)</span>, and the reduced row echelon form of <span class="math inline">\(\mathbf{A}\)</span> gives us <span class="math inline">\(r=2\)</span> (two pivot columns, or equivalently, two non-zero rows).</p>
+<p><span class="math display">\[\mathbf{R}_{\mathbf{A}^{\textrm{T}}}
+    =
+    \left[
+      \begin{array}{cccc}
+        1 &amp; 0 &amp; -1 &amp; 2 \\
+        0 &amp; 1 &amp; 2 &amp; 3 \\
+        0 &amp; 0 &amp; 0 &amp; 0 \\
+      \end{array}
+    \right]
+    \ \mbox{and} \
+    \left\{
+      \left[
+        \begin{array}{c}
+          1 \\ 
+          0 \\ 
+          -1 \\
+          -2 \\
+        \end{array}
+      \right],
+      \left[
+        \begin{array}{c}
+          0 \\ 
+          1 \\ 
+          2 \\
+          3 \\
+        \end{array}
+      \right]
+    \right\}\]</span></p>
+<ul>
+<li><p>We’re talking about <span class="math inline">\(\mathbf{A}\)</span>’s column space <span class="math inline">\(C(\mathbf{A})\)</span>.</p></li>
+<li><p>Two basis vectors means the dimension is 2.</p></li>
+<li><p>Dimension of <span class="math inline">\(C(\mathbf{A}) = r = 2\)</span>.</p></li>
+</ul>
+<p>Optional: Same basic story as for <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{A}^{\textrm{T}} \mathbf{A}\)</span>.</p>
+</div></details></li>
+<li><p>(Bonus, 1 point)</p>
+<p>What’s the main ingredient in vegemite?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Yeast extract, leftover from beer brewing. It’s good...</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../05/">&larr; Level 5</a><a href="../07/">Level 7 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
+Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+Found a mistake in an episode? Please let Peter know.</footer>
+</body></html>
