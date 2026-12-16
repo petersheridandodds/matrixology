@@ -75,6 +75,7 @@ footer{max-width:1100px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;f
 .bp-l[data-k^=d]{font-size:clamp(.6rem,1.5vw,.9rem);color:var(--soft)}
 .s1,.s2,.s3,.s4,.s5{opacity:0;transition:opacity .5s}
 #bigpicture[data-step="1"] .s1,#bigpicture[data-step="2"] :is(.s1,.s2),#bigpicture[data-step="3"] :is(.s1,.s2,.s3),#bigpicture[data-step="4"] :is(.s1,.s2,.s3,.s4),#bigpicture[data-step="5"] .s5{opacity:1}#bigpicture[data-step="5"] :is(.s1,.s2,.s3,.s4){opacity:.22}
+#bigpicture[data-step="6"] :is(.s1,.s2,.s3,.s4,.s5){opacity:1}
 #bigpicture[data-step="0"] .drag{pointer-events:none}
 .bp-steps{list-style:none;padding:0;margin:.8rem 0 0;counter-reset:s}
 .bp-steps li{display:none;counter-increment:s;font-size:1.05rem;min-height:3.4em}

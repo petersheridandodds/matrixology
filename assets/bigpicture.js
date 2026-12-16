@@ -83,8 +83,8 @@
     // static labels
     put('Rn', {x: 60, y: 40}); put('Rm', {x: 940, y: 40});
     put('lrow', {x: D.row.cx, y: D.row.cy - 70}); put('lcol', {x: D.col.cx, y: D.col.cy - 75});
-    put('lnul', {x: D.nul.cx + 135, y: D.nul.cy + 25}); put('llnul', {x: D.lnul.cx + 10, y: D.lnul.cy + 40});
-    put('drow', {x: 40, y: 330}); put('dnul', {x: 70, y: 540}); put('dcol', {x: 965, y: 300}); put('dlnul', {x: 950, y: 530});
+    put('lnul', {x: 75, y: 490}); put('llnul', {x: W - 75, y: 490});   // mirrored
+    put('drow', {x: 40, y: 330}); put('dnul', {x: 75, y: 545}); put('dcol', {x: 965, y: 300}); put('dlnul', {x: W - 75, y: 545});
     put('O1', {x: On.x - 52, y: On.y - 6}); put('O2', {x: Om.x + 44, y: Om.y});
     put('v1', {x: On.x - 74, y: On.y - 70}); put('vr', {x: On.x + 76, y: On.y - 68});
     put('vr1', {x: On.x - 86, y: On.y + 66}); put('vn', {x: On.x + 74, y: On.y + 66});
