@@ -35,8 +35,8 @@
     };
     const poly = d => `${d.cx},${d.cy - d.r} ${d.cx + d.r},${d.cy} ${d.cx},${d.cy + d.r} ${d.cx - d.r},${d.cy}`;
     const defs = el('defs', {});
-    for (const [id, col] of [['ah', '#1d1d1f'], ['ahr', '#c0262d']]) {
-      const m = el('marker', {id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 9, markerHeight: 9, orient: 'auto-start-reverse'}, defs);
+    for (const [id, col, sz] of [['ah', '#1d1d1f', 9], ['ahr', '#c0262d', 9], ['ahs', '#c0262d', 4]]) {
+      const m = el('marker', {id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: sz, markerHeight: sz, orient: 'auto-start-reverse'}, defs);
       el('path', {d: 'M0,1 L10,5 L0,9 z', fill: col}, m);
     }
     el('polygon', {points: poly(D.row), class: 'bp-row'});
@@ -51,6 +51,9 @@
       ar: line('bp-arrow s1'), an: line('bp-arrow s2'), astar: line('bp-arrow red s3'),
       dr: line('bp-dash s3'), dn: line('bp-dash s3'), dp: line('bp-dash s4'), de: line('bp-dash s4'),
     };
+    // SVD bases (step 6): unit vectors along the diamond edges at each origin, as in bigpicture5
+    const svdArrow = (o, dx, dy) => { const a = el('line', {class: 'bp-svd s5', x1: o.x, y1: o.y, x2: o.x + dx * 62, y2: o.y + dy * 62}); return a; };
+    for (const o of [On, Om]) for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) svdArrow(o, dx, dy);
     const dot = cls => el('circle', {r: 9, class: cls});
     const P = {xr: dot('bp-dot drag s1'), xn: dot('bp-dot drag s2'), xs: dot('bp-dot s3'),
                p: dot('bp-dot s1'), b: dot('bp-dot s4'), e: dot('bp-dot drag s4'), zm: dot('bp-dot small s2')};
@@ -83,6 +86,11 @@
     put('lnul', {x: D.nul.cx + 135, y: D.nul.cy + 25}); put('llnul', {x: D.lnul.cx + 10, y: D.lnul.cy + 40});
     put('drow', {x: 40, y: 330}); put('dnul', {x: 70, y: 540}); put('dcol', {x: 965, y: 300}); put('dlnul', {x: 950, y: 530});
     put('O1', {x: On.x - 52, y: On.y - 6}); put('O2', {x: Om.x + 44, y: Om.y});
+    put('v1', {x: On.x - 74, y: On.y - 70}); put('vr', {x: On.x + 76, y: On.y - 68});
+    put('vr1', {x: On.x - 86, y: On.y + 66}); put('vn', {x: On.x + 74, y: On.y + 66});
+    put('u1', {x: Om.x - 72, y: Om.y - 70}); put('ur', {x: Om.x + 72, y: Om.y - 70});
+    put('ur1', {x: Om.x - 84, y: Om.y + 64}); put('um', {x: Om.x + 76, y: Om.y + 64});
+    put('svd', {x: 500, y: 34});
 
     const steps = [...fig.querySelectorAll('.bp-steps li')];
     steps.forEach((s, i) => s.dataset.n = `${i + 1} / ${steps.length}`);

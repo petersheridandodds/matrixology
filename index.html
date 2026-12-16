@@ -17,19 +17,20 @@
 and challenge levels to test yourself. All free.</p>
 <p><a class="button" href="episodes/01a/index.html">Start with episode 1a</a>
 <a class="button ghost" href="episodes/index.html">All episodes</a></p></div>
-<img class="logo" src="assets/i-heart-axb.png" alt="Hand-drawn badge: I heart Ax = b">
+<img class="logo" src="assets/i-heart-matrices.png" alt="Hand-drawn: I heart [ ], with an empty matrix">
 </section>
 <section class="bigpicture-wrap"><h2>The Big Picture</h2>
 <p>Everything in Matrixology builds to this one picture of $\mathbf{A}\vec{x}=\vec{b}$: four fundamental subspaces, two in each world,
 meeting at right angles. Step through it, or drag the black dots.</p>
 <figure id="bigpicture" data-step="0">
-<div class="bp-stage"><svg viewBox="0 0 1000 560" role="img" aria-label="The four fundamental subspaces: row space and nullspace in R^n, column space and left nullspace in R^m, with A mapping x_r to p and x_n to zero"></svg><span class="bp-l s0" data-k="Rn">$\mathbf{R}^n$</span><span class="bp-l s0" data-k="Rm">$\mathbf{R}^m$</span><span class="bp-l s0" data-k="lrow">Row space</span><span class="bp-l s0" data-k="lcol">Column space</span><span class="bp-l s0" data-k="lnul">Nullspace</span><span class="bp-l s0" data-k="llnul">Left<br>nullspace</span><span class="bp-l s0" data-k="drow">$d=r$</span><span class="bp-l s0" data-k="dnul">$d=n-r$</span><span class="bp-l s0" data-k="dcol">$d=r$</span><span class="bp-l s0" data-k="dlnul">$d=m-r$</span><span class="bp-l s0" data-k="O1">$\vec{0}$</span><span class="bp-l s0" data-k="O2">$\vec{0}$</span><span class="bp-l s1" data-k="xr">$\vec{x}_r$</span><span class="bp-l s2" data-k="xn">$\vec{x}_n$</span><span class="bp-l s3" data-k="xs">$\vec{x}_* = \vec{x}_r + \vec{x}_n$</span><span class="bp-l s1" data-k="p">$\vec{p}$</span><span class="bp-l s4" data-k="b">$\vec{b}$</span><span class="bp-l s4" data-k="e">$\vec{e}$</span><span class="bp-l s1" data-k="axr">$\mathbf{A}\vec{x}_r = \vec{p}$</span><span class="bp-l s2" data-k="axn">$\mathbf{A}\vec{x}_n = \vec{0}$</span><span class="bp-l s3 red" data-k="axs">$\mathbf{A}\vec{x}_* = \vec{p}$</span></div>
+<div class="bp-stage"><svg viewBox="0 0 1000 560" role="img" aria-label="The four fundamental subspaces: row space and nullspace in R^n, column space and left nullspace in R^m, with A mapping x_r to p and x_n to zero"></svg><span class="bp-l s0" data-k="Rn">$\mathbf{R}^n$</span><span class="bp-l s0" data-k="Rm">$\mathbf{R}^m$</span><span class="bp-l s0" data-k="lrow">Row space</span><span class="bp-l s0" data-k="lcol">Column space</span><span class="bp-l s0" data-k="lnul">Nullspace</span><span class="bp-l s0" data-k="llnul">Left<br>nullspace</span><span class="bp-l s0" data-k="drow">$d=r$</span><span class="bp-l s0" data-k="dnul">$d=n-r$</span><span class="bp-l s0" data-k="dcol">$d=r$</span><span class="bp-l s0" data-k="dlnul">$d=m-r$</span><span class="bp-l s0" data-k="O1">$\vec{0}$</span><span class="bp-l s0" data-k="O2">$\vec{0}$</span><span class="bp-l s1" data-k="xr">$\vec{x}_r$</span><span class="bp-l s2" data-k="xn">$\vec{x}_n$</span><span class="bp-l s3" data-k="xs">$\vec{x}_* = \vec{x}_r + \vec{x}_n$</span><span class="bp-l s1" data-k="p">$\vec{p}$</span><span class="bp-l s4" data-k="b">$\vec{b}$</span><span class="bp-l s4" data-k="e">$\vec{e}$</span><span class="bp-l s1" data-k="axr">$\mathbf{A}\vec{x}_r = \vec{p}$</span><span class="bp-l s2" data-k="axn">$\mathbf{A}\vec{x}_n = \vec{0}$</span><span class="bp-l s3 red" data-k="axs">$\mathbf{A}\vec{x}_* = \vec{p}$</span><span class="bp-l s5 red" data-k="v1">$\hat{v}_1$</span><span class="bp-l s5 red" data-k="vr">$\hat{v}_r$</span><span class="bp-l s5 red" data-k="vr1">$\hat{v}_{r+1}$</span><span class="bp-l s5 red" data-k="vn">$\hat{v}_n$</span><span class="bp-l s5 red" data-k="u1">$\hat{u}_1$</span><span class="bp-l s5 red" data-k="ur">$\hat{u}_r$</span><span class="bp-l s5 red" data-k="ur1">$\hat{u}_{r+1}$</span><span class="bp-l s5 red" data-k="um">$\hat{u}_m$</span><span class="bp-l s5 red boxed" data-k="svd">$\mathbf{A}\hat{v}_i = \sigma_i \hat{u}_i$</span></div>
 <ol class="bp-steps">
 <li>$\mathbf{A}$ takes vectors in $\mathbf{R}^n$ to $\mathbf{R}^m$. Each world splits into two perpendicular subspaces: the row space and nullspace on the left, the column space and left nullspace on the right.</li>
 <li>$\mathbf{A}$ sends each row-space vector $\vec{x}_r$ to exactly one $\vec{p}$ in the column space, and back again: the row space and column space are twins of dimension $r$. Drag $\vec{x}_r$.</li>
 <li>$\mathbf{A}$ crushes every nullspace vector $\vec{x}_n$ down to $\vec{0}$. Drag $\vec{x}_n$.</li>
 <li>So $\vec{x}_* = \vec{x}_r + \vec{x}_n$ lands on the same $\vec{p}$. Every solution of $\mathbf{A}\vec{x}=\vec{p}$ is one row-space piece plus any nullspace piece.</li>
 <li>If $\vec{b}$ is outside the column space, $\mathbf{A}\vec{x}=\vec{b}$ has no solution. Split $\vec{b} = \vec{p} + \vec{e}$ with $\vec{e}$ in the left nullspace, and solve $\mathbf{A}\vec{x}_* = \vec{p}$ instead: least squares. Drag $\vec{e}$.</li>
+<li>The singular value decomposition picks perfect bases for all four subspaces: orthonormal $\hat{v}_1,\dots,\hat{v}_r$ for the row space and $\hat{u}_1,\dots,\hat{u}_r$ for the column space, matched up by $\mathbf{A}\hat{v}_i = \sigma_i\hat{u}_i$. The rest, $\hat{v}_{r+1},\dots,\hat{v}_n$ and $\hat{u}_{r+1},\dots,\hat{u}_m$, span the two nullspaces.</li>
 </ol>
 <div class="bp-controls"><button class="bp-prev" type="button">Back</button><button class="bp-play" type="button">Play</button><button class="bp-next" type="button">Next</button></div>
 </figure></section>
@@ -40,7 +41,7 @@ meeting at right angles. Step through it, or drag the black dots.</p>
 <div class="wk c1"><b>Weeks 1&ndash;4</b>Levels 1&ndash;3, then challenge level 1</div>
 <div class="wk c2"><b>Weeks 5&ndash;8</b>Levels 4&ndash;6, then challenge level 2</div>
 <div class="wk c3"><b>Weeks 9&ndash;12</b>Levels 7&ndash;9, then challenge level 3</div>
-<div class="wk c4"><b>Weeks 13&ndash;14</b>The singular value decomposition, and level 10</div>
+<div class="wk c4"><b>Weeks 13&ndash;14</b>The singular value decomposition, and level 10<img class="svd" src="assets/show-me-the-svd.png" alt="Speech bubble: Show me the SVD!!"></div>
 <div class="wk c5"><b>Week 15</b>The final boss level</div>
 </div>
 <ol>
@@ -49,6 +50,7 @@ meeting at right angles. Step through it, or drag the black dots.</p>
 <li><b>Take on</b> a <a href="challenge-levels/index.html">challenge level</a> every fourth week. Try the practice one first.</li>
 <li><b>Read along</b> in Gilbert Strang&rsquo;s <i>Introduction to Linear Algebra</i> (3rd, 4th or 5th edition) if you like. The textbook is entirely optional.</li></ol>
 <p>Students around the world have worked through Matrixology on their own. Found a mistake? Please let Peter know.</p></section>
+<section class="sketchbook"><h2>From the Matrixology sketchbook</h2><div class="gallery"><figure><img loading="lazy" src="assets/i-heart-axb-sketch.png" alt="Hand-drawn sketch: I heart Ax = b"></figure><figure><img loading="lazy" src="assets/i-heart-left-nullspace.png" alt="Hand-drawn sketch: I heart N(A transpose)"></figure><figure><img loading="lazy" src="assets/embrace-the-darkness.png" alt="Hand-drawn sketch: N(A transpose): embrace the darkness"></figure><figure><img loading="lazy" src="assets/know-the-unknowns.png" alt="Hand-drawn sketch: N(A transpose): know the unknowns"></figure><figure><img loading="lazy" src="assets/fibonacci-pow.png" alt="Hand-drawn sketch: The Fibonacci matrix, pow"></figure><figure><img loading="lazy" src="assets/tiny-left-nullspaces.png" alt="Hand-drawn sketch: T-shirt: I heart tiny left nullspaces"></figure></div></section>
 </main>
 <footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Peter Sheridan Dodds</a>, University of Vermont.
 Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.

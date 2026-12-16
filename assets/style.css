@@ -73,9 +73,9 @@ footer{max-width:1100px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;f
 .bp-l.red{color:var(--red)}
 .bp-l[data-k=lrow],.bp-l[data-k=lcol],.bp-l[data-k=lnul],.bp-l[data-k=llnul]{font:600 clamp(.7rem,1.8vw,1.05rem)/1.1 system-ui,sans-serif}
 .bp-l[data-k^=d]{font-size:clamp(.6rem,1.5vw,.9rem);color:var(--soft)}
-.s1,.s2,.s3,.s4{opacity:0;transition:opacity .5s}
-#bigpicture[data-step="1"] .s1,#bigpicture[data-step="2"] :is(.s1,.s2),#bigpicture[data-step="3"] :is(.s1,.s2,.s3),#bigpicture[data-step="4"] :is(.s1,.s2,.s3,.s4){opacity:1}
-#bigpicture:not([data-step="1"]):not([data-step="2"]):not([data-step="3"]):not([data-step="4"]) .drag{pointer-events:none}
+.s1,.s2,.s3,.s4,.s5{opacity:0;transition:opacity .5s}
+#bigpicture[data-step="1"] .s1,#bigpicture[data-step="2"] :is(.s1,.s2),#bigpicture[data-step="3"] :is(.s1,.s2,.s3),#bigpicture[data-step="4"] :is(.s1,.s2,.s3,.s4),#bigpicture[data-step="5"] .s5{opacity:1}#bigpicture[data-step="5"] :is(.s1,.s2,.s3,.s4){opacity:.22}
+#bigpicture[data-step="0"] .drag{pointer-events:none}
 .bp-steps{list-style:none;padding:0;margin:.8rem 0 0;counter-reset:s}
 .bp-steps li{display:none;counter-increment:s;font-size:1.05rem;min-height:3.4em}
 .bp-steps li.on{display:block}
@@ -91,3 +91,12 @@ footer{max-width:1100px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;f
 .c1{background:#1f3fa8}.c2{background:#2e5cc9}.c3{background:#4a78d8}.c4{background:#7a5bb0}.c5{background:var(--red)}
 @media (max-width:760px){.weeks{grid-template-columns:1fr}}
 .story{font-size:1.35rem;line-height:1.45;margin:.6rem 0 1rem}
+.hero .logo{max-width:320px}
+.wk .svd{display:block;width:100%;max-width:120px;margin-top:.4rem;background:#fff;border-radius:50%;padding:4px}
+.sketchbook .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.2rem;align-items:center}
+.sketchbook figure{margin:0}
+.sketchbook img{width:100%;height:auto;mix-blend-mode:multiply;transition:transform .2s}
+.sketchbook img:hover{transform:rotate(-3deg) scale(1.04)}
+@media (prefers-reduced-motion:reduce){.sketchbook img{transition:none}}
+.bp-svd{stroke:var(--red);stroke-width:4.5;marker-end:url(#ahs)}
+.bp-l.boxed{border:1.5px solid var(--ink);padding:.1em .4em;background:#fff;color:var(--ink)}
