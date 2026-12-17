@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to Matrixology</title>
+<meta name="claude:search" content="A scrolling story that opens Matrixology, a free linear algebra course. Why linear algebra matters, matrices as gadgets that stretch, turn and flip, photos as matrices, the three key problems, and three ways of seeing Ax = b: the row, column and matrix pictures.">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+:root{--paper:#fbf8ee;--grid:#ece6d2;--ink:#1d1d1f;--soft:#5b5852;--red:#c0262d;--blue:#1f3fa8;--card:#fffdf6;--teal:#14837b;--gold:#b8860b}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:18px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;overflow-x:clip}
+.intro{max-width:1100px;margin:0 auto;padding:12vh clamp(1rem,4vw,3rem) 4vh}
+.intro h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:0 0 .6rem}
+.intro p{font-size:1.2rem;max-width:34em;color:var(--soft)}
+.kicker{font:600 .9rem system-ui,sans-serif;color:var(--red)}
+.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3rem;max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem)}
+.steps{padding:10vh 0 40vh}
+.step{min-height:85vh;display:flex;align-items:center}
+.step.long{min-height:150vh}
+.step>div{background:var(--card);border:1px solid #e2dac4;border-radius:12px;padding:1.2rem 1.4rem;box-shadow:0 2px 10px #0000000d;opacity:.35;transition:opacity .4s}
+.step.on>div{opacity:1}
+.step h2{font-size:1.45rem;line-height:1.2;margin:0 0 .5rem;border:0;padding:0}
+.step p{margin:.5rem 0}
+.step ul{margin:.4rem 0;padding-left:1.3rem}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+.fig{position:sticky;top:8vh;height:84vh;display:flex;align-items:center;justify-content:center}
+.fig .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .5s;pointer-events:none}
+.fig .panel.on{opacity:1;pointer-events:auto}
+.fig svg{width:100%;max-height:100%;height:auto}
+.fig img.sketch{max-width:100%;max-height:72vh;mix-blend-mode:multiply}
+.fig canvas{max-width:100%;max-height:70vh;width:auto;height:auto;image-rendering:pixelated;border-radius:6px;box-shadow:0 2px 14px #0002;background:#ddd}
+.cap{font:600 1rem system-ui,sans-serif;color:var(--soft);margin-top:.8rem;text-align:center;min-height:1.5em}
+.cap b{color:var(--red);font-size:1.3rem}
+.eqs{font-size:1.35rem;width:100%;max-width:560px}
+.eqs .eq{margin:1.2rem 0;padding:.6rem 1rem;border-radius:10px;border:1px solid #e2dac4;background:var(--card);transition:opacity .4s,transform .4s}
+.eqs .eq.dim{opacity:.25}
+.eqs .eq small{display:block;font:600 .85rem system-ui,sans-serif;color:var(--soft)}
+.end{max-width:900px;margin:0 auto;padding:6vh clamp(1rem,4vw,3rem) 12vh}
+.end a.btn{display:inline-block;font:700 1.05rem system-ui,sans-serif;background:var(--red);color:#fff;text-decoration:none;padding:.8rem 1.3rem;border-radius:8px;margin:0 .6rem .6rem 0}
+.end a.btn.ghost{background:none;color:var(--red);border:2px solid var(--red)}
+.end a.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+a{color:var(--blue)}
+@media(max-width:860px){
+ .scrolly{display:flex;flex-direction:column}
+ .fig{order:-1;position:sticky;top:0;height:52vh;background:var(--paper);z-index:2;border-bottom:1px solid var(--grid)}
+ .fig canvas{max-height:40vh}
+ .fig img.sketch{max-height:44vh}
+ .eqs{font-size:1rem}
+ .steps{padding-top:2vh}
+ .step{min-height:70vh}
+}
+@media(prefers-reduced-motion:reduce){.step>div,.fig .panel{transition:none}}
+</style>
+</head>
+<body><link rel="stylesheet" href="../../assets/style.css?v=1797480189"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a><a href="../../stories/" class=on>Stories of the Matrix</a><a href="../../things/">Things</a></nav></header>
+<div class="intro">
+  <p class="kicker">Matrixology · Episode 1 as a story</p>
+  <h1>Welcome to Matrixology</h1>
+  <p>Matrixology is a story. It's the Hero's Journey of \(\mathbf{A}\vec{x}=\vec{b}\). Here's how it begins. Scroll on.</p>
+</div>
+
+<div class="scrolly">
+  <div class="steps">
+    <section class="step" data-panel="heart"><div>
+      <h2>Welcome</h2>
+      <p>Matrixology is linear algebra, the mathematics of matrices: boxes of numbers.</p>
+      <p>It's based on Prof. Gil Strang's wonderful course at MIT. Strang, Exalted Friend of the Matrix, has taught it there since 1962.</p>
+      <p>By the end, you will love matrices too.</p>
+    </div></section>
+
+    <section class="step" data-panel="bits"><div>
+      <h2>Why are we doing this?</h2>
+      <p>Big deal: Linear algebra is the mathematics of <b>discrete</b> things. And so many things are discrete:</p>
+      <ul><li>Information: 0's and 1's, letters, words.</li><li>People.</li><li>Networks: The Web, friendships, food webs.</li><li>Sounds: Musical notes.</li></ul>
+      <p>Even when the real world is continuous, we almost always chop it up into 0's and 1's to work with it.</p>
+    </div></section>
+
+    <section class="step" data-panel="truth"><div>
+      <h2>The red pill</h2>
+      <p>Linear algebra is used everywhere: Engineering, computer science, physics, biology, ecology, economics, and the science of the Sociotechnocene. Google's PageRank is a giant linear algebra problem.</p>
+      <p>Some truth: Linear algebra is <b>as important</b> as calculus.</p>
+      <p>Calculus is the blue pill. You are now choosing the red pill.</p>
+    </div></section>
+
+    <section class="step" data-panel="serpent"><div>
+      <h2>The truth</h2>
+      <p>Calculus is the Serpent's Mathematics.</p>
+      <p>(Calculus is lovely really. But matrices are better.)</p>
+    </div></section>
+
+    <section class="step long" data-panel="gadget" data-scrub="1"><div>
+      <h2>Matrices are gadgets</h2>
+      <p>A matrix \(\mathbf{A}\) turns a vector \(\vec{x}\) into a new vector:</p>
+      \[\vec{x}^{\prime} = \mathbf{A}\,\vec{x}.\]
+      <p>Keep scrolling and watch one little house go through some matrices. Matrices can:</p>
+      <ul><li>Grow vectors,</li><li>Shrink vectors,</li><li>Rotate vectors,</li><li>Flip vectors,</li><li>Do all of these in different directions at once.</li></ul>
+      <p>The matrix for each move is shown under the picture.</p>
+    </div></section>
+
+    <section class="step long" data-panel="photo" data-scrub="1"><div>
+      <h2>Photographs are matrices</h2>
+      <p>A digital photo is a grid of numbers, one per pixel. Scroll and zoom in on this sea turtle until the numbers show.</p>
+      <p>Colour photos are usually three matrices, one each for red, green, and blue. This one is shown in grey: One matrix.</p>
+    </div></section>
+
+    <section class="step long" data-panel="einstein" data-scrub="1"><div>
+      <h2>A sneak preview</h2>
+      <p>By the end of Matrixology, you'll be able to write any matrix as a sum of simple layers:</p>
+      \[\mathbf{A} = \sum_{i=1}^{r} \sigma_i \hat{u}_i \hat{v}_i^{\rm T}.\]
+      <p>Here's Einstein, an 80 by 60 matrix, rebuilt one layer at a time as you scroll. This is the singular value decomposition, the grand finale of our story.</p>
+    </div></section>
+
+    <section class="step" data-panel="eqs" data-eq="0"><div>
+      <h2>Three key problems</h2>
+      <p>Linear algebra has three key problems.</p>
+      <p>The first, and our hero: Given a matrix \(\mathbf{A}\) and a vector \(\vec{b}\), find \(\vec{x}\) so that \(\mathbf{A}\vec{x}=\vec{b}\).</p>
+    </div></section>
+
+    <section class="step" data-panel="eqs" data-eq="1"><div>
+      <h2>Eigenthings</h2>
+      <p>The second: Given \(\mathbf{A}\), find the special vectors \(\vec{v}\) that \(\mathbf{A}\) only stretches, by a factor \(\lambda\).</p>
+      <p>Somehow, these eigenthings connect the Fibonacci numbers, the golden ratio, spirals, sunflowers, and pine cones.</p>
+    </div></section>
+
+    <section class="step" data-panel="eqs" data-eq="2"><div>
+      <h2>Things that change</h2>
+      <p>The third: Systems of linked differential equations, where \(\mathbf{A}\) says how everything pushes on everything else.</p>
+      <p>Our focus will be mostly on the first, partly on the second.</p>
+    </div></section>
+
+    <section class="step long" data-panel="notes" data-scrub="1"><div>
+      <h2>Our new BFF: \(\mathbf{A}\vec{x}=\vec{b}\)</h2>
+      <p>Broadly speaking:</p>
+      <ul><li>\(\vec{b}\) is reality: music, a structure, a picture.</li>
+      <li>\(\mathbf{A}\) holds building blocks: notes, shapes.</li>
+      <li>\(\vec{x}\) is the recipe: How much of each building block we need to make \(\vec{b}\), as best we can.</li></ul>
+      <p>Scroll to turn up each of three notes. When the recipe is right, the sum matches the sound we're after.</p>
+    </div></section>
+
+    <section class="step" data-panel="row"><div>
+      <h2>Three ways of seeing: The row picture</h2>
+      <p>Take two equations with two unknowns:</p>
+      \[\begin{aligned} -x_1 + x_2 &= 1 \\ 2x_1 + x_2 &= 4 \end{aligned}\]
+      <p>Each equation is a line. Solving means finding where both are true: where the lines cross. Geometry and algebra, one and the same.</p>
+      <p>Lines can cross once (one solution), be parallel (none), or be the same line (infinitely many).</p>
+    </div></section>
+
+    <section class="step long" data-panel="col" data-scrub="1"><div>
+      <h2>The column picture</h2>
+      <p>Now read the same equations down the columns:</p>
+      \[x_1 \begin{bmatrix} -1 \\ 2 \end{bmatrix} + x_2 \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 4 \end{bmatrix}.\]
+      <p>The columns are building blocks. The question becomes: How much of each column do we need to reach \(\vec{b}\)?</p>
+      <p>We love the column picture. It's intuitive, and it works in any number of dimensions.</p>
+    </div></section>
+
+    <section class="step long" data-panel="mat" data-scrub="1"><div>
+      <h2>The matrix picture</h2>
+      <p>And now as one object:</p>
+      \[\begin{bmatrix} -1 & 1 \\ 2 & 1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 1 \\ 4 \end{bmatrix}.\]
+      <p>\(\mathbf{A}\) is an operator: It transforms the whole plane, and it sends our \(\vec{x}\) to \(\vec{b}\). Scroll to watch it happen.</p>
+    </div></section>
+
+    <section class="step" data-panel="bp"><div>
+      <h2>The quest</h2>
+      <p>The major course objective: To deeply understand \(\mathbf{A}\vec{x}=\vec{b}\), the Fundamental Theorem of Linear Algebra, and this picture.</p>
+      <p>What is going on here? We have 25 episodes to find out.</p>
+    </div></section>
+
+    <section class="step" data-panel="tshirt"><div>
+      <h2>A warning</h2>
+      <p>You will soon be able to pay linear algebra compliments.</p>
+      <p>"Wow, you have such a tiny (or huge) left nullspace!"</p>
+    </div></section>
+  </div>
+
+  <div class="fig" aria-live="polite">
+    <div class="panel" id="p-heart"><img class="sketch" src="img/heart.png" alt="Hand-drawn: I heart [ ], with an empty matrix"></div>
+    <div class="panel" id="p-bits"><svg id="bits" viewBox="0 0 600 440" role="img" aria-label="A grid of zeros and ones"></svg><div class="cap" id="bcap">Everything, written in 0's and 1's</div></div>
+    <div class="panel" id="p-truth"><img class="sketch" src="img/truth.png" alt="Hand-drawn: continuous phenomena are tackled with calculus, discrete phenomena with Matrixology"></div>
+    <div class="panel" id="p-serpent"><img class="sketch" src="img/serpent.png" alt="Hand-drawn: an integral sign slowly turning into a serpent"></div>
+    <div class="panel" id="p-gadget"><svg id="gadget" viewBox="-5 -5 10 10" role="img" aria-label="A house shape transformed by matrices"></svg><div class="cap" id="gcap"></div></div>
+    <div class="panel" id="p-photo"><canvas id="photo" width="480" height="360"></canvas><div class="cap" id="phcap"></div></div>
+    <div class="panel" id="p-einstein"><canvas id="ein"></canvas><div class="cap" id="ecap"></div></div>
+    <div class="panel" id="p-eqs"><div class="eqs">
+      <div class="eq" id="eq0"><small>1. The heart of it all</small>\[\mathbf{A}\vec{x} = \vec{b}\]</div>
+      <div class="eq" id="eq1"><small>2. The eigenvalue problem</small>\[\mathbf{A}\vec{v} = \lambda\vec{v}\]</div>
+      <div class="eq" id="eq2"><small>3. Coupled linear differential equations</small>\[\frac{\mathrm{d}}{\mathrm{d}t}\vec{y}(t) = \mathbf{A}\,\vec{y}(t)\]</div>
+    </div></div>
+    <div class="panel" id="p-notes"><svg id="notes" viewBox="0 0 600 520" role="img" aria-label="Three waves added to match a target sound"></svg><div class="cap" id="ncap"></div></div>
+    <div class="panel" id="p-row"><svg id="row" viewBox="-1.6 -5.4 6.6 6.6" role="img" aria-label="Two lines crossing at (1, 2)"></svg><div class="cap">The lines cross at \(x_1 = 1,\ x_2 = 2\).</div></div>
+    <div class="panel" id="p-col"><svg id="col" viewBox="-3 -5.2 6 6.4" role="img" aria-label="Combining two column vectors to reach b"></svg><div class="cap" id="ccap"></div></div>
+    <div class="panel" id="p-mat"><svg id="mat" viewBox="-5 -5.5 10 8" role="img" aria-label="The matrix transforming the plane"></svg><div class="cap" id="mcap"></div></div>
+    <div class="panel" id="p-bp"><svg id="bp" viewBox="0 0 760 560" role="img" aria-label="The Big Picture of linear algebra"></svg></div>
+    <div class="panel" id="p-tshirt"><img class="sketch" src="img/tshirt.png" alt="Hand-drawn T-shirt: I heart tiny left nullspaces"></div>
+  </div>
+</div>
+
+<section class="end">
+  <h2>Begin the quest</h2>
+  <p>Episode 1a starts right here. Or skip to the end of the story, if you can't wait.</p>
+  <p><a class="btn" href="../../episodes/01a/">Start with episode 1a &rarr;</a>
+  <a class="btn ghost" href="../svd/">Singular Value Decomposition</a></p>
+  <p style="color:var(--soft);font-size:.95rem">From Matrixology by Prof. Peter Sheridan Dodds.</p>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const RED = '#c0262d', BLUE = '#1f3fa8', TEAL = '#14837b', GOLD = '#b8860b', INK = '#1d1d1f', SOFT = '#8a857a';
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+const mul = (X, Y) => [[X[0][0] * Y[0][0] + X[0][1] * Y[1][0], X[0][0] * Y[0][1] + X[0][1] * Y[1][1]],
+                       [X[1][0] * Y[0][0] + X[1][1] * Y[1][0], X[1][0] * Y[0][1] + X[1][1] * Y[1][1]]];
+const lerpM = (X, Y, t) => X.map((r, i) => r.map((v, j) => v + (Y[i][j] - v) * t));
+const ap = (M, v) => [M[0][0] * v[0] + M[0][1] * v[1], M[1][0] * v[0] + M[1][1] * v[1]];
+const fmt = v => { const r = Math.round(v * 100) / 100; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−'); };
+const arrowDefs = cols => `<defs>${cols.map(c => `<marker id="m${c.slice(1)}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>`;
+const grid = (x0, x1, y0, y1, w) => { let h = ''; for (let g = Math.ceil(x0); g <= x1; g++) h += `<line x1="${g}" y1="${-y1}" x2="${g}" y2="${-y0}" stroke="#e6dfc9" stroke-width="${w}"/>`; for (let g = Math.ceil(y0); g <= y1; g++) h += `<line x1="${x0}" y1="${-g}" x2="${x1}" y2="${-g}" stroke="#e6dfc9" stroke-width="${w}"/>`;
+  return h + `<line x1="${x0}" y1="0" x2="${x1}" y2="0" stroke="#b9b2a0" stroke-width="${w * 1.4}"/><line x1="0" y1="${-y1}" x2="0" y2="${-y0}" stroke="#b9b2a0" stroke-width="${w * 1.4}"/>`; };
+
+// ---------- bits ----------
+(() => {
+  let h = ''; const words = ['MATRIX', 'Ax=b'];
+  const rows = words.map(w => [...w].map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(''));
+  let y = 40;
+  for (let r = 0; r < 10; r++) {
+    const s = r < 6 ? rows[0].slice(r * 8, r * 8 + 8) + ' ' + words[0][r] : r < 10 ? rows[1].slice((r - 6) * 8, (r - 6) * 8 + 8) + ' ' + words[1][r - 6] : '';
+    const [bits, ch] = s.split(' ');
+    [...bits].forEach((b, j) => h += `<rect x="${60 + j * 46}" y="${y - 30}" width="40" height="36" rx="5" fill="${b === '1' ? BLUE : '#fffdf6'}" fill-opacity="${b === '1' ? .85 : 1}" stroke="#d8d0b8"/><text x="${80 + j * 46}" y="${y - 6}" text-anchor="middle" font-size="20" font-family="ui-monospace,monospace" fill="${b === '1' ? '#fff' : SOFT}">${b}</text>`);
+    h += `<text x="${60 + 8 * 46 + 30}" y="${y - 4}" font-size="28" font-family="ui-monospace,monospace" font-weight="700" fill="${r < 6 ? RED : TEAL}">${ch}</text>`;
+    y += 42;
+  }
+  $('bits').innerHTML = h;
+})();
+
+// ---------- gadget: a house through some matrices ----------
+const HOUSE = [[-1, -1], [1, -1], [1, 0.6], [0, 1.6], [-1, 0.6], [-1, -1]];
+const DOOR = [[-0.3, -1], [-0.3, 0], [0.3, 0], [0.3, -1]];
+const I2 = [[1, 0], [0, 1]];
+const rot = t => [[Math.cos(t), -Math.sin(t)], [Math.sin(t), Math.cos(t)]];
+const MOVES = [
+  ['Grow', [[2, 0], [0, 2]]],
+  ['Shrink', [[0.6, 0], [0, 0.6]]],
+  ['Rotate by 45°', rot(Math.PI / 4)],
+  ['Flip', [[-1, 0], [0, 1]]],
+  ['Stretch one way, squash the other', [[2.2, 0], [0, 0.5]]],
+  ['All at once', [[1.4, 1.1], [-0.4, 1.2]]],
+];
+function gadget(p) {
+  const n = MOVES.length; const t = Math.min(n - 1e-6, Math.max(0, p * 1.15 * n));
+  const i = Math.floor(t), f = ease((t - i) * 1.6);
+  const [name, M] = MOVES[i]; const C = lerpM(I2, M, f);
+  const path = pts => pts.map((q, k) => { const r = ap(C, q); return (k ? 'L' : 'M') + r[0].toFixed(3) + ' ' + (-r[1]).toFixed(3); }).join('');
+  let h = arrowDefs([RED, BLUE]) + grid(-5, 5, -5, 5, .03);
+  h += `<path d="${HOUSE.map((q, k) => (k ? 'L' : 'M') + q[0] + ' ' + (-q[1])).join('')}Z" fill="none" stroke="#b9b2a0" stroke-width=".05" stroke-dasharray=".12 .1"/>`;
+  h += `<path d="${path(HOUSE)}Z" fill="${GOLD}" fill-opacity=".22" stroke="${INK}" stroke-width=".07" stroke-linejoin="round"/>`;
+  h += `<path d="${path(DOOR)}" fill="none" stroke="${INK}" stroke-width=".06"/>`;
+  const e1 = ap(C, [1, 0]), e2 = ap(C, [0, 1]);
+  h += `<line x1="0" y1="0" x2="${e1[0]}" y2="${-e1[1]}" stroke="${RED}" stroke-width=".08" marker-end="url(#m${RED.slice(1)})"/>`;
+  h += `<line x1="0" y1="0" x2="${e2[0]}" y2="${-e2[1]}" stroke="${BLUE}" stroke-width=".08" marker-end="url(#m${BLUE.slice(1)})"/>`;
+  $('gadget').innerHTML = h;
+  $('gcap').innerHTML = `<b>${name}</b>&nbsp; A = [${fmt(M[0][0])} ${fmt(M[0][1])}; ${fmt(M[1][0])} ${fmt(M[1][1])}]`;
+}
+
+// ---------- photo zoom ----------
+const turtle = new Image(); let TG = null;
+turtle.onload = () => {
+  const c = document.createElement('canvas'); c.width = turtle.naturalWidth; c.height = turtle.naturalHeight;
+  const g = c.getContext('2d'); g.drawImage(turtle, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data;
+  const grey = new Uint8ClampedArray(c.width * c.height); for (let i = 0; i < grey.length; i++) grey[i] = Math.round(0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]);
+  TG = { w: c.width, h: c.height, grey }; if (current.panel === 'photo') update();
+};
+turtle.src = 'img/sea-turtle.jpg';
+function photo(p) {
+  const cv = $('photo'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  if (!TG) { $('phcap').textContent = 'Loading…'; return; }
+  const z = ease(p * 1.2);
+  const vw = TG.w * Math.pow(8 / TG.w, z), vh = vw * H / W;       // view width in source pixels: whole image down to 8 pixels
+  const cx = TG.w * 0.47, cy = TG.h * 0.52;                          // zoom towards the turtle's eye area
+  const x0 = Math.max(0, Math.min(TG.w - vw, cx - vw / 2)), y0 = Math.max(0, Math.min(TG.h - vh, cy - vh / 2));
+  const im = g.createImageData(W, H), d = im.data;
+  for (let j = 0; j < H; j++) { const sy = Math.min(TG.h - 1, Math.floor(y0 + j * vh / H)); for (let i = 0; i < W; i++) { const sx = Math.min(TG.w - 1, Math.floor(x0 + i * vw / W)); const v = TG.grey[sy * TG.w + sx]; const k = 4 * (j * W + i); d[k] = d[k + 1] = d[k + 2] = v; d[k + 3] = 255; } }
+  g.putImageData(im, 0, 0);
+  const px = W / vw;
+  if (px > 34) {
+    g.font = `${Math.min(22, px / 2.6)}px ui-monospace,monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let sy = Math.floor(y0); sy < y0 + vh; sy++) for (let sx = Math.floor(x0); sx < x0 + vw; sx++) {
+      const v = TG.grey[sy * TG.w + sx]; const X = (sx + 0.5 - x0) * px, Y = (sy + 0.5 - y0) * px;
+      g.fillStyle = v > 128 ? '#000' : '#fff'; g.globalAlpha = Math.min(1, (px - 34) / 20); g.fillText(v, X, Y);
+    }
+    g.globalAlpha = 1;
+  }
+  $('phcap').innerHTML = px > 40 ? 'Every pixel is a number from 0 (black) to 255 (white)' : `${TG.w} by ${TG.h} pixels: a ${TG.h} &times; ${TG.w} matrix`;
+}
+
+// ---------- Einstein, layer by layer ----------
+const worker = new Worker('svd-worker.js'); let EIN = null;
+worker.onmessage = e => { if (e.data.done) { EIN = e.data.res[0]; if (current.panel === 'einstein') update(); } };
+const ein = new Image(); ein.onload = () => {
+  const w = ein.naturalWidth, h = ein.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.drawImage(ein, 0, 0); const d = g.getImageData(0, 0, w, h).data;
+  const ch = new Float32Array(w * h).map((_, i) => 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]);
+  $('ein').width = w; $('ein').height = h; ein.W = w; ein.H = h;
+  worker.postMessage({ id: 1, w, h, chans: [ch] });
+}; ein.src = 'img/einstein.jpg';
+const KS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30]; let lastK = 0;
+function einstein(p) {
+  if (!EIN) { $('ecap').textContent = 'Computing the SVD…'; return; }
+  const k = KS[Math.min(KS.length - 1, Math.floor(ease(p * 1.1) * KS.length))];
+  $('ein').style.width = 'min(100%, 360px)';
+  if (k !== lastK) {
+    const w = ein.W, h = ein.H, A = new Float32Array(w * h);
+    for (let r = 0; r < k; r++) { const s = EIN.s[r]; if (!s) continue; for (let i = 0; i < h; i++) { const a = s * EIN.U[r * h + i]; for (let j = 0; j < w; j++) A[i * w + j] += a * EIN.V[r * w + j]; } }
+    const g = $('ein').getContext('2d'), im = g.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) { im.data[4 * i] = im.data[4 * i + 1] = im.data[4 * i + 2] = A[i]; im.data[4 * i + 3] = 255; }
+    g.putImageData(im, 0, 0); lastK = k;
+  }
+  $('ecap').innerHTML = `<b>${k}</b> layer${k > 1 ? 's' : ''}`;
+}
+
+// ---------- three problems ----------
+function eqs(n) { [0, 1, 2].forEach(i => $('eq' + i).classList.toggle('dim', i !== n)); }
+
+// ---------- notes: b as a recipe of three waves ----------
+const XS = [0.8, -0.5, 0.35];                 // the recipe
+const FREQ = [1, 2, 3];
+function notes(p) {
+  const W = 600, L = 140, R = 580, N = 200;
+  const wave = (k, t) => Math.sin(2 * Math.PI * FREQ[k] * t + k * 0.7);
+  const xs = XS.map((x, k) => x * ease(p * 1.3 * 3 - k));
+  const ys = [80, 175, 270], yb = 420;
+  const line = (f, y0, amp, col, w, dash) => { let d = ''; for (let i = 0; i <= N; i++) { const t = i / N; d += (i ? 'L' : 'M') + (L + (R - L) * t).toFixed(1) + ' ' + (y0 - amp * f(t)).toFixed(1); } return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" ${dash ? 'stroke-dasharray="7 6"' : ''}/>`; };
+  let h = '';
+  const cols = [RED, TEAL, GOLD];
+  xs.forEach((x, k) => {
+    h += `<line x1="${L}" x2="${R}" y1="${ys[k]}" y2="${ys[k]}" stroke="#e6dfc9"/>`;
+    h += line(t => wave(k, t), ys[k], 30, '#d8d0b8', 1.5);
+    h += line(t => x * wave(k, t), ys[k], 30, cols[k], 3);
+    h += `<text x="${L - 12}" y="${ys[k] + 6}" text-anchor="end" font-size="18" font-style="italic" fill="${cols[k]}">x${'₁₂₃'[k]} = ${fmt(x)}</text>`;
+  });
+  h += `<text x="${(L + R) / 2}" y="330" text-anchor="middle" font-size="22" fill="${INK}">↓ add them up ↓</text>`;
+  h += `<line x1="${L}" x2="${R}" y1="${yb}" y2="${yb}" stroke="#e6dfc9"/>`;
+  h += line(t => XS.reduce((s, x, k) => s + x * wave(k, t), 0), yb, 40, INK, 2, true);
+  h += line(t => xs.reduce((s, x, k) => s + x * wave(k, t), 0), yb, 40, BLUE, 3.5);
+  h += `<text x="${L - 12}" y="${yb + 6}" text-anchor="end" font-size="20" font-style="italic" fill="${BLUE}">Ax</text>`;
+  $('notes').innerHTML = h;
+  const err = Math.hypot(...XS.map((x, k) => x - xs[k]));
+  $('ncap').innerHTML = err < 0.01 ? '<b>A x = b</b>: The blue sum matches the dashed target' : 'Blue: our sum so far. Dashed: the sound b we want.';
+}
+
+// ---------- row picture ----------
+(() => {
+  let h = grid(-1.5, 4.5, -1, 5, .02);
+  // -x1 + x2 = 1  ->  x2 = 1 + x1 ;  2x1 + x2 = 4 -> x2 = 4 - 2x1
+  h += `<line x1="-1.5" y1="${-(1 - 1.5)}" x2="4" y2="${-(1 + 4)}" stroke="${RED}" stroke-width=".06"/>`;
+  h += `<line x1="-0.5" y1="${-(4 + 1)}" x2="2.5" y2="${-(4 - 5)}" stroke="${BLUE}" stroke-width=".06"/>`;
+  h += `<text x="1.6" y="-4.9" font-size=".32" font-style="italic" fill="${RED}">−x₁ + x₂ = 1</text>`;
+  h += `<text x="2.6" y="0.75" font-size=".32" font-style="italic" fill="${BLUE}">2x₁ + x₂ = 4</text>`;
+  h += `<circle cx="1" cy="-2" r=".12" fill="${INK}"/><text x="1.2" y="-2.15" font-size=".32" fill="${INK}">(1, 2)</text>`;
+  h += `<text x="4.3" y="0.35" font-size=".3" fill="${SOFT}">x₁</text><text x="0.1" y="-4.7" font-size=".3" fill="${SOFT}">x₂</text>`;
+  $('row').innerHTML = h;
+})();
+
+// ---------- column picture ----------
+function col(p) {
+  const a1 = [-1, 2], a2 = [1, 1];
+  const x1 = ease(p * 2.4), x2 = 2 * ease(p * 2.4 - 1.1);
+  const s1 = [a1[0] * x1, a1[1] * x1], tip = [s1[0] + a2[0] * x2, s1[1] + a2[1] * x2];
+  let h = arrowDefs([RED, BLUE, INK]) + grid(-3, 3, -1, 5, .02);
+  const arr = (f, t, c, w, lab, dx = .12, dy = 0) => `<line x1="${f[0]}" y1="${-f[1]}" x2="${t[0]}" y2="${-t[1]}" stroke="${c}" stroke-width="${w}" marker-end="url(#m${c.slice(1)})"/>` + (lab ? `<text x="${t[0] + dx}" y="${-t[1] + dy}" font-size=".3" font-style="italic" fill="${c}">${lab}</text>` : '');
+  h += `<line x1="0" y1="0" x2="1" y2="-4" stroke="${INK}" stroke-width=".04" stroke-dasharray=".12 .1"/>`;
+  h += `<circle cx="1" cy="-4" r=".1" fill="${INK}"/><text x="1.15" y="-4.05" font-size=".32" font-style="italic" fill="${INK}">b = (1, 4)</text>`;
+  h += arr([0, 0], a1, '#d4a3a5', .05, 'a₁', -.45, 0) + arr([0, 0], a2, '#a5b1d8', .05, 'a₂', .12, .2);
+  if (x1 > .01) h += arr([0, 0], s1, RED, .08, '');
+  if (x2 > .01) h += arr(s1, tip, BLUE, .08, '');
+  $('col').innerHTML = h;
+  $('ccap').innerHTML = `${fmt(x1)}·a₁ + ${fmt(x2)}·a₂ = (${fmt(tip[0])}, ${fmt(tip[1])})` + (x2 > 1.99 ? ': <b>Reached b!</b>' : '');
+}
+
+// ---------- matrix picture ----------
+function mat(p) {
+  const A = [[-1, 1], [2, 1]], t = ease(p * 1.4), C = lerpM(I2, A, t);
+  let h = arrowDefs([RED, BLUE, INK]);
+  h += `<line x1="-5" y1="0" x2="5" y2="0" stroke="#b9b2a0" stroke-width=".04"/><line x1="0" y1="-6" x2="0" y2="2" stroke="#b9b2a0" stroke-width=".04"/>`;
+  for (let g = -3; g <= 3; g++) {
+    const a = ap(C, [g, -3]), b = ap(C, [g, 3]), c = ap(C, [-3, g]), d = ap(C, [3, g]);
+    h += `<line x1="${a[0]}" y1="${-a[1]}" x2="${b[0]}" y2="${-b[1]}" stroke="${g ? '#d9d1ba' : '#a5b1d8'}" stroke-width=".03"/>`;
+    h += `<line x1="${c[0]}" y1="${-c[1]}" x2="${d[0]}" y2="${-d[1]}" stroke="${g ? '#d9d1ba' : '#d4a3a5'}" stroke-width=".03"/>`;
+  }
+  const e1 = ap(C, [1, 0]), e2 = ap(C, [0, 1]), xv = ap(C, [1, 2]);
+  h += `<line x1="0" y1="0" x2="${e1[0]}" y2="${-e1[1]}" stroke="${RED}" stroke-width=".08" marker-end="url(#m${RED.slice(1)})"/>`;
+  h += `<line x1="0" y1="0" x2="${e2[0]}" y2="${-e2[1]}" stroke="${BLUE}" stroke-width=".08" marker-end="url(#m${BLUE.slice(1)})"/>`;
+  h += `<line x1="0" y1="0" x2="${xv[0]}" y2="${-xv[1]}" stroke="${INK}" stroke-width=".09" marker-end="url(#m${INK.slice(1)})"/>`;
+  h += `<text x="${xv[0] + .15}" y="${-xv[1]}" font-size=".42" font-style="italic" fill="${INK}">${t > .98 ? 'b = (1, 4)' : t < .02 ? 'x = (1, 2)' : ''}</text>`;
+  $('mat').innerHTML = h;
+  $('mcap').innerHTML = t > .98 ? '<b>A x = b</b>: The red and blue arrows land on the columns of A' : 'The plane, before A acts';
+}
+
+// ---------- the Big Picture ----------
+(() => {
+  const dia = (cx, cy, s, dir, fill, label, sub) => {
+    const pts = [[cx, cy], [cx + s, cy + dir * s], [cx, cy + 2 * dir * s], [cx - s, cy + dir * s]].map(p => p.join(',')).join(' ');
+    return `<polygon points="${pts}" fill="${fill}" fill-opacity=".18" stroke="${fill}" stroke-width="2.5"/>
+      <text x="${cx}" y="${cy + dir * s * 1.05 + 6}" text-anchor="middle" font-size="25" font-family="system-ui" font-weight="700" fill="${fill}">${label}</text>
+      <text x="${cx}" y="${cy + dir * s * 1.05 + 32}" text-anchor="middle" font-size="19" font-family="system-ui" fill="${INK}">${sub}</text>`;
+  };
+  const L = 175, R = 585, Y = 300;
+  let h = `<defs><marker id="bpa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${INK}"/></marker></defs>`;
+  h += `<text x="${L}" y="40" text-anchor="middle" font-size="28" font-style="italic" fill="${INK}">ℝ<tspan font-size="17" baseline-shift="super">n</tspan></text>`;
+  h += `<text x="${R}" y="40" text-anchor="middle" font-size="28" font-style="italic" fill="${INK}">ℝ<tspan font-size="17" baseline-shift="super">m</tspan></text>`;
+  h += dia(L, Y, 130, -1, BLUE, 'Row space', 'dim r') + dia(L, Y, 95, 1, TEAL, 'Nullspace', 'dim n − r');
+  h += dia(R, Y, 130, -1, RED, 'Column space', 'dim r') + dia(R, Y, 95, 1, GOLD, 'Left nullspace', 'dim m − r');
+  h += `<path d="M ${L + 40} ${Y - 150} C ${L + 150} ${Y - 250}, ${R - 150} ${Y - 250}, ${R - 40} ${Y - 150}" fill="none" stroke="${INK}" stroke-width="2.5" marker-end="url(#bpa)"/>`;
+  h += `<text x="${(L + R) / 2}" y="${Y - 222}" text-anchor="middle" font-size="30" font-style="italic" fill="${INK}">A x = b</text>`;
+  h += `<text x="${(L + R) / 2}" y="${Y + 230}" text-anchor="middle" font-size="22" fill="${SOFT}">Everything here will make sense. Promise.</text>`;
+  $('bp').innerHTML = h;
+})();
+
+// ---------- scrolling ----------
+const steps = [...document.querySelectorAll('.step')];
+const current = { panel: '' };
+function show(panel) { document.querySelectorAll('.panel').forEach(x => x.classList.toggle('on', x.id === 'p-' + panel)); }
+function progress(el) {
+  const r = el.getBoundingClientRect(), vh = innerHeight;
+  return Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height + vh * 0.1)));
+}
+function update() {
+  const mid = innerHeight * (innerWidth <= 860 ? 0.8 : 0.55);
+  const on = steps.find(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) || (steps[0].getBoundingClientRect().top > mid ? steps[0] : steps[steps.length - 1]);
+  steps.forEach(s => s.classList.toggle('on', s === on));
+  const d = on.dataset, p = progress(on); current.panel = d.panel; show(d.panel);
+  ({ gadget, photo, einstein, notes, col, mat })[d.panel]?.(p);
+  if (d.panel === 'eqs') eqs(+d.eq);
+}
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
+addEventListener('resize', update);
+update();
+}
+</script>
+</body>
+</html>
