@@ -123,3 +123,5 @@ details.solution .sol{border-left:4px solid var(--red);background:#fff8f4;paddin
 .pager{display:flex;justify-content:space-between;margin:2rem 0 0;font:600 1rem system-ui,sans-serif}
 .button.small{padding:.35rem .8rem;font-size:.9rem}
 .level h3 a{color:inherit;text-decoration:none}.level h3 a:hover{color:var(--red)}
+.problems pre{background:#f3eedf;border:1px solid #e2dac4;padding:.6rem .9rem;overflow-x:auto;font-size:.9rem;line-height:1.35}
+.yt{margin:-.6rem 0 1rem;text-align:right}

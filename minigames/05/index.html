@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 5 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-space-invaders-1-300x.png" alt="Pencil sketch of Space Invaders"><img class="sketch" loading="lazy" src="../../sketches/level-logos-space-invaders-2-300x.png" alt="Pencil sketch of Space Invaders"></div><h1>Minigame 5</h1><p class="lede">Week 3 &middot; goes with <a href="../../levels/03/">Level 3</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Consider <span class="math inline">\(\mathbf{A} = \mathbf{L}\mathbf{D}\mathbf{U}\)</span> factorization. If <span class="math inline">\(\mathbf{A}\)</span>’s pivots are 3 and -6, <span class="math inline">\(\mathbf{L}
+  =
+  \left[
+    \begin{array}{cc}
+      1 &amp; 0 \\
+      2 &amp; 1 \\
+    \end{array}
+  \right]\)</span>, and <span class="math inline">\(\mathbf{U}
+  =
+  \left[
+    \begin{array}{cc}
+      1 &amp; -2 \\
+      0 &amp; 1 \\
+    \end{array}
+  \right],\)</span> what is <span class="math inline">\(\mathbf{A}\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\mathbf{A} 
+    = 
+    \mathbf{L}\mathbf{D}\mathbf{U}
+    =
+    \left[
+      \begin{array}{cc}
+        1 &amp; 0 \\
+        2 &amp; 1 \\
+      \end{array}
+    \right]
+    \left[
+      \begin{array}{cc}
+        3 &amp; 0 \\
+        0 &amp; -6 \\
+      \end{array}
+    \right]
+    \left[
+      \begin{array}{cc}
+        1 &amp; -2 \\
+        0 &amp; 1 \\
+      \end{array}
+    \right]
+    =
+    \left[
+      \begin{array}{cc}
+        3 &amp; 0 \\
+        6 &amp; -6 \\
+      \end{array}
+    \right]
+    \left[
+      \begin{array}{cc}
+        1 &amp; -2 \\
+        0 &amp; 1 \\
+      \end{array}
+    \right]
+    =
+    \left[
+      \begin{array}{cc}
+        3 &amp; -6 \\
+        6 &amp; -18 \\
+      \end{array}
+    \right]\]</span></p>
+</div></details></li>
+<li><p>Find the factorization <span class="math inline">\(\mathbf{A} = \mathbf{L}\mathbf{U}\)</span> for the following <span class="math inline">\(\mathbf{A}\)</span>. You will need to only do two row operations as <span class="math inline">\(a_{31}=0\)</span>. In determining <span class="math inline">\(\mathbf{L}\mathbf{U}\)</span>, use row operations but also note the elimination matrices <span class="math inline">\(\mathbf{E}_{21}\)</span> and <span class="math inline">\(\mathbf{E}_{32}\)</span> along with their inverses <span class="math inline">\(\mathbf{E}_{21}^{-1}\)</span> and <span class="math inline">\(\mathbf{E}_{32}^{-1}\)</span>, and write down the formula for <span class="math inline">\(\mathbf{L}\)</span> in terms of <span class="math inline">\(\mathbf{E}_{21}^{-1}\)</span> and <span class="math inline">\(\mathbf{E}_{32}^{-1}\)</span>.</p>
+<p><span class="math display">\[\mathbf{A} 
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      2 &amp; 4 &amp; 5 \\
+      0 &amp; 4 &amp; 0 \\
+    \end{array}
+  \right]\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\mathbf{A} 
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 1 &amp; 1 \\
+        2 &amp; 4 &amp; 5 \\
+        0 &amp; 4 &amp; 0 \\
+      \end{array}
+    \right]
+    \;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39;\\ \scriptsize\text{= R2 $-$}\\ \scriptsize\text{$\frac{2}{1}$ R1}\end{array}\;
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 1 &amp; 1 \\
+        0 &amp; 2 &amp; 3 \\
+        0 &amp; 4 &amp; 0 \\
+      \end{array}
+    \right]
+    \;\begin{array}{c}\leadsto\\ \scriptsize\text{R3}&#39;\\ \scriptsize\text{= R3 $-$}\\ \scriptsize\text{$\frac{2}{1}$ R2}\end{array}\;
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 1 &amp; 1 \\
+        0 &amp; 2 &amp; 3 \\
+        0 &amp; 0 &amp; -6 \\
+      \end{array}
+    \right]\]</span> The elimination matrices and their inverses are: <span class="math display">\[\mathbf{E}_{21}
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      -2 &amp; 1 &amp; 0 \\
+      0 &amp; 0 &amp; 1 \\
+    \end{array}
+  \right],
+  \mathbf{E}_{32}
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      0 &amp; 1 &amp; 0 \\
+      0 &amp; -2 &amp; 1 \\
+    \end{array}
+  \right],
+  \mathbf{E}_{21}^{-1}
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      2 &amp; 1 &amp; 0 \\
+      0 &amp; 0 &amp; 1 \\
+    \end{array}
+  \right],
+  \ 
+  \mbox{and}
+  \
+  \mathbf{E}_{32}^{-1}
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      0 &amp; 1 &amp; 0 \\
+      0 &amp; 2 &amp; 1 \\
+    \end{array}
+  \right].\]</span> Using <span class="math inline">\(\mathbf{L} = \mathbf{E}_{21}^{-1}\mathbf{E}_{32}^{-1}\)</span>, we have: <span class="math display">\[\mathbf{A} 
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 0 &amp; 0 \\
+      2 &amp; 1 &amp; 0 \\
+      0 &amp; 2 &amp; 1 \\
+    \end{array}
+  \right]
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 1 &amp; 1 \\
+      0 &amp; 2 &amp; 3 \\
+      0 &amp; 0 &amp; -6 \\
+    \end{array}
+  \right]\]</span></p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../04/">&larr; Minigame 4</a><a href="../06/">Minigame 6 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

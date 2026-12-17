@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 20 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-1-300x.png" alt="Pencil sketch of Qbert"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-2-300x.png" alt="Pencil sketch of Qbert"></div><h1>Minigame 20</h1><p class="lede">Week 12</p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Given <span class="math inline">\(\mathbf{A}\)</span> is 3 by 3 with <span class="math inline">\(\lambda_{1} = 17\)</span>, <span class="math inline">\(\lambda_{2} = -73\)</span>, <span class="math inline">\(\lambda_{3} = 37\)</span>, <span class="math inline">\(\vec{v}_{1}
+  =
+  \left[\begin{array}{c}2 \\ 1 \\ 2\end{array}\right],\)</span> <span class="math inline">\(\vec{v}_{2}
+  =
+  \left[\begin{array}{c}-1 \\ -2 \\ 2\end{array}\right],\)</span> and <span class="math inline">\(\vec{v}_{3}
+  =
+  \left[\begin{array}{c}2 \\ -2 \\ -1\end{array}\right],\)</span> express <span class="math inline">\(\mathbf{A}\)</span> as a sum of weighted projection operators according to the spectral theorem for symmetric matrices. Do <em>not</em> calculate <span class="math inline">\(\mathbf{A}\)</span>. Hint: remember to normalize the eigenvectors.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Normalization factor is <span class="math inline">\(\frac{1}{3}\)</span> for each eigenvector. <span class="math inline">\(\vec{A} 
+    = 
+    \sum_{i=1}^{n}
+    \lambda_{i}
+    \vec{v}_{i}
+    \vec{v}_{i}^{\textnormal{T}}
+    =
+    17
+    \cdot
+    \frac{1}{3}
+    \left[\begin{array}{c}2 \\ 1 \\ 2\end{array}\right]
+    \frac{1}{3}
+    \left[\begin{array}{ccc}2 &amp; 1 &amp; 2\end{array}\right]\)</span><br />
+<span class="math inline">\(+
+    (-73)
+    \cdot
+    \frac{1}{3}
+    \left[\begin{array}{c}-1 \\ -2 \\ 2\end{array}\right]
+    \frac{1}{3}
+    \left[\begin{array}{ccc}-1 &amp; -2 &amp; 2\end{array}\right]
+    +
+    37
+    \cdot
+    \frac{1}{3}
+    \left[\begin{array}{c}2 \\ -2 \\ -1\end{array}\right]
+    \frac{1}{3}
+    \left[\begin{array}{ccc}2 &amp; -2 &amp; -1\end{array}\right].\)</span></p>
+</div></details></li>
+<li><ol>
+<li><p>If <span class="math inline">\(\mathbf{A}\)</span> is a 3 by 3 matrix, two of <span class="math inline">\(\mathbf{A}\)</span>’s three eigenvalues are <span class="math inline">\(3\)</span> and <span class="math inline">\(-4\)</span>, and the <span class="math inline">\(\textnormal{Tr}\mathbf{A}\)</span> is 7, what is the <span class="math inline">\(\mathbf{A}\)</span>’s third eigenvalue? State any rule you use.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We use the fact that <span class="math inline">\(\textnormal{Tr}\mathbf{A} =
+      \sum_{\lambda_{i}}\)</span>: <span class="math inline">\(3 + -4 + \lambda_3  = 7\)</span>.</p>
+<p>Therefore, <span class="math inline">\(\lambda_3 = 8\)</span>.</p>
+</div></details></li>
+<li><p>True of false: If a matrix has a zero eigenvalue, it cannot be diagonalized.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>False. A zero eigenvalue means the matrix is not invertible.</p>
+</div></details></li>
+<li><p>If a 2x2 symmetric matrix has one eigenvector <span class="math inline">\(\vec{v}_{1} = \left[\begin{array}{c}7 \\ 4\end{array}\right]\)</span> associated with <span class="math inline">\(\lambda_{1}\)</span>, what is an example of an eigenvector associated with <span class="math inline">\(\lambda_{2}\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>The eigenvectors must be orthogonal so <span class="math inline">\(\vec{v}_{2} = \left[\begin{array}{c}-4 \\ 7\end{array}\right]\)</span> would work.</p>
+</div></details></li>
+</ol></li>
+</ol>
+</div><nav class="pager"><a href="../19/">&larr; Minigame 19</a><a href="../21/">Minigame 21 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 6 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-space-invaders-1-300x.png" alt="Pencil sketch of Space Invaders"><img class="sketch" loading="lazy" src="../../sketches/level-logos-space-invaders-2-300x.png" alt="Pencil sketch of Space Invaders"></div><h1>Minigame 6</h1><p class="lede">Week 4</p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Write down the transposes of these three matrices:</p>
+<p>(a) <span class="math inline">\(\left[
+  \begin{array}{cc}
+    2 &amp; 3 \\
+    -7 &amp; 12 \\
+    4 &amp; 19 \\
+  \end{array}
+\right]\)</span></p>
+<p>(b) <span class="math inline">\(\left[
+  \begin{array}{ccc}
+  1 &amp; -1 &amp; 12 \\
+  \end{array}
+\right]\)</span></p>
+<p>(c) <span class="math inline">\(\left[
+  \begin{array}{ccc}
+  4 &amp; 7 &amp; 13 \\
+  3 &amp; 8 &amp; 12 \\
+  2 &amp; 9 &amp; 11 \\
+  \end{array}
+\right]\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) <span class="math inline">\(\left[
+  \begin{array}{ccc}
+    2 &amp; -7 &amp; 4 \\
+    3 &amp; 12 &amp; 19 \\
+  \end{array}
+\right]\)</span></p>
+<p>(b) <span class="math inline">\(\left[
+  \begin{array}{c}
+  1 \\
+  -1 \\
+  12 \\
+  \end{array}
+\right]\)</span></p>
+<p>(c) <span class="math inline">\(\left[
+  \begin{array}{ccc}
+  4 &amp; 3 &amp; 2 \\
+  7 &amp; 8 &amp; 9 \\
+  13 &amp; 12 &amp; 11 \\
+  \end{array}
+\right]\)</span></p>
+</div></details></li>
+<li><p>If <span class="math inline">\(\mathbf{A}\)</span> is 4 by 4, <span class="math inline">\(\mathbf{B}\)</span> is 4 by 5, <span class="math inline">\(\mathbf{C}\)</span> is 5 by 4, and <span class="math inline">\(\mathbf{D}\)</span> is 4 by 1, indicate whether the following products make sense or not, and, if okay, the shape of result.</p>
+<p>(a) <span class="math inline">\(A^{\rm T}C^{\rm T}\)</span>:</p>
+<p>(b) <span class="math inline">\(B^{\rm T} A B^{\rm T}\)</span>:</p>
+<p>(c) <span class="math inline">\(D^{\rm T} A D\)</span>:</p>
+<p>(d) <span class="math inline">\(B^{\rm T} C^{\rm T} C B\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) okay, 4 by 5. (b) no good. (c) okay, 1 by 1, a scalar. (d) okay, 5 x 5 (which means the same thing, according to Faith).</p>
+</div></details></li>
+<li><p>Show that</p>
+<ul>
+<li><p><span class="math inline">\(\mathbf{A^{\rm T}} \mathbf{A}\)</span> is always well defined for any <span class="math inline">\(\mathbf{A}\)</span> of any shape (<span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns).</p></li>
+<li><p><span class="math inline">\(\mathbf{A^{\rm T}} \mathbf{A}\)</span> is always symmetric.</p></li>
+</ul>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<ul>
+<li><p>If <span class="math inline">\(\mathbf{A}\)</span> is <span class="math inline">\(m\)</span> by <span class="math inline">\(n\)</span> then <span class="math inline">\(\mathbf{A}^{\rm T}\)</span> is <span class="math inline">\(n\)</span> by <span class="math inline">\(m\)</span>. The inner dimensions (<span class="math inline">\(n\)</span> and <span class="math inline">\(n\)</span>) match so the product is okay, and the product’s shape will be <span class="math inline">\(m\)</span> by <span class="math inline">\(m\)</span>.</p></li>
+<li><p>We use the transpose product rule: <span class="math display">\[(\mathbf{A}\mathbf{B})^{\rm T}
+      = 
+      \mathbf{B}^{\rm T}\mathbf{A}^{\rm T}.\]</span> Replacing <span class="math inline">\(\mathbf{A}\)</span> with <span class="math inline">\(\mathbf{A}^{\rm T}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> with <span class="math inline">\(\mathbf{A}\)</span>, we have <span class="math display">\[(\mathbf{A}^{\rm T}\mathbf{A})^{\rm T}
+      = 
+      \mathbf{A}^{\rm T} (\mathbf{A}^{\rm T})^{\rm T}
+      = 
+      \mathbf{A}^{\rm T} \mathbf{A}.\]</span> So the transpose of <span class="math inline">\(\mathbf{A}^{\rm T} \mathbf{A}\)</span> is the same thing and therefore <span class="math inline">\(\mathbf{A}^{\rm T} \mathbf{A}\)</span> is symmetric.</p></li>
+</ul>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../05/">&larr; Minigame 5</a><a href="../07/">Minigame 7 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

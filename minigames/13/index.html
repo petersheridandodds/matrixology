@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 13 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-donkey-kong-1-300x.png" alt="Pencil sketch of Donkey Kong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-donkey-kong-2-300x.png" alt="Pencil sketch of Donkey Kong"></div><h1>Minigame 13</h1><p class="lede">Week 8</p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Solve the normal equation <span class="math inline">\(\mathbf{A}^{\textnormal{T}} \mathbf{A} \vec{x}_{\ast}
+  =
+  \mathbf{A}^{\textnormal{T}}
+  \vec{b}\)</span></p>
+<p>given <span class="math inline">\(\mathbf{A}
+  =
+  \left[
+    \begin{array}{cc}
+      1 &amp; -1 \\
+      1 &amp; -1 \\
+    \end{array}
+  \right]\)</span> and <span class="math inline">\(\vec{b}
+  =
+  \left[\begin{array}{c}1 \\ 3\end{array}\right].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Pieces: <span class="math inline">\(\mathbf{A}^{\textnormal{T}}
+    \mathbf{A}
+    =
+    \left[
+      \begin{array}{cc}
+        1 &amp; 1 \\
+        -1 &amp; -1 \\
+      \end{array}
+    \right]
+    \left[
+      \begin{array}{cc}
+        1 &amp; -1 \\
+        1 &amp; -1 \\
+      \end{array}
+    \right]
+    =
+    \left[
+      \begin{array}{cc}
+        2 &amp; -2 \\
+        -2 &amp; 2 \\
+      \end{array}
+    \right]\)</span> and <span class="math inline">\(\mathbf{A}^{\textnormal{T}} \vec{b}
+    =
+    \left[
+      \begin{array}{cc}
+        1 &amp; 1 \\
+        -1 &amp; -1 \\
+      \end{array}
+    \right]
+    \left[\begin{array}{c}1 \\ 3\end{array}\right]
+    =
+    \left[\begin{array}{c}4 \\ -4\end{array}\right].\)</span></p>
+<p>Using the standard augmented matrix approach, we obtain <span class="math inline">\(\vec{x}_{\ast} 
+    = 
+    \left[\begin{array}{c}2 \\ 0\end{array}\right].\)</span></p>
+</div></details></li>
+<li><p>Below, draw the abstract ‘big picture’ of <span class="math inline">\(A\vec{x} = \vec{b}\)</span> for the case where <span class="math inline">\(\vec{b} = \vec{p} + \vec{e}\)</span> indicating<br />
+(a) the four fundamental spaces and their dimensions (in terms of <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, and <span class="math inline">\(r\)</span>),<br />
+(b) where <span class="math inline">\(\vec{0}\)</span>, <span class="math inline">\(\vec{x}_\ast\)</span>, <span class="math inline">\(\vec{x_r}\)</span>, <span class="math inline">\(\vec{x_n}\)</span>, <span class="math inline">\(\vec{b}\)</span>, <span class="math inline">\(\vec{p}\)</span>, and <span class="math inline">\(\vec{e}\)</span> live,<br />
+(c) where <span class="math inline">\(A\)</span> sends vectors to from row space,<br />
+(d) where <span class="math inline">\(A\)</span> sends vectors to from nullspace (leave out what <span class="math inline">\(A^{\rm T}\)</span> does),<br />
+(e) which space is <span class="math inline">\(R^n\)</span> and which is <span class="math inline">\(R^m\)</span>, and<br />
+(f) the orthogonality of subspaces.<br />
+</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><img src="../figures/linearalgebra_bigpicture4.png" alt="image" /></p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../12/">&larr; Minigame 12</a><a href="../14/">Minigame 14 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Level 2: Zork &middot; Matrixology</title>
-<link rel="stylesheet" href="../../assets/style.css?v=1797464926">
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
 </head><body>
-<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
 <main>
-<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-zork-1-300x.png" alt="Pencil sketch of Zork"><img class="sketch" loading="lazy" src="../../sketches/level-logos-zork-2-300x.png" alt="Pencil sketch of Zork"></div><h1>Level 2: Zork (1977)</h1><p class="lede">Week 2 &middot; <a href="https://en.wikipedia.org/wiki/Zork">about the game</a></p><p><b>Episodes:</b> <a href="../../episodes/03a/">3a</a>, <a href="../../episodes/04a/">4a</a>, <a href="../../episodes/04b/">4b</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-zork-1-300x.png" alt="Pencil sketch of Zork"><img class="sketch" loading="lazy" src="../../sketches/level-logos-zork-2-300x.png" alt="Pencil sketch of Zork"></div><h1>Level 2: Zork (1977)</h1><p class="lede">Week 2 &middot; <a href="https://en.wikipedia.org/wiki/Zork">about the game</a></p><p><b>Episodes:</b> <a href="../../episodes/03a/">3a</a>, <a href="../../episodes/04a/">4a</a>, <a href="../../episodes/04b/">4b</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use Python, an AI, or both to check your answers to the pencil-and-paper questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
 <li><p>Apply elimination to the 2 by 3 augmented matrix <span class="math inline">\([ \ A \ \ \vec{b} \ ]\)</span> for the equation given below. Do this using elimination matrix <span class="math inline">\(E_{21}\)</span>. What is the triangular system <span class="math inline">\(U\vec{x} = \vec{c}\)</span> ? What is the solution <span class="math inline">\(\vec{x}\)</span> ? <span class="math display">\[\left[
     \begin{array}{cc}
       2 &amp; 3 \\
@@ -547,7 +548,8 @@ and <strong>(c)</strong> <span class="math inline">\(P_{23} =
       \right]\]</span> where <span class="math inline">\(a\)</span> and <span class="math inline">\(b \in R\)</span>. Note that, as it should be, the identity matrix is included here for <span class="math inline">\(a=1\)</span> and <span class="math inline">\(b=0\)</span>.</p>
 </div></details></li>
 <li><p>(2 pts)</p>
-<p>Matlab action: Compute the following <span class="math display">\[\mathbf{A} = 
+<p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
+<p>Compute the following <span class="math display">\[\mathbf{A} = 
   \frac{1}{\sqrt{2}}
   \left[
     \begin{array}{cc}
@@ -589,7 +591,7 @@ and <strong>(c)</strong> <span class="math inline">\(P_{23} =
       \right].\)</span></p>
 </div></details></li>
 <li><p>(4 pts)</p>
-<p>Matlab action:</p>
+<p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
 <p>For the <span class="math inline">\(A\)</span> you found in the previous question, compute (a) <span class="math inline">\(A^2\)</span>, (b) <span class="math inline">\(A^{5}\)</span>, (c) <span class="math inline">\(A^{10}\)</span>, and (d) <span class="math inline">\(A^{100}\)</span>.</p>
 <p>What appears to be happening? We’ll fully understand what’s going on in about 10 more weeks.</p>
 <details class="solution"><summary>Show solution</summary><div class="sol">

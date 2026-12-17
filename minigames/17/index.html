@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 17 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-1-300x.png" alt="Pencil sketch of Pitfall"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-2-300x.png" alt="Pencil sketch of Pitfall"></div><h1>Minigame 17</h1><p class="lede">Week 10 &middot; goes with <a href="../../levels/08/">Level 8</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Use the cofactor method <em>going across the middle row</em> to find the determinant of: <span class="math inline">\(\mathbf{A}
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 2 &amp; 3 \\
+      4 &amp; 4 &amp; 4 \\
+      5 &amp; 6 &amp; 7 \\
+    \end{array}
+  \right].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(|\mathbf{A}|
+    =
+    -4
+    \left|
+      \begin{array}{cc}
+        2 &amp; 3 \\
+        6 &amp; 7 \\
+      \end{array}
+  \right|
+  +
+  4
+    \left|
+      \begin{array}{cc}
+        1 &amp; 3 \\
+        5 &amp; 7 \\
+      \end{array}
+  \right|
+    -4
+    \left|
+      \begin{array}{cc}
+        1 &amp; 2 \\
+        5 &amp; 6 \\
+      \end{array}
+  \right|\)</span><br />
+<span class="math inline">\(=
+  -4(14-18)
+  +4(7-15)
+  -4(6-10)\)</span><br />
+<span class="math inline">\(=
+  -4(-4)
+  +
+  4(-8)
+  -4(-4)\)</span><br />
+<span class="math inline">\(=
+  16
+  -32
+  +
+  16\)</span><br />
+<span class="math inline">\(= 
+  0.\)</span></p>
+<p>A determinant of 0 means that <span class="math inline">\(\mathbf{A}\)</span> has no inverse and that its rows (and columns) are dependent.</p>
+<p>Indeed, we can readily see that Row 3 in <span class="math inline">\(\mathbf{A}\)</span> is Row 1 + Row 2.</p>
+</div></details></li>
+<li><p>Solve <span class="math inline">\(\mathbf{A}\vec{x}=\vec{b}\)</span> using Cramer’s rule for <span class="math inline">\(\mathbf{A} = 
+    \left[
+      \begin{array}{cc}
+      2 &amp; 5 \\
+      1 &amp; 4 \\
+      \end{array}
+    \right]\)</span> and <span class="math inline">\(\vec{b}
+    =
+    \left[
+      \begin{array}{c}
+        1 \\
+        2 \\
+      \end{array}
+    \right].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Cramer’s rule: <span class="math display">\[\vec{x} =
+  \frac{1}{|A|}
+  \left[
+    \begin{array}{c}
+      |B_1| \\
+      |B_2| \\
+    \end{array}
+  \right].\]</span> Computing away: <span class="math inline">\(|A| =
+  \left|
+    \begin{array}{cc}
+      2 &amp; 5  \\
+      1 &amp; 4 \\
+    \end{array}
+  \right|
+  = 8 - 5 = 3,\)</span> <span class="math inline">\(|B_1| = 
+  \left|
+    \begin{array}{cc}
+      1 &amp; 5 \\
+      2 &amp; 4 \\
+    \end{array}
+  \right|
+  = 4 - 10 = -6,\)</span> <span class="math inline">\(B_2 = 
+  \left|
+    \begin{array}{cc}
+      2 &amp; 1 \\
+      1 &amp; 2 \\
+    \end{array}
+  \right|
+  = 4 - 1 = 3.\)</span></p>
+<p>Putting everything together: <span class="math inline">\(\vec{x} =
+  \frac{1}{3}
+  \left[
+    \begin{array}{c}
+      -6 \\
+      3 \\
+    \end{array}
+  \right]
+  =
+  \left[
+    \begin{array}{c}
+      -2 \\
+      1 \\
+    \end{array}
+  \right].\)</span></p>
+<p>We check and see that this totally works.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../16/">&larr; Minigame 16</a><a href="../18/">Minigame 18 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

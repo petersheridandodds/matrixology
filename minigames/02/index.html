@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 2 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-1-300x.png" alt="Pencil sketch of Pong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-2-300x.png" alt="Pencil sketch of Pong"></div><h1>Minigame 2</h1><p class="lede">Week 2 &middot; goes with <a href="../../levels/02/">Level 2</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Write down the elimination matrices that perform the following row operations for a 3x3 system:<br />
+(a) <span class="math inline">\(R_3&#39; = R_3 - 4 R_1\)</span>;</p>
+<p>(b) <span class="math inline">\(R_3&#39; = R_3 + 2 R_2\)</span>;</p>
+<p>(c) <span class="math inline">\(R_2&#39; = R_2 - \frac{3}{2} R_1\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) <span class="math inline">\(\mathbf{E}_{31}
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+        -4 &amp; 0 &amp; 1 
+      \end{array}
+    \right],\)</span> (b) <span class="math inline">\(\mathbf{E}_{32}
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 \\
+        0 &amp; 2 &amp; 1 
+      \end{array}
+    \right],\)</span> and (c) <span class="math inline">\(\mathbf{E}_{31}
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        -\frac{3}{2} &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 1 
+      \end{array}
+    \right],\)</span></p>
+</div></details></li>
+<li><p>Write down the permutation matrices that do the following for a 3x3 system:<br />
+(a) Swap rows 1 and 2;</p>
+<p>(b) Swap rows 2 and 3;</p>
+<p>(c) Send <span class="math inline">\(R_2\)</span> to <span class="math inline">\(R_3\)</span>, <span class="math inline">\(R_3\)</span> to <span class="math inline">\(R_1\)</span>, and <span class="math inline">\(R_1\)</span> to <span class="math inline">\(R_2\)</span>:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) <span class="math inline">\(\mathbf{P}_{12}
+    =
+    \left[
+      \begin{array}{ccc}
+        0 &amp; 1 &amp; 0 \\
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 1 
+      \end{array}
+    \right],\)</span> (b) <span class="math inline">\(\mathbf{P}_{23}
+    =
+    \left[
+      \begin{array}{ccc}
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 1 \\
+        0 &amp; 1 &amp; 0 
+      \end{array}
+    \right],\)</span> and (c) <span class="math inline">\(\mathbf{P}_{\textnormal{cycle}}
+    =
+    \left[
+      \begin{array}{ccc}
+        0 &amp; 0 &amp; 1 \\
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0 
+      \end{array}
+    \right],\)</span></p>
+</div></details></li>
+<li><p>Transform the following <span class="math inline">\(\mathbf{A}\vec{x}=\vec{b}\)</span> system into a <span class="math inline">\(\mathbf{U}\vec{x}=\vec{c}\)</span> system by multiplying both sides by the correct elimination matrix <span class="math inline">\(E_{21}\)</span> (stop there; do not solve by back substitution). Indicate <span class="math inline">\(\ell_{21}\)</span> and the pivots <span class="math inline">\(D_1\)</span> and <span class="math inline">\(D_2\)</span>. <span class="math display">\[\left[
+      \begin{array}{cc|c}
+        2 &amp; 3 &amp; 1 \\
+        4 &amp; 1 &amp; 17 \\
+      \end{array}
+    \right]\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Premultiply both sides (or the augmented matrix): <span class="math display">\[\mathbf{E}_{21} \mathbf{A} = \mathbf{E}_{21} \vec{b}\]</span> <span class="math display">\[\Rightarrow
+      \left[
+        \begin{array}{cc}
+          1 &amp; 0 \\
+          -\frac{4}{2} &amp; 1 \\
+        \end{array}
+      \right]
+      \left[
+        \begin{array}{cc}
+          2 &amp; 3  \\
+          4 &amp; 1  \\
+        \end{array}
+      \right]
+      =
+      \left[
+        \begin{array}{cc}
+          1 &amp; 0 \\
+          -\frac{4}{2} &amp; 1 \\
+        \end{array}
+      \right]
+      \left[\begin{array}{c}1 \\ 17\end{array}\right]
+      \Rightarrow
+      \left[
+        \begin{array}{cc}
+          2 &amp; 3  \\
+          0 &amp; -5  \\
+        \end{array}
+      \right]
+      =
+      \left[\begin{array}{c}1 \\ 15\end{array}\right]\]</span></p>
+<p><span class="math inline">\(D_1 = 2\)</span>, <span class="math inline">\(D_2 = -5\)</span>, and <span class="math inline">\(\ell_{21} = \frac{4}{2} = 2\)</span> (not -2).</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../01/">&larr; Minigame 1</a><a href="../03/">Minigame 3 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

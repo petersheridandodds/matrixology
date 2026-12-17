@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 14 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-galaga-1-300x.png" alt="Pencil sketch of Galaga"><img class="sketch" loading="lazy" src="../../sketches/level-logos-galaga-2-300x.png" alt="Pencil sketch of Galaga"></div><h1>Minigame 14</h1><p class="lede">Week 9 &middot; goes with <a href="../../levels/07/">Level 7</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Given the basis comprising <span class="math inline">\(\vec{a}_{1} 
+  =
+  \left[\begin{array}{c}-1 \\ 2 \\ 2\end{array}\right]\)</span> and <span class="math inline">\(\vec{a}_{2} 
+  =
+  \left[\begin{array}{c}1 \\ 1 \\ 4\end{array}\right],\)</span> use the Gram-Schmidt process to determine the orthonormal basis made up of <span class="math inline">\(\hat{q}_{1}\)</span> and <span class="math inline">\(\hat{q}_{2}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We first set <span class="math inline">\(\vec{q}_{1}
+    =
+    \vec{a}_{1}
+    =
+    \left[\begin{array}{c}-1 \\ 2 \\ 2\end{array}\right].\)</span></p>
+<p>Next, we clean off the part of <span class="math inline">\({a}_2\)</span> pointing in the direction of <span class="math inline">\(\vec{q}_{1}\)</span>:</p>
+<p><span class="math inline">\(\vec{q}_{2}
+    =
+    \vec{a}_{2}
+    -
+    \frac{\vec{q}_{1}^{\textnormal{T}}{\vec{a_{1}}}}
+    {\vec{q}_{1}^{\textnormal{T}}{\vec{q_{1}}}}
+    \vec{q}_{1}
+    = 
+    \left[\begin{array}{c}1 \\ 1 \\ 4\end{array}\right]
+    -
+    \frac{
+      \left[\begin{array}{ccc}-1 &amp; 2 &amp; 2\end{array}\right]\left[\begin{array}{c}1 \\ 1 \\ 4\end{array}\right]
+    }{
+      \left[\begin{array}{ccc}-1 &amp; 2 &amp; 2\end{array}\right]\left[\begin{array}{c}-1 \\ 2 \\ 2\end{array}\right]
+    }
+    \left[\begin{array}{c}-1 \\ 2 \\ 2\end{array}\right]
+    =
+    \left[\begin{array}{c}1 \\ 1 \\ 4\end{array}\right]
+    -
+    \frac{9}{9}
+    \left[\begin{array}{c}-1 \\ 2 \\ 2\end{array}\right]
+    =
+    \left[\begin{array}{c}2 \\ -1 \\ 2\end{array}\right].\)</span> Normalization then gives us <span class="math inline">\(\hat{q}_{1}
+    =
+    \frac{1}{3} 
+    \left[\begin{array}{c}-1 \\ 2 \\ 2\end{array}\right]\)</span> and <span class="math inline">\(\hat{q}_{2}
+    =
+    \frac{1}{3} 
+    \left[\begin{array}{c}2 \\ -1 \\ 2\end{array}\right].\)</span></p>
+</div></details></li>
+<li><p>For the matrix formed by <span class="math inline">\(\vec{a}_{1}\)</span> and <span class="math inline">\(\vec{a}_{2}\)</span> given above <span class="math inline">\(\mathbf{A} 
+  =
+  \left[
+    \begin{array}{cc}
+      -1 &amp; 1 \\
+      2 &amp; 1 \\
+      2 &amp; 4 \\
+    \end{array}
+  \right],\)</span> determine the factorization <span class="math inline">\(\mathbf{A} = \mathbf{Q}\mathbf{R}\)</span> using the fact that <span class="math inline">\(\mathbf{Q}^{\textnormal{T}}\mathbf{A} = \mathbf{R}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(\mathbf{R}
+    =
+    \mathbf{Q}^{\textnormal{T}}\mathbf{A}
+    =
+    \frac{1}{3}
+    \left[
+      \begin{array}{ccc}
+        -1 &amp; 2 &amp; 2 \\
+        2 &amp; -1 &amp; 2 \\
+      \end{array}
+    \right]
+    \left[
+      \begin{array}{cc}
+        -1 &amp; 1 \\
+        2 &amp; 1 \\
+        2 &amp; 4 \\
+      \end{array}
+    \right]
+    =
+    \frac{1}{3} 
+    \left[
+      \begin{array}{cc}
+        9 &amp; 9 \\
+        0 &amp; 9 \\
+      \end{array}
+    \right]
+    =
+    \left[
+      \begin{array}{cc}
+        3 &amp; 3 \\
+        0 &amp; 3 \\
+      \end{array}
+    \right].\)</span></p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../13/">&larr; Minigame 13</a><a href="../15/">Minigame 15 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

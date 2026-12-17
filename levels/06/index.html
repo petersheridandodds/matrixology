@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Level 6: Donkey Kong &middot; Matrixology</title>
-<link rel="stylesheet" href="../../assets/style.css?v=1797464926">
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
 </head><body>
-<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
 <main>
-<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-donkey-kong-1-300x.png" alt="Pencil sketch of Donkey Kong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-donkey-kong-2-300x.png" alt="Pencil sketch of Donkey Kong"></div><h1>Level 6: Donkey Kong (1981)</h1><p class="lede">Week 7</p><p><b>Episodes:</b> <a href="../../episodes/12a/">12a</a>, <a href="../../episodes/13a/">13a</a>, <a href="../../episodes/13b/">13b</a>, <a href="../../episodes/14a/">14a</a>, <a href="../../episodes/14b/">14b</a>, <a href="../../episodes/14c/">14c</a>, <a href="../../episodes/14d/">14d</a>, <a href="../../episodes/15a/">15a</a>, <a href="../../episodes/15b/">15b</a>, <a href="../../episodes/15c/">15c</a>, <a href="../../episodes/15d/">15d</a>, <a href="../../episodes/15e/">15e</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-donkey-kong-1-300x.png" alt="Pencil sketch of Donkey Kong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-donkey-kong-2-300x.png" alt="Pencil sketch of Donkey Kong"></div><h1>Level 6: Donkey Kong (1981)</h1><p class="lede">Week 7</p><p><b>Episodes:</b> <a href="../../episodes/12a/">12a</a>, <a href="../../episodes/13a/">13a</a>, <a href="../../episodes/13b/">13b</a>, <a href="../../episodes/14a/">14a</a>, <a href="../../episodes/14b/">14b</a>, <a href="../../episodes/14c/">14c</a>, <a href="../../episodes/14d/">14d</a>, <a href="../../episodes/15a/">15a</a>, <a href="../../episodes/15b/">15b</a>, <a href="../../episodes/15c/">15c</a>, <a href="../../episodes/15d/">15d</a>, <a href="../../episodes/15e/">15e</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use Python, an AI, or both to check your answers to the pencil-and-paper questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
 <li><p>Find bases for the four subspaces associated with <span class="math inline">\(A\)</span>, possibly known as Prince Humperdinck: <span class="math display">\[\left[
   \begin{array}{ccc}
     1 &amp; 2 &amp; 4 \\
@@ -458,7 +459,7 @@
   \right]
   = P.\]</span></p>
 </div></details></li>
-<li><p>Matlab question:</p>
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
 <p>Taking the same matrix from the previous assignment: <span class="math display">\[A 
   = 
   \left[
@@ -468,7 +469,7 @@
       3  &amp;   4  &amp;   5 \\
       4  &amp;   5  &amp;   6 \\
     \end{array}
-  \right]\]</span> use Matlab’s rref command to find the following matrices along with a basis for the row space of each:</p>
+  \right]\]</span> use SymPy’s <code>rref</code> to find the following matrices along with a basis for the row space of each:</p>
 <ol>
 <li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>,</p></li>
 <li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A} \mathbf{A}^{\textrm{T}}}\)</span>,</p></li>
@@ -476,7 +477,7 @@
 </ol>
 <p>Optional: Note any connections between these bases. Can you explain them?</p>
 <details class="solution"><summary>Show solution</summary><div class="sol">
-<p>We find the reduced row echelon forms using Le Matlab and then simply read the non-zero rows of the reduced row echelon forms to obtain row space bases:</p>
+<p>We find the reduced row echelon forms using Le Python and then simply read the non-zero rows of the reduced row echelon forms to obtain row space bases:</p>
 <ol>
 <li><p><span class="math display">\[\mathbf{R}_{\mathbf{A}}
     =
@@ -566,7 +567,7 @@
 <p>Some extra thinking is required here. By using the way of the elimination matrix, you will find a beautiful path.</p>
 <p>Now, we’ll also find the same nullspace for <span class="math inline">\(\mathbf{A}^{\textrm{T}}\)</span> and <span class="math inline">\(\mathbf{A}^{\textrm{T}} \mathbf{A}\)</span>, since nullspace and row space are orthogonal complements within <span class="math inline">\(R^{n}\)</span>. Please see the video <a href="https://www.youtube.com/watch?v=0jNVYFmNqSc">here</a> for a full explanation (7:03).</p>
 </div></details></li>
-<li><p>Matlab question:</p>
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
 <p>Taking the transpose of the matrix in the preceding question <span class="math display">\[A^{\rm T}
   = 
   \left[
@@ -575,7 +576,7 @@
       2  &amp;   3  &amp;   4  &amp;  5 \\
       3  &amp;   4  &amp;   5  &amp;  6 \\
     \end{array}
-  \right]\]</span> use Matlab’s rref command to find a basis for the row space of <span class="math inline">\(\mathbf{A}^{\textrm{T}}\)</span> by first finding the reduced row echelon form <span class="math inline">\(\mathbf{R}_{\mathbf{A}^{\textrm{T}}}\)</span>.</p>
+  \right]\]</span> use SymPy’s <code>rref</code> to find a basis for the row space of <span class="math inline">\(\mathbf{A}^{\textrm{T}}\)</span> by first finding the reduced row echelon form <span class="math inline">\(\mathbf{R}_{\mathbf{A}^{\textrm{T}}}\)</span>.</p>
 <p>In terms of <span class="math inline">\(\mathbf{A}\)</span>’s four fundamental subspaces, note which one this basis is for, and show its dimensions make sense with your knowledge of <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, and <span class="math inline">\(r\)</span>.</p>
 <p>Optional: do you see any connection to the reduced row echelon forms in the preceding question?</p>
 <details class="solution"><summary>Show solution</summary><div class="sol">

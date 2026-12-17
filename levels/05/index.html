@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Level 5: Pac-Man &middot; Matrixology</title>
-<link rel="stylesheet" href="../../assets/style.css?v=1797464926">
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
 </head><body>
-<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
 <main>
-<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pacman-1-300x.png" alt="Pencil sketch of Pacman"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pacman-2-300x.png" alt="Pencil sketch of Pacman"></div><h1>Level 5: Pac-Man (1980)</h1><p class="lede">Week 6</p><p><b>Episodes:</b> <a href="../../episodes/08a/">8a</a>, <a href="../../episodes/08b/">8b</a>, <a href="../../episodes/08c/">8c</a>, <a href="../../episodes/09a/">9a</a>, <a href="../../episodes/09b/">9b</a>, <a href="../../episodes/09c/">9c</a>, <a href="../../episodes/09d/">9d</a>, <a href="../../episodes/09e/">9e</a>, <a href="../../episodes/09f/">9f</a>, <a href="../../episodes/09g/">9g</a>, <a href="../../episodes/10a/">10a</a>, <a href="../../episodes/11a/">11a</a>, <a href="../../episodes/11b/">11b</a>, <a href="../../episodes/11c/">11c</a>, <a href="../../episodes/11d/">11d</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pacman-1-300x.png" alt="Pencil sketch of Pacman"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pacman-2-300x.png" alt="Pencil sketch of Pacman"></div><h1>Level 5: Pac-Man (1980)</h1><p class="lede">Week 6</p><p><b>Episodes:</b> <a href="../../episodes/08a/">8a</a>, <a href="../../episodes/08b/">8b</a>, <a href="../../episodes/08c/">8c</a>, <a href="../../episodes/09a/">9a</a>, <a href="../../episodes/09b/">9b</a>, <a href="../../episodes/09c/">9c</a>, <a href="../../episodes/09d/">9d</a>, <a href="../../episodes/09e/">9e</a>, <a href="../../episodes/09f/">9f</a>, <a href="../../episodes/09g/">9g</a>, <a href="../../episodes/10a/">10a</a>, <a href="../../episodes/11a/">11a</a>, <a href="../../episodes/11b/">11b</a>, <a href="../../episodes/11c/">11c</a>, <a href="../../episodes/11d/">11d</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use Python, an AI, or both to check your answers to the pencil-and-paper questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
 <li><p>For each of the following reduced row echelon forms of some original matrices, write down the following: <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span>, <span class="math inline">\(r\)</span>, the dimension of nullspace, and the dimension of column space, and the number of possible solutions (0, 1, or <span class="math inline">\(\infty\)</span>) depending on <span class="math inline">\(\vec{b}\)</span>: <span class="math display">\[\mbox{\textbf{(a)}}
 \
 \mathbf{R}_{\mathbf{A}} =
@@ -363,7 +364,7 @@
     \end{array}
   \right]\)</span>. The columns are dependent and <span class="math inline">\(r=1\)</span>. But there is only one row. If the matrix was square, then the answer would be yes because the number of independent rows = the number of pivot columns = <span class="math inline">\(r\)</span>.</p>
 </div></details></li>
-<li><p>Matlab question:</p>
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
 <p>Taking <span class="math display">\[A 
   = 
   \left[
@@ -373,7 +374,7 @@
       3  &amp;   4  &amp;   5 \\
       4  &amp;   5  &amp;   6 \\
     \end{array}
-  \right]\]</span> use Matlab’s rref command to find the following reduced row echelon forms:</p>
+  \right]\]</span> use SymPy’s <code>rref</code> to find the following reduced row echelon forms:</p>
 <ol>
 <li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>,</p></li>
 <li><p><span class="math inline">\(\mathbf{R}_{\mathbf{A} \mathbf{A}^{\textrm{T}}}\)</span>,</p></li>
@@ -413,16 +414,16 @@
       \right].\)</span></p></li>
 </ol>
 </div></details></li>
-<li><p>Matlab question:</p>
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
 <p>Consider the <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> family of matrices <span class="math inline">\(A(k;n)\)</span> where <span class="math inline">\(a_{ij} = (i-j)^k\)</span>, and <span class="math inline">\(k\)</span> is an integer.</p>
 <p>These matrices are a special kind of weight matrix where the entries increase in magnitude as a function of “distance” from the main diagonal.</p>
-<p>Using Matlab’s command “rank”, and some experimentation for small <span class="math inline">\(k\)</span> and <span class="math inline">\(n\)</span>, determine how the rank of <span class="math inline">\(A(k;n)\)</span> for general <span class="math inline">\(k\)</span> and <span class="math inline">\(n\)</span>.</p>
-<p>Here’s a small function for generating <span class="math inline">\(A(k;n)\)</span>. Create an empty file called weightmatrix.m and dump this text in:</p>
-<pre><code>------------------------------------------------
-function A = weightmatrix(k,n)
+<p>Using NumPy’s <code>np.linalg.matrix_rank</code>, and some experimentation for small <span class="math inline">\(k\)</span> and <span class="math inline">\(n\)</span>, determine how the rank of <span class="math inline">\(A(k;n)\)</span> for general <span class="math inline">\(k\)</span> and <span class="math inline">\(n\)</span>.</p>
+<p>Here’s a small function for generating <span class="math inline">\(A(k;n)\)</span>.</p>
+<pre><code>import numpy as np
 
-A = (ones(n,1)*(0:n-1) - (0:n-1)&#39;*ones(1,n)).^k;
-------------------------------------------------</code></pre>
+def weightmatrix(k, n):
+    i = np.arange(n)
+    return (i[:, None] - i[None, :]) ** k</code></pre>
 <p>See if you can figure out how the above line of code works. The insides contain two outer products. What do they make?</p>
 <p>Show an example weight matrix with <span class="math inline">\(k=3\)</span> and <span class="math inline">\(n=5\)</span>:</p>
 <pre><code>&gt;&gt; weightmatrix(3,5)</code></pre>

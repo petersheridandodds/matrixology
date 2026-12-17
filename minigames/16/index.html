@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 16 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-1-300x.png" alt="Pencil sketch of Pitfall"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-2-300x.png" alt="Pencil sketch of Pitfall"></div><h1>Minigame 16</h1><p class="lede">Week 10 &middot; goes with <a href="../../levels/08/">Level 8</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Using row operations, determine <span class="math inline">\(\mathbf{U}\)</span> and thereby the determinant of <span class="math inline">\(\mathbf{A}\)</span> for <span class="math inline">\(\mathbf{A}
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 2 &amp; 3 \\
+      2 &amp; 2 &amp; 3 \\
+      3 &amp; 3 &amp; 3 \\
+    \end{array}
+  \right].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(\mathbf{A}
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 2 &amp; 3 \\
+      2 &amp; 2 &amp; 3 \\
+      3 &amp; 3 &amp; 3 \\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39;\\ \scriptsize\text{= R2 $-$}\\ \scriptsize\text{2 R1}\end{array}\;
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 2 &amp; 3 \\
+      0 &amp; -2 &amp; -3 \\
+      3 &amp; 3 &amp; 3 \\
+    \end{array}
+  \right]
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{R3}&#39;\\ \scriptsize\text{= R3 $-$}\\ \scriptsize\text{3 R1}\end{array}\;
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 2 &amp; 3 \\
+      0 &amp; -2 &amp; -3 \\
+      0 &amp; -3 &amp; -6 \\
+    \end{array}
+  \right]\)</span></p>
+<p><span class="math inline">\(=
+  \;\begin{array}{c}\leadsto\\ \scriptsize\text{R3}&#39;\\ \scriptsize\text{= R3 $-$}\\ \scriptsize\text{-3/2 R1}\end{array}\;
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 2 &amp; 3 \\
+      0 &amp; -2 &amp; -3 \\
+      0 &amp; 0 &amp; -3/2 \\
+    \end{array}
+  \right]\)</span></p>
+<p>The pivots are 1, -2, and -3/2. We performed no row swaps so the determinant of <span class="math inline">\(\mathbf{A}\)</span> is (1)(-2)(-3/2) = 3.</p>
+<p>Note that we could have performed a row swap here or there and changed the pivots that popped out the end. Pivots aren’t absolutely fixed for a matrix but their product is invariant as is the set of signs (more later).</p>
+</div></details></li>
+<li><p>If <span class="math inline">\(\mathbf{A}\)</span> is 5 by 5 and <span class="math inline">\(|\mathbf{A}| = -2\)</span>, and <span class="math inline">\(|\mathbf{A}| = \mathbf{L}\mathbf{U}\)</span> with no row swaps involved, what are the following?:</p>
+<p>(a) <span class="math inline">\(|\mathbf{A}^{-1}|\)</span>; (b) <span class="math inline">\(|-\mathbf{A}|\)</span>; (c) <span class="math inline">\(|2\mathbf{A}|\)</span>; (d) <span class="math inline">\(|\mathbf{A^3}|\)</span>; (e) <span class="math inline">\(|\mathbf{L}|\)</span>; and (f) <span class="math inline">\(|\mathbf{U}|\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>(a) <span class="math inline">\(|\mathbf{A}^{-1}| = -1/2\)</span>;<br />
+(b) <span class="math inline">\(|-\mathbf{A}| = +2\)</span>;<br />
+(c) <span class="math inline">\(|2\mathbf{A}| = -64\)</span>;<br />
+(d) <span class="math inline">\(|\mathbf{A^3}| = -8\)</span>;<br />
+(e) <span class="math inline">\(|\mathbf{L}| = 1\)</span> (always);<br />
+and (f) <span class="math inline">\(|\mathbf{U}| = |\mathbf{A}| = -2\)</span>.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../15/">&larr; Minigame 15</a><a href="../17/">Minigame 17 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

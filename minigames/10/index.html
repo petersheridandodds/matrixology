@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 10 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pacman-1-300x.png" alt="Pencil sketch of Pacman"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pacman-2-300x.png" alt="Pencil sketch of Pacman"></div><h1>Minigame 10</h1><p class="lede">Week 6 &middot; goes with <a href="../../levels/05/">Level 5</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Find the complete solution for <span class="math inline">\(\mathbf{A}\vec{x}=\vec{b}\)</span> where <span class="math inline">\(\mathbf{A}
+  =
+  \left[
+    \begin{array}{ccc}
+      1 &amp; 4 &amp; -2 \\
+      3 &amp; 12 &amp; -6 \\
+    \end{array}
+  \right]\)</span> and <span class="math inline">\(\vec{b}
+  =
+  \left[\begin{array}{c}3 \\ 9\end{array}\right].\)</span></p>
+<p>Plan: Perform one row operation and then express the pivot variable(s) in terms of the free variable(s).</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\left[
+      \begin{array}{ccc|c}
+        1 &amp; 4 &amp; -2 &amp; 3 \\
+        3 &amp; 12 &amp; -6 &amp; 9 \\
+      \end{array}
+    \right]
+    \;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39;\\ \scriptsize\text{= R2 $-$}\\ \scriptsize\text{3 1}\end{array}\;{R1}
+    \left[
+      \begin{array}{ccc|c}
+        1 &amp; 4 &amp; -2 &amp; 3 \\
+        0 &amp; 0 &amp; 0 &amp; 0 \\
+      \end{array}
+    \right].\]</span></p>
+<p>So, we have: <span class="math display">\[x_1
+    +
+    4x_2
+    -
+    2x_3
+    =
+    3.\]</span></p>
+<p>We express pivots in terms of the free: <span class="math display">\[x_1
+    =
+    3
+    -
+    4x_2
+    +
+    2x_3.\]</span></p>
+<p>We write the solution down in terms of the free variables: <span class="math display">\[\vec{x}
+    =
+    \left[\begin{array}{c}x_1 \\ x_2 \\ x_3\end{array}\right]
+    =
+    \left[\begin{array}{c}3 - 4x_2 + 2x_3 \\ x_2 \\ x_3\end{array}\right].\]</span></p>
+<p>Now we spread things out: <span class="math display">\[\vec{x}
+    =
+    \left[\begin{array}{c} 3 \\ 0 \\ 0 \end{array}\right]
+    +
+    x_2 
+    \left[\begin{array}{c} -4 \\ 1 \\ 0 \end{array}\right]
+    +
+    x_3
+    \left[\begin{array}{c} 2 \\ 0 \\ 1 \end{array}\right],\]</span> where <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_3\)</span> <span class="math inline">\(\in R\)</span>.</p>
+</div></details></li>
+<li><p>Identify the particular and homogeneous solutions, <span class="math inline">\(x_{\textnormal{p}}\)</span> and <span class="math inline">\(x_{\textnormal{h}}\)</span>, and note the number of possible solutions.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[x_{\textnormal{p}}
+    =
+    \left[\begin{array}{c} 3 \\ 0 \\ 0 \end{array}\right]
+    \ \mbox{and} \
+    x_{\textnormal{h}}
+    =
+    x_2 
+    \left[\begin{array}{c} -4 \\ 1 \\ 0 \end{array}\right]
+    +
+    x_3
+    \left[\begin{array}{c} 2 \\ 0 \\ 1 \end{array}\right].\]</span></p>
+<p>There are infinitely many solutions.</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../09/">&larr; Minigame 9</a><a href="../11/">Minigame 11 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

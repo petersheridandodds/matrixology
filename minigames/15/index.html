@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 15 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-galaga-1-300x.png" alt="Pencil sketch of Galaga"><img class="sketch" loading="lazy" src="../../sketches/level-logos-galaga-2-300x.png" alt="Pencil sketch of Galaga"></div><h1>Minigame 15</h1><p class="lede">Week 9 &middot; goes with <a href="../../levels/07/">Level 7</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Find the eigenvalues for <span class="math inline">\(\mathbf{A}
+= 
+\left[
+  \begin{array}{cc}
+    1 &amp; 4 \\
+    1 &amp; 1 \\
+  \end{array}
+\right].\)</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We solve <span class="math inline">\(\left|
+    \mathbf{A}
+    -
+    \lambda
+    \mathbf{I}
+    \right|
+    =
+    0\)</span> for <span class="math inline">\(\lambda\)</span>.</p>
+<p><span class="math inline">\(\left|
+    \mathbf{A}
+    -
+    \lambda
+    \mathbf{I}
+    \right|
+    = 
+    \left|
+      \begin{array}{cc}
+        1-\lambda &amp; 4 \\
+        1 &amp; 1-\lambda \\
+      \end{array}
+    \right|
+    =
+    (1-\lambda)
+    \cdot
+    (1-\lambda)
+    -
+    4\cdot1\)</span><br />
+<span class="math inline">\(= 
+    1 
+    - 
+    2\lambda 
+    + 
+    \lambda^{2}
+    -
+    4\)</span> <span class="math inline">\(=
+    \lambda^{2}
+    -
+    2\lambda 
+    -3\)</span> <span class="math inline">\(=
+    (\lambda-3)
+    (\lambda+1).\)</span></p>
+<p>The solutions are 3 and -1. We usually assign the <span class="math inline">\(\lambda\)</span>s by magnitude so <span class="math inline">\(\lambda_{1}=3\)</span> and <span class="math inline">\(\lambda_{2}=-1\)</span>.</p>
+</div></details></li>
+<li><p>For each eigenvalue you found above, find an associated eigenvector.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We solve a nullspace problem for each eigenvalue: <span class="math inline">\(\left[
+    \mathbf{A}
+    -
+    \lambda
+    \mathbf{I}
+    \right]
+    \vec{x}
+    =
+    \vec{0}\)</span></p>
+<p>We can go straight to the augmented matrix. For <span class="math inline">\(\lambda_{1}=3\)</span>, we have: <span class="math inline">\(\left[
+      \begin{array}{cc|c}
+        -2 &amp; 4 &amp; 0 \\
+        1 &amp; -2 &amp; 0 \\
+      \end{array}
+    \right]
+    \;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39;\\ \scriptsize\text{= R2 $-$}\\ \scriptsize\text{-2 R1}\end{array}\;
+    \left[
+      \begin{array}{cc|c}
+        -2 &amp; 4 &amp; 0 \\
+        0 &amp; 0 &amp; 0 \\
+      \end{array}
+    \right].\)</span></p>
+<p>Note that for 2x2’s, the second row must be a multiple of the first in this calculations as otherwise we not find a non-zero nullspace.</p>
+<p>We have <span class="math inline">\(-2 x_1 + 4x_2 = 0\)</span> and therefore <span class="math inline">\(\vec{v}_{1}
+    =
+    \left[\begin{array}{c}2 \\ 1\end{array}\right]\)</span> is an example eigenvector (any non-zero multiple will do).</p>
+<p>A similar calculation gives <span class="math inline">\(\vec{v}_{2}
+    =
+    \left[\begin{array}{c}2 \\ -1\end{array}\right].\)</span></p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../14/">&larr; Minigame 14</a><a href="../16/">Minigame 16 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

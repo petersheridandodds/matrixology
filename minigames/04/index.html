@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 4 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-zork-1-300x.png" alt="Pencil sketch of Zork"><img class="sketch" loading="lazy" src="../../sketches/level-logos-zork-2-300x.png" alt="Pencil sketch of Zork"></div><h1>Minigame 4</h1><p class="lede">Week 3 &middot; goes with <a href="../../levels/03/">Level 3</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>Find the inverse of <span class="math inline">\(\mathbf{A}
+  =
+  \left[
+    \begin{array}{cc}
+      2 &amp; 0 \\
+      4 &amp; 2 \\
+    \end{array}
+  \right]\)</span> using the Gauss-Jordan row reduction process.</p>
+<p>Clearly show your row operations.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We set up the augmented matrix and work away: <span class="math display">\[[ \, \mathbf{A} \, | \, \mathbf{I} \, ]
+    =
+    \left[
+      \begin{array}{cc|cc}
+        2 &amp; 0 &amp; 1 &amp; 0 \\
+        4 &amp; 2 &amp; 0 &amp; 1 \\
+      \end{array}
+    \right]
+    \;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39;\\ \scriptsize\text{= R2 $-$}\\ \scriptsize\text{$\frac{4}{2}$ R1}\end{array}\;
+    \left[
+      \begin{array}{cc|cc}
+        2 &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; 2 &amp; -2 &amp; 1 \\
+      \end{array}
+    \right]
+    \;\begin{array}{c}\leadsto\\ \scriptsize\text{row 1}&#39;=\text{row 1/(2)}\\ \scriptsize\text{row 2}&#39;=\text{row 2/(2)}\end{array}\;
+    \left[
+      \begin{array}{cc|cc}
+        1 &amp; 0 &amp; 1/2 &amp; 0 \\
+        0 &amp; 1 &amp; -1 &amp; 1/2 \\
+      \end{array}
+    \right]\]</span></p>
+</div></details></li>
+<li><p>Using your answer above, write down the inverse of the following matrix (note: no need to do any row operations; stop if you find yourself getting carried away):</p>
+<p><span class="math inline">\(\mathbf{A}
+  =
+  \left[
+    \begin{array}{cccc}
+      2 &amp; 0 &amp; 0 &amp; 0\\
+      4 &amp; 2 &amp; 0 &amp; 0\\
+      0 &amp; 0 &amp; 2 &amp; 0\\
+      0 &amp; 0 &amp; 4 &amp; 2 \\
+    \end{array}
+  \right]
+  \qquad
+  \Rightarrow
+  \qquad
+  \mathbf{A}^{-1} =\)</span></p>
+<p>Inverses work in blocks.</p></li>
+<li><p>(a) Write down the inverse of <span class="math inline">\(\mathbf{M}\)</span> in terms of the inverses of <span class="math inline">\(\mathbf{A}\)</span>, <span class="math inline">\(\mathbf{B}\)</span>, and <span class="math inline">\(\mathbf{C}\)</span> if <span class="math inline">\(\mathbf{M} = \mathbf{A}\mathbf{B}\mathbf{C}\)</span>. (We’re assuming these four matrices are invertible and of any size, <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span>.)</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Inverses reverse in order: <span class="math display">\[\mathbf{M}^{-1} 
+    =
+    \mathbf{C}^{-1} 
+    \mathbf{B}^{-1} 
+    \mathbf{A}^{-1}\]</span></p>
+</div></details>
+<p>(b) Now write down <span class="math inline">\(B^{-1}\)</span> in terms of the other matrices or their inverses.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>Premultiply by <span class="math inline">\(\mathbf{C}\)</span> and postmultiply by <span class="math inline">\(\mathbf{A}\)</span>. High five adjacent organisms (possibly high three or four). <span class="math display">\[\mathbf{B}^{-1} 
+    =
+    \mathbf{C}
+    \mathbf{M}^{-1} 
+    \mathbf{A}\]</span></p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><a href="../03/">&larr; Minigame 3</a><a href="../05/">Minigame 5 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

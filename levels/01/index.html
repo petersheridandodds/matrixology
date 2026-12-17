@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Level 1: Pong &middot; Matrixology</title>
-<link rel="stylesheet" href="../../assets/style.css?v=1797464926">
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
 </head><body>
-<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
 <main>
-<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-1-300x.png" alt="Pencil sketch of Pong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-2-300x.png" alt="Pencil sketch of Pong"></div><h1>Level 1: Pong (1972)</h1><p class="lede">Week 1 &middot; <a href="https://en.wikipedia.org/wiki/Pong">about the game</a></p><p><b>Episodes:</b> <a href="../../episodes/01a/">1a</a>, <a href="../../episodes/01b/">1b</a>, <a href="../../episodes/02a/">2a</a>, <a href="../../episodes/02b/">2b</a>, <a href="../../episodes/02c/">2c</a>, <a href="../../episodes/02d/">2d</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-1-300x.png" alt="Pencil sketch of Pong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-2-300x.png" alt="Pencil sketch of Pong"></div><h1>Level 1: Pong (1972)</h1><p class="lede">Week 1 &middot; <a href="https://en.wikipedia.org/wiki/Pong">about the game</a></p><p><b>Episodes:</b> <a href="../../episodes/01a/">1a</a>, <a href="../../episodes/01b/">1b</a>, <a href="../../episodes/02a/">2a</a>, <a href="../../episodes/02b/">2b</a>, <a href="../../episodes/02c/">2c</a>, <a href="../../episodes/02d/">2d</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use Python, an AI, or both to check your answers to the pencil-and-paper questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
 <li><p>Compute each <span class="math inline">\(A\vec{x}\)</span> by dot products of the rows with the column vector:<br />
 (a) <span class="math inline">\(\left[
     \begin{array}{ccc}
@@ -241,13 +242,14 @@
       \right].\)</span> Our second pivot is 0 when <span class="math inline">\(a=2\)</span>.</p>
 <p>(Note: when <span class="math inline">\(a=2\)</span>, the row picture is <span class="math inline">\(2x_1 + 2x_2 = b_1\)</span> and <span class="math inline">\(0 = b_2\)</span>. As for <span class="math inline">\(a=0\)</span>, we must have <span class="math inline">\(b_2=0\)</span> for a solution to exist and in that case we will have infinitely many lying on the line <span class="math inline">\(2x_1 + 2x_2 = b_1\)</span>.)</p>
 </div></details></li>
-<li><p>Note: For Matlab questions, please just write down the answers you obtain—no need to print anything out.</p>
-<p>Solve the following system directly using Matlab: <span class="math display">\[\begin{array}{ccccc}
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see. Just write down the answers you obtain.</p>
+<p>Solve the following system directly with the computer: <span class="math display">\[\begin{array}{ccccc}
     x_1 &amp; + &amp; 3x_2 &amp; = &amp; -9 \\
     3x_1 &amp; + &amp; x_2  &amp; = &amp; 5.\\
   \end{array}\]</span></p>
-<p>Do this by first rewriting the system as <span class="math inline">\(A \vec{x} = \vec{b}\)</span> and then solve using Matlab’s backslash operator:</p>
-<pre><code>&gt;&gt; x = A \ b</code></pre>
+<p>Do this by first rewriting the system as <span class="math inline">\(A \vec{x} = \vec{b}\)</span> and then solve using NumPy’s linear solver:</p>
+<pre><code>import numpy as np
+x = np.linalg.solve(A, b)</code></pre>
 <p>Note: <span class="math inline">\(A\)</span> is a very special kind of matrix. More later.</p>
 <details class="solution"><summary>Show solution</summary><div class="sol">
 <p><span class="math inline">\(A = 
@@ -259,27 +261,28 @@
     \right]\)</span> and <span class="math inline">\(\vec{b}
   = 
   \left[\begin{array}{c}-9 \cr 5\end{array}\right]\)</span>.</p>
-<p>Enter into Matlab as follows:<br />
-<code> &gt;&gt; A = [ 1 3 ; 3 1 ];</code><br />
-<code>&gt;&gt; b = [-9 ; 5]; </code></p>
-<p>Using Matlab, we find: <span class="math inline">\(\vec{x}
+<p>Enter into Python as follows:<br />
+<code> A = np.array([[1, 3], [3, 1]])</code><br />
+<code>b = np.array([-9, 5]) </code></p>
+<p>Using Python, we find: <span class="math inline">\(\vec{x}
   =
   \left[\begin{array}{c}3 \cr -4\end{array}\right],\)</span> which checks out.</p>
 </div></details></li>
-<li><p>Let <span class="math inline">\(H\)</span> denote the <span class="math inline">\(n \times n\)</span> Hilbert matrix, whose <span class="math inline">\((i,j)\)</span> entry is <span class="math inline">\(1 / (i+j -1)\)</span>. Write a matlab program to solve <span class="math inline">\(H\vec{x} =
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
+<p>Let <span class="math inline">\(H\)</span> denote the <span class="math inline">\(n \times n\)</span> Hilbert matrix, whose <span class="math inline">\((i,j)\)</span> entry is <span class="math inline">\(1 / (i+j -1)\)</span>. Write a Python program to solve <span class="math inline">\(H\vec{x} =
   \vec{b}\)</span> where <span class="math inline">\(\vec{b}\)</span> is the length <span class="math inline">\(n\)</span> vector of all ones, for <span class="math inline">\(n = 2, 5,
   10\)</span>.</p>
-<p>Help 1—generate <span class="math inline">\(H\)</span> of size <span class="math inline">\(n \times n\)</span> with the built-in Matlab command <strong>hilb</strong>:</p>
-<pre><code>&gt;&gt; n = 10;
-&gt;&gt; H = hilb(n);</code></pre>
-<p>See <a href="http://www.mathworks.com/help/matlab/ref/hilb.html" class="uri">http://www.mathworks.com/help/matlab/ref/hilb.html</a> for more.</p>
+<p>Help 1—generate <span class="math inline">\(H\)</span> of size <span class="math inline">\(n \times n\)</span> with the SciPy command <strong>hilbert</strong>:</p>
+<pre><code>from scipy.linalg import hilbert
+n = 10
+H = hilbert(n)</code></pre>
+<p>See <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.hilbert.html" class="uri">https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.hilbert.html</a> for more.</p>
 <p>Help 2—generate <span class="math inline">\(\vec{b}\)</span> using <strong>ones</strong>:</p>
-<pre><code>&gt;&gt; n = 10;
-&gt;&gt; b = ones(n,1);</code></pre>
-<p>Help 3—You will need to use use the backslash command <span class="math inline">\(x = H \backslash b\)</span>.</p>
+<pre><code>b = np.ones(n)</code></pre>
+<p>Help 3—You will need <code>x = np.linalg.solve(H, b)</code>.</p>
 <p>Observation for later: If we solved this problem by hand, <span class="math inline">\(\vec{x}\)</span> would contain only integers.</p>
 <details class="solution"><summary>Show solution</summary><div class="sol">
-<p>Matlab’s output <span class="math inline">\(\vec{x}_c\)</span> is shown below for each <span class="math inline">\(n\)</span>. Surprisingly, for <span class="math inline">\(n = 10\)</span>, only the leading three digits in the computed solution vector <span class="math inline">\(\vec{x}_c\)</span> are correct. The computed solution <span class="math inline">\(\vec{x}_c\)</span> grows away from the true solution to the problem <span class="math inline">\(H\vec{x} = \vec{b}\)</span> at a rate of roughly one digit for each dimension <span class="math inline">\(n\)</span>. This is a consequence of the rows and columns of the Hilbert matrix being so close to linearly dependent (pivots close to 0). Gaussian elimination is an unstable algorithm for matrices of this type.</p>
+<p>Python’s output <span class="math inline">\(\vec{x}_c\)</span> is shown below for each <span class="math inline">\(n\)</span>. Surprisingly, for <span class="math inline">\(n = 10\)</span>, only the leading three digits in the computed solution vector <span class="math inline">\(\vec{x}_c\)</span> are correct. The computed solution <span class="math inline">\(\vec{x}_c\)</span> grows away from the true solution to the problem <span class="math inline">\(H\vec{x} = \vec{b}\)</span> at a rate of roughly one digit for each dimension <span class="math inline">\(n\)</span>. This is a consequence of the rows and columns of the Hilbert matrix being so close to linearly dependent (pivots close to 0). Gaussian elimination is an unstable algorithm for matrices of this type.</p>
 <p><strong>(a)</strong> <span class="math inline">\(n=2\)</span>: <span class="math inline">\(\vec{x}_c=
   \left[\begin{array}{c}-2 \cr 6\end{array}\right]\)</span></p>
 <p><strong>(b)</strong> <span class="math inline">\(n=5\)</span>: <span class="math inline">\(\vec{x}_c=

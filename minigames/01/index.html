@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 1 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-1-300x.png" alt="Pencil sketch of Pong"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pong-2-300x.png" alt="Pencil sketch of Pong"></div><h1>Minigame 1</h1><p class="lede">Week 1 &middot; goes with <a href="../../levels/01/">Level 1</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><ol>
+<li><p>Re-express the following system in the column picture format: <span class="math display">\[\begin{aligned}
+      \nonumber
+      \begin{array}{ccccc}
+        -x_1 &amp; + &amp; 7x_2 &amp; = &amp; -1, \\
+        &amp;  &amp; 3x_2  &amp; = &amp; 73, \\
+        -4x_1 &amp; + &amp; 2x_2  &amp; = &amp; 17.\\
+      \end{array}
+      
+      &amp;&amp;
+\end{aligned}\]</span></p></li>
+<li><p>Re-express the above system in the matrix picture format:</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\left[
+        \begin{array}{cc}
+          -1 &amp; 7\\
+          0 &amp; 3 \\
+          -4 &amp; 2\\
+        \end{array}
+      \right]
+      \left[
+        \begin{array}{c}
+          x_1 \\
+          x_2 \\
+        \end{array}
+      \right]
+      =
+      \left[
+        \begin{array}{c}
+          -1 \\
+          73 \\
+          17 \\
+        \end{array}
+      \right]\]</span></p>
+</div></details></li>
+<li><p>Re-express the following system in the row picture format: <span class="math display">\[\begin{aligned}
+      \nonumber
+      \left[
+        \begin{array}{ccc}
+          7 &amp; -9 &amp; 2 \\
+          1 &amp; 7 &amp; \mbox{☕} \\
+        \end{array}
+      \right]
+      \left[
+        \begin{array}{c}
+          x_1 \\
+          x_2 \\
+          x_3 \\
+        \end{array}
+      \right]
+      =
+      \left[
+        \begin{array}{c}
+          17 \\
+          37 \\
+        \end{array}
+      \right]
+      
+      &amp;&amp;
+\end{aligned}\]</span></p></li>
+</ol></li>
+<li><p>Solve the following system using elimination and back substitution. Use the augmented matrix and show your row operations clearly. <span class="math display">\[\begin{array}{ccccc}
+        -x_1 &amp; + &amp; 5x_2 &amp; = &amp; -13, \\
+        2x_1 &amp; + &amp; 5x_2  &amp; = &amp; -4. \\
+  \end{array}\]</span></p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math display">\[\left[
+      \begin{array}{cc|c}
+        -1 &amp; 5 &amp; -13 \\
+        2 &amp; 5 &amp; -4\\
+      \end{array}
+    \right]
+    \;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39;\\ \scriptsize\text{= R2 $-$}\\ \scriptsize\text{$\left(\frac{2}{-1}\right)$ R1}\end{array}\;
+    \left[
+      \begin{array}{cc|c}
+        -1 &amp; 5 &amp; -13 \\
+        0   &amp;  15 &amp; -30\\
+      \end{array}
+    \right].\]</span> The second row gives us <span class="math inline">\(15 x_2 = -30\)</span> and therefore <span class="math inline">\(x_2 = -2\)</span>.</p>
+<p>Back substitution—the first row is now <span class="math inline">\(-x_2  + 5(-2) = -13\)</span> which gives <span class="math inline">\(x_2 = 3\)</span>.</p>
+<p>We check the answer works …Yes!</p>
+</div></details></li>
+</ol>
+</div><nav class="pager"><span></span><a href="../02/">Minigame 2 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>

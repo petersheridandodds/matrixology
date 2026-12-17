@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Level 8: Pitfall! &middot; Matrixology</title>
-<link rel="stylesheet" href="../../assets/style.css?v=1797464926">
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
 </head><body>
-<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
 <main>
-<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-1-300x.png" alt="Pencil sketch of Pitfall"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-2-300x.png" alt="Pencil sketch of Pitfall"></div><h1>Level 8: Pitfall! (1982)</h1><p class="lede">Week 10</p><p><b>Episodes:</b> <a href="../../episodes/18a/">18a</a>, <a href="../../episodes/18b/">18b</a>, <a href="../../episodes/18c/">18c</a>, <a href="../../episodes/18d/">18d</a>, <a href="../../episodes/18e/">18e</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><p><strong>Note:</strong> Most of what you need to know to get through this level is covered in Episodes 18a, 18b, 18c, 18d, and 18e starting here: <a href="http://www.uvm.edu/pdodds/teaching/courses/2016-08UVM-122/episodes/18a/">http://www.uvm.edu/pdodds/teaching/courses/2016-08UVM-122/episodes/18a/</a></p>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-1-300x.png" alt="Pencil sketch of Pitfall"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-2-300x.png" alt="Pencil sketch of Pitfall"></div><h1>Level 8: Pitfall! (1982)</h1><p class="lede">Week 10</p><p><b>Episodes:</b> <a href="../../episodes/18a/">18a</a>, <a href="../../episodes/18b/">18b</a>, <a href="../../episodes/18c/">18c</a>, <a href="../../episodes/18d/">18d</a>, <a href="../../episodes/18e/">18e</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use Python, an AI, or both to check your answers to the pencil-and-paper questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><p><strong>Note:</strong> Most of what you need to know to get through this level is covered in Episodes 18a, 18b, 18c, 18d, and 18e starting here: <a href="http://www.uvm.edu/pdodds/teaching/courses/2016-08UVM-122/episodes/18a/">http://www.uvm.edu/pdodds/teaching/courses/2016-08UVM-122/episodes/18a/</a></p>
 <ol>
 <li><p>Using row operations, turn the following two determinants into some number multiplying the determinant of the identity matrix <span class="math inline">\(\mathbf{I}\)</span>. Remember that we showed that the normal row operation of adding a multiple of one row to another does not change the value of a determinant. However, if you divide a row or column by a number, you have to keep this number out the front (multilinearity), and if you swap two rows or swap two columns, the determinant’s sign changes.</p>
 <p>(a) <span class="math inline">\(\left|
@@ -454,7 +455,7 @@ and (f) <span class="math inline">\(|\mathbf{U}^{-1}\mathbf{L}^{-1}\mathbf{A}| =
     \sqrt{(a-c)^2 + 4b^2)}
   \right).\]</span> What we’re worried about here is what’s under the square root sign. If this is negative, then the eigenvalues will be complex numbers and we will be sad. As we can see, we have the sum of two squares, which must always be <span class="math inline">\(\ge 0\)</span>. We are happy.</p>
 </div></details></li>
-<li><p>Matlab question:</p>
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
 <ol>
 <li><p>For the matrix given in question 2, <span class="math display">\[\mathbf{A} = 
     \left[
@@ -464,20 +465,20 @@ and (f) <span class="math inline">\(|\mathbf{U}^{-1}\mathbf{L}^{-1}\mathbf{A}| =
         -1 &amp; 0 &amp; 0 &amp; 3 \\
         0 &amp; 2 &amp; 0 &amp; 7 \\
       \end{array}
-    \right],\]</span> use Matlab to find the determinant.</p></li>
+    \right],\]</span> use the computer to find the determinant (<code>np.linalg.det</code>).</p></li>
 <li><p>Find the determinant of <span class="math inline">\(\frac{1}{2} \mathbf{A}\)</span>.</p></li>
 <li><p>Find the determinant of <span class="math inline">\(\mathbf{A}^{-1}\)</span>.</p></li>
 </ol>
 <p>Note how all values are what you should expect to find.</p>
 <details class="solution"><summary>Show solution</summary><div class="sol">
 <ol>
-<li><p>Matlab says it’s still 36.</p></li>
+<li><p>The computer says it’s 36.</p></li>
 <li><p>2.25 (<span class="math inline">\(1/16|\mathbf{A}| = 36/2^4\)</span>).</p></li>
 <li><p>1/36 = 0.0278. Reciprocal of <span class="math inline">\(|\mathbf{A}|\)</span>.</p></li>
 </ol>
 </div></details></li>
-<li><p>Matlab question:</p>
-<p>Find the inverse of <span class="math inline">\(\mathbf{A}\)</span> given in question 2 by using the cofactor approach in question 6. Use Matlab to determine the 16 elements in the cofactor matrix and form the inverse according to our formula:</p>
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
+<p>Find the inverse of <span class="math inline">\(\mathbf{A}\)</span> given in question 2 by using the cofactor approach in question 6. Use the computer to determine the 16 elements in the cofactor matrix and form the inverse according to our formula:</p>
 <p><span class="math inline">\(\mathbf{A}^{-1} = \frac{1}{|\mathbf{A}|} \mathbf{C}^{\rm T}\)</span>.</p>
 <details class="solution"><summary>Show solution</summary><div class="sol">
 <p>A small script looping over the minor matrices gives: <span class="math display">\[\mathbf{A}^{-1} = 

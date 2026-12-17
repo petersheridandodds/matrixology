@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Level 9: Q*bert &middot; Matrixology</title>
-<link rel="stylesheet" href="../../assets/style.css?v=1797464926">
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
 </head><body>
-<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../notes/">Notes</a></nav></header>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/" class=on>Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
 <main>
-<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-1-300x.png" alt="Pencil sketch of Qbert"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-2-300x.png" alt="Pencil sketch of Qbert"></div><h1>Level 9: Q*bert (1982)</h1><p class="lede">Week 11</p><p><b>Episodes:</b> <a href="../../episodes/17a/">17a</a>, <a href="../../episodes/17b/">17b</a>, <a href="../../episodes/19a/">19a</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use heavy machinery (Matlab, Python, Julia) to check answers to the non-computational questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
+<p class="crumbs"><a href="../">Levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-1-300x.png" alt="Pencil sketch of Qbert"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-2-300x.png" alt="Pencil sketch of Qbert"></div><h1>Level 9: Q*bert (1982)</h1><p class="lede">Week 11</p><p><b>Episodes:</b> <a href="../../episodes/17a/">17a</a>, <a href="../../episodes/17b/">17b</a>, <a href="../../episodes/19a/">19a</a></p><div class="rules"><p>All questions are worth 3 points unless marked otherwise. Show all your working clearly: mathematical writing is just writing, and should be readable. You may use Python, an AI, or both to check your answers to the pencil-and-paper questions.</p><p>Each solution is folded away under its problem. Have a real go first.</p></div><div class="problems"><ol>
 <li><p>Diagonalize the Fibonacci matrix <span class="math inline">\(A = 
   \left[
     \begin{array}{cc}
@@ -593,43 +594,41 @@ To do this, we use the Taylor expansion for the exponential: <span class="math d
     \right].\]</span></p></li>
 </ol>
 </div></details></li>
-<li><p>Matlab question:</p>
-<p>Use Matlab to compute the exponentials of the matrices given in the previous question for <span class="math inline">\(t=1\)</span>. Check your formulas from question 8 match.</p>
-<pre><code>&gt;&gt; A = [ 1 2 ; 2 1 ];
-&gt;&gt; expm(A)</code></pre>
-<p>Note: please use <code>expm</code>, not <code>exp</code>.</p>
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
+<p>Use SciPy’s <code>expm</code> to compute the exponentials of the matrices given in the previous question for <span class="math inline">\(t=1\)</span>. Check your formulas from question 8 match.</p>
+<pre><code>import numpy as np
+from scipy.linalg import expm
+A = np.array([[1, 2], [2, 1]])
+expm(A)</code></pre>
+<p>Note: please use <code>expm</code>, not <code>np.exp</code> (which just exponentiates each entry).</p>
 <details class="solution"><summary>Show solution</summary><div class="sol">
-<pre><code>&gt;&gt; expm([ 2 0 ; 0 -3 ])
-ans =
-    7.3891         0
-         0    0.0498</code></pre>
+<pre><code>&gt;&gt;&gt; expm(np.array([[2, 0], [0, -3]]))
+array([[7.3891, 0.    ],
+       [0.    , 0.0498]])</code></pre>
 <p>Check:</p>
-<pre><code>&gt;&gt; [exp(2), 0 ; 0, exp(-3)]                                                         
-ans =
-    7.3891         0
-         0    0.0498</code></pre>
-<pre><code>&gt;&gt; expm([ 1 2 ; 2 1 ]) 
-ans =
-   10.2267    9.8588
-    9.8588   10.2267</code></pre>
+<pre><code>&gt;&gt;&gt; np.array([[np.exp(2), 0], [0, np.exp(-3)]])
+array([[7.3891, 0.    ],
+       [0.    , 0.0498]])</code></pre>
+<pre><code>&gt;&gt;&gt; expm(np.array([[1, 2], [2, 1]]))
+array([[10.2267,  9.8588],
+       [ 9.8588, 10.2267]])</code></pre>
 <p>Check:</p>
-<pre><code>&gt;&gt; .5* [exp(3) + exp(-1), exp(3) - exp(-1); exp(3) - exp(-1), exp(3) + exp(-1) ]
-ans =
-   10.2267    9.8588
-    9.8588   10.2267</code></pre>
+<pre><code>&gt;&gt;&gt; e3, em1 = np.exp(3), np.exp(-1)
+&gt;&gt;&gt; 0.5 * np.array([[e3 + em1, e3 - em1], [e3 - em1, e3 + em1]])
+array([[10.2267,  9.8588],
+       [ 9.8588, 10.2267]])</code></pre>
 </div></details></li>
-<li><p>Matlab question.</p>
-<p>Use Matlab to compute the eigenvalues and eigenvectors for <span class="math inline">\(\mathbf{A}\)</span> given in question 5. Check you obtain the same as your pencil and paper calculations.</p>
+<li><p><strong>Computing question:</strong> Use Python, or ask an AI to run it, or do both! Then explain what you see.</p>
+<p>Use the computer to compute the eigenvalues and eigenvectors for <span class="math inline">\(\mathbf{A}\)</span> given in question 5. Check you obtain the same as your pencil and paper calculations.</p>
 <details class="solution"><summary>Show solution</summary><div class="sol">
-<pre><code>&gt;&gt; [V,D] = eig([1 0 2; 0 -1 -2; 2 -2 0])
-V =
-   -0.3333    0.6667   -0.6667
-    0.6667    0.6667    0.3333
-    0.6667   -0.3333   -0.6667
-D =
-   -3.0000         0         0
-         0   -0.0000         0
-         0         0    3.0000</code></pre>
+<pre><code>&gt;&gt;&gt; w, V = np.linalg.eigh(np.array([[1, 0, 2], [0, -1, -2], [2, -2, 0]]))
+&gt;&gt;&gt; w
+array([-3.,  0.,  3.])
+&gt;&gt;&gt; V
+array([[ 0.3333, -0.6667,  0.6667],
+       [-0.6667, -0.6667, -0.3333],
+       [-0.6667,  0.3333,  0.6667]])
+(Eigenvectors are the columns of V; each is only fixed up to sign.)</code></pre>
 <p>Excellent.</p>
 </div></details></li>
 <li><p>(Bonus question, 1 point)</p>

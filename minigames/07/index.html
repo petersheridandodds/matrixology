@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minigame 7 &middot; Matrixology</title>
+<link rel="stylesheet" href="../../assets/style.css?v=1797468912">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:{'\\mbox':'\\text{#1}'},strict:false})"></script>
+</head><body>
+<header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/" class=on>Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
+<main>
+<p class="crumbs"><a href="../">Minigames</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-asteroids-1-300x.png" alt="Pencil sketch of Asteroids"><img class="sketch" loading="lazy" src="../../sketches/level-logos-asteroids-2-300x.png" alt="Pencil sketch of Asteroids"></div><h1>Minigame 7</h1><p class="lede">Week 5 &middot; goes with <a href="../../levels/04/">Level 4</a></p><div class="rules"><p>A short one, done at the end of a class session in five minutes. Watch that week&rsquo;s episodes first. All questions are worth 3 points.</p></div><div class="problems"><ol>
+<li><p>What are the four kinds of subspaces of <span class="math inline">\(R^3\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\(R^3\)</span>, any plane through the origin, any line through the origin, and <span class="math inline">\(\{\vec{0}\}\)</span>.</p>
+</div></details></li>
+<li><ol>
+<li><p>Find the Column space <span class="math inline">\(C(\mathbf{A})\)</span> for <span class="math inline">\(\mathbf{A}
+    =
+    \left[
+      \begin{array}{cc}
+        2 &amp; 2 \\
+        4 &amp; 4 \\
+      \end{array}
+    \right].\)</span> Do so by solving <span class="math inline">\(\mathbf{A}\vec{x}=\vec{b}\)</span> for general <span class="math inline">\(\vec{b}\)</span>.</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p><span class="math inline">\([ \mathbf{A}\, |\, \vec{b} \,]
+      =
+      \left[
+        \begin{array}{cc|c}
+          2 &amp; 2 &amp; b_1 \\
+          4 &amp; 4 &amp; b_2 \\
+        \end{array}
+      \right]
+      \;\begin{array}{c}\leadsto\\ \scriptsize\text{R2}&#39;\\ \scriptsize\text{= R2 $-$}\\ \scriptsize\frac{4}{2}\cdot\text{R1}\end{array}\;
+      \left[
+        \begin{array}{cc|c}
+          2 &amp; 2 &amp; b_1 \\
+          0 &amp; 0 &amp; b_2 - 2b_1 \\
+        \end{array}
+      \right].\)</span> A solution is only possible if <span class="math inline">\(b_2 = 2 b_1\)</span>. We therefore have <span class="math inline">\(\vec{b}
+      =
+      \left[
+        \begin{array}{c}
+          b_1 \\
+          b_2 \\
+        \end{array}
+      \right]
+      =
+      \left[
+        \begin{array}{c}
+          b_1 \\
+          2b_1 \\
+        \end{array}
+      \right]
+      =
+      b_1
+      \left[
+        \begin{array}{c}
+          1 \\
+          2 \\
+        \end{array}
+      \right]\)</span> where <span class="math inline">\(b_1 \in R\)</span>. The Column Space of <span class="math inline">\(\mathbf{A}\)</span> is the line in <span class="math inline">\(R^2\)</span> traced out by all multiples of <span class="math inline">\(\left[
+        \begin{array}{c}
+          1 \\
+          2 \\
+        \end{array}
+      \right].\)</span> This makes sense given the simple form of <span class="math inline">\(\mathbf{A}\)</span>. In set notation: <span class="math display">\[C(\mathbf{A})
+      =
+      \left\{
+        \left.
+          \vec{y} \in R^2 
+        \right|
+        \vec{y} 
+        = 
+        c
+        \left[
+          \begin{array}{c}
+            1 \\
+            2 \\
+          \end{array}
+        \right],
+        c \in R
+      \right\}\]</span></p>
+</div></details></li>
+<li><p>What is <span class="math inline">\(\mathbf{A}\)</span>’s rank?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>There is one pivot column so <span class="math inline">\(r = 1\)</span>.</p>
+</div></details></li>
+<li><p>What is the Reduced Row Echelon Form of <span class="math inline">\(\mathbf{A}\)</span>, <span class="math inline">\(\mathbf{R}_{\mathbf{A}}\)</span>?</p>
+<details class="solution"><summary>Show solution</summary><div class="sol">
+<p>We divide through the mostly reduced form we found above in (a) by the first pivot, <span class="math inline">\(D_1 = 2\)</span> to obtain: <span class="math inline">\(\mathbf{R}_{\mathbf{A}}
+      =
+      \left[
+        \begin{array}{cc}
+          1 &amp; 1 \\
+          0 &amp; 0 \\
+        \end{array}
+      \right].\)</span></p>
+</div></details></li>
+</ol></li>
+</ol>
+</div><nav class="pager"><a href="../06/">&larr; Minigame 6</a><a href="../08/">Minigame 8 &rarr;</a></nav>
+</main>
+<footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
+Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
+Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</footer>
+</body></html>
