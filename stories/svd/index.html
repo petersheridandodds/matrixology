@@ -50,7 +50,7 @@ a{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.step>div,.fig .panel{transition:none}}
 </style>
 </head>
-<body><link rel="stylesheet" href="../../assets/style.css?v=1797480189"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a><a href="../../stories/" class=on>Stories of the Matrix</a><a href="../../things/">Things</a></nav></header>
+<body><link rel="stylesheet" href="../../assets/style.css?v=1797480189"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a><a href="../../stories/" class=on>Stories of the Matrix</a><a href="../../things/">More things</a></nav></header>
 <div class="intro">
   <p class="kicker">Matrixology · Ascendence of the Matrix</p>
   <h1>Singular Value Decomposition</h1>
@@ -131,28 +131,16 @@ a{color:var(--blue)}
       <p>This is the HITS algorithm: The SVD, ranking the web.</p>
     </div></section>
 
-    <section class="step" data-panel="pic" data-pic="einstein" data-k="60"><div>
+    <section class="step" data-panel="pic" data-pic="tartan" data-k="1"><div>
       <h2>A picture is a matrix</h2>
-      <p>Here's Einstein as a matrix: 80 rows and 60 columns of grey levels, from 0 for black to 255 for white.</p>
-      <p>That's 4,800 numbers.</p>
-    </div></section>
-
-    <section class="step" data-panel="pic" data-pic="einstein" data-k="1" data-only="1"><div>
-      <h2>Layers</h2>
-      <p>The SVD writes this matrix as a sum of rank-one layers, biggest first:</p>
+      <p>Every pixel is a number, so every picture is a matrix.</p>
+      <p>The SVD writes any matrix as a sum of rank-one layers, biggest first:</p>
       \[\mathbf{A} = \sum_{i=1}^{r} \sigma_i \hat{u}_i \hat{v}_i^{\rm T}, \qquad \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0.\]
-      <p>Here's the first and biggest layer on its own, \(\sigma_1 \hat{u}_1 \hat{v}_1^{\rm T}\). It's one column times one row, so all it can make is a grid.</p>
-    </div></section>
-
-    <section class="step long" data-panel="pic" data-pic="einstein" data-scrub="1"><div>
-      <h2>Layer upon layer</h2>
-      <p>Now scroll, and watch the layers pile up.</p>
-      <p>Keeping \(k\) layers takes \(k(m+n+1)\) numbers instead of \(mn\). Einstein is recognisable long before we've used all 4,800.</p>
     </div></section>
 
     <section class="step" data-panel="pic" data-pic="tartan" data-k="1"><div>
       <h2>And now for the Exciting Scottish Fabric Image Guessing Game</h2>
-      <p>Here's a new mystery picture. Just its first layer, the \(\sigma_1\) grid.</p>
+      <p>Here's a mystery picture. Just its first layer, the \(\sigma_1\) grid.</p>
       <p>Can you guess the final image?</p>
     </div></section>
 
@@ -196,8 +184,54 @@ a{color:var(--blue)}
     <section class="step" data-panel="pic" data-pic="tartan-colour"><div>
       <h2>Clan MacLeod</h2>
       <p>The MacLeod tartan. In colour, red, green and blue each get their own SVD, and a handful of layers is all it takes.</p>
-      <p>Our quest is complete. And as the monks would say, it's really just a beginning.</p>
+      <p>What's amazing is that every picture (and much more) can be made out of layers of Scottish tartan.</p>
     </div></section>
+
+    <section class="step" data-panel="pic" data-pic="einstein" data-k="1"><div>
+      <h2>Round two</h2>
+      <p>Another mystery picture, using the same rules. Here's its first layer.</p>
+      <p>Can you guess this one?</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="einstein" data-k="2"><div>
+      <h2>Two layers.</h2>
+      <p>Hmm.</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="einstein" data-k="3"><div>
+      <h2>Three layers.</h2>
+      <p>Something is emerging.</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="einstein" data-k="5"><div>
+      <h2>Five layers.</h2>
+      <p>A face, perhaps?</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="einstein" data-k="10"><div>
+      <h2>Ten layers.</h2>
+      <p>Any guesses?</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="einstein" data-k="20"><div>
+      <h2>Twenty layers.</h2>
+      <p>Surely now.</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="einstein" data-k="60"><div>
+      <h2>Einstein!</h2>
+      <p>Albert Einstein, as an 80 by 60 matrix: 4,800 numbers.</p>
+      <p>Twenty layers took \(k(m+n+1) = 20 \times 141 = 2{,}820\) numbers, and he was recognisable well before that.</p>
+    </div></section>
+
+    <section class="step" data-panel="bp" data-bp="4"><div>
+      <h2>Our quest is complete.</h2>
+    </div></section>
+
+    <section class="step" data-panel="bp" data-bp="4"><div>
+      <h2>But a Perishing Monk whispers to you: &ldquo;It&rsquo;s only just beginning.&rdquo;</h2>
+    </div></section>
+
   </div>
 
   <div class="fig" aria-live="polite">
@@ -389,6 +423,7 @@ async function pic(key, p, fixedK, only) {
     : only ? 'Layer 1 alone: σ₁ û₁ v̂₁ᵀ'
     : key === 'einstein' && k >= 60 ? `The original: ${m} &times; ${n} = ${(m * n).toLocaleString()} numbers`
     : key === 'tartan' ? `<b>${k}</b> layer${k > 1 ? 's' : ''} of tartan`
+    : key === 'einstein' && fixedK ? `<b>${k}</b> layer${k > 1 ? 's' : ''}`
     : `<b>k = ${k}</b> layer${k > 1 ? 's' : ''}: ${Math.round(100 * k * (m + n + 1) / (m * n))}% of the numbers`;
 }
 
