@@ -33,7 +33,7 @@ body{margin:0;color:var(--ink);font:18px/1.65 "Iowan Old Style","Palatino Linoty
 .fig .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .5s;pointer-events:none}
 .fig .panel.on{opacity:1;pointer-events:auto}
 .fig svg{width:100%;max-height:100%;height:auto}
-.fig img.sketch{max-width:100%;max-height:72vh;mix-blend-mode:multiply}
+.fig img.sketch{width:100%;height:auto;max-height:78vh;object-fit:contain;mix-blend-mode:multiply}
 .fig canvas{max-width:100%;max-height:70vh;width:auto;height:auto;image-rendering:pixelated;border-radius:6px;box-shadow:0 2px 14px #0002;background:#ddd}
 .cap{font:600 1rem system-ui,sans-serif;color:var(--soft);margin-top:.8rem;text-align:center;min-height:1.5em}
 .cap b{color:var(--red);font-size:1.3rem}
@@ -50,7 +50,7 @@ a{color:var(--blue)}
  .scrolly{display:flex;flex-direction:column}
  .fig{order:-1;position:sticky;top:0;height:52vh;background:var(--paper);z-index:2;border-bottom:1px solid var(--grid)}
  .fig canvas{max-height:40vh}
- .fig img.sketch{max-height:44vh}
+ .fig img.sketch{max-height:48vh}
  .eqs{font-size:1rem}
  .steps{padding-top:2vh}
  .step{min-height:70vh}
