@@ -176,3 +176,4 @@ section.bigpicture-wrap h2,section.how h2,section.voices h2{margin-top:.4rem}
 .problems>ol>li>:first-child{margin-top:0}.problems>ol>li>:last-child{margin-bottom:0}
 figure.melvin{margin:1.4rem auto;max-width:620px}figure.melvin img{width:100%;height:auto;display:block}
 p.zenodo{margin:0 0 1rem;font:600 .95rem system-ui,sans-serif}
+img.notfound{display:block;width:min(100%,360px);margin:1rem auto;mix-blend-mode:multiply}
