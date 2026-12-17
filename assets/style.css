@@ -153,3 +153,4 @@ details.solution .sol{border-left:4px solid var(--red);background:#fff8f4;paddin
 .eplist .t-lvl .tsketch{background:#fff;mix-blend-mode:normal;border-radius:2px}
 .eplist .t-chal a,.eplist .t-boss a{background:var(--red);border-color:var(--red);color:#fff}.eplist .t-chal b,.eplist .t-boss b{color:#fff}
 .eplist .t-chal .tsketch,.eplist .t-boss .tsketch{background:#fff;mix-blend-mode:normal;border-radius:2px}
+.week .eplist+.eplist{margin-top:.6rem}
