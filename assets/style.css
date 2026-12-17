@@ -136,3 +136,20 @@ details.solution .sol{border-left:4px solid var(--red);background:#fff8f4;paddin
 .tag.lvl{background:var(--cc);color:#fff}
 .tag.chal,.tag.boss{background:var(--red);border-color:var(--red);color:#fff}
 .tag:hover{filter:brightness(1.1)}
+/* version picker on challenge levels and the final boss */
+.versions{display:flex;gap:0;margin:1.4rem 0 .4rem;border-bottom:3px solid var(--ink)}
+.vtab{font:600 1rem system-ui,sans-serif;padding:.6rem 1.3rem;min-height:44px;text-decoration:none;color:var(--ink);
+ border:2px solid var(--ink);border-bottom:0;margin-right:-2px;background:var(--card)}
+.vtab:hover{color:var(--red)}
+.vtab.on{background:var(--ink);color:#fff}
+.vtab.on::before{content:"\2713  "}
+.exam{margin-top:1.2rem}
+.versions{scroll-margin-top:5rem}
+/* minigame / level / challenge tiles: same size as episode tiles */
+.eplist .tsketch{width:120px;aspect-ratio:16/9;object-fit:contain;flex:none;background:var(--paper);mix-blend-mode:multiply;display:block}
+.eplist li[class^="t-"] a{border-color:var(--cc,#e2dac4);border-width:2px}
+.eplist .t-mini b{color:var(--cc,var(--blue))}
+.eplist .t-lvl a{background:var(--cc,var(--blue));color:#fff}.eplist .t-lvl b{color:#fff}
+.eplist .t-lvl .tsketch{background:#fff;mix-blend-mode:normal;border-radius:2px}
+.eplist .t-chal a,.eplist .t-boss a{background:var(--red);border-color:var(--red);color:#fff}.eplist .t-chal b,.eplist .t-boss b{color:#fff}
+.eplist .t-chal .tsketch,.eplist .t-boss .tsketch{background:#fff;mix-blend-mode:normal;border-radius:2px}

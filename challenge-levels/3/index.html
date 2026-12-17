@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Challenge level 3 &middot; Matrixology</title>
-<link rel="stylesheet" href="../../assets/style.css?v=1797469256">
+<link rel="stylesheet" href="../../assets/style.css?v=1797469609">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -11,7 +11,7 @@
 </head><body>
 <header><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/" class=on>Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../notes/">Notes</a></nav></header>
 <main>
-<p class="crumbs"><a href="../">Challenge levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-galaga-1-300x.png" alt="Pencil sketch of Galaga"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-1-300x.png" alt="Pencil sketch of Pitfall"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-1-300x.png" alt="Pencil sketch of Qbert"></div><h1>Challenge level 3</h1><p class="lede">Week 12. Covers levels 7&ndash;9: <a href="../../levels/07/">Level 7</a>, <a href="../../levels/08/">Level 8</a>, <a href="../../levels/09/">Level 9</a>.</p><p><b>Episodes:</b> <a href="../../episodes/16a/">16a</a>, <a href="../../episodes/16b/">16b</a>, <a href="../../episodes/16c/">16c</a>, <a href="../../episodes/16d/">16d</a>, <a href="../../episodes/16e/">16e</a>, <a href="../../episodes/17a/">17a</a>, <a href="../../episodes/17b/">17b</a>, <a href="../../episodes/18a/">18a</a>, <a href="../../episodes/18b/">18b</a>, <a href="../../episodes/18c/">18c</a>, <a href="../../episodes/18d/">18d</a>, <a href="../../episodes/18e/">18e</a>, <a href="../../episodes/19a/">19a</a></p><p>There are 3 versions. Pick one and take it under real conditions, or do them all. Solutions are folded away under every problem.</p><div class="rules"><p>Total points: 24 (3 points per question); Time allowed: 75 minutes. Smile.</p><p>Current brains only: no notes, calculators or similar gadgets. For full points, show all your working clearly.</p></div><p class="versions"><a class="button ghost small" href="#version-1">Version 1</a> <a class="button ghost small" href="#version-2">Version 2</a> <a class="button ghost small" href="#version-3">Version 3</a></p><section class="exam" id="version-1"><h2>Challenge level 3, version 1</h2><div class="problems"><ol>
+<p class="crumbs"><a href="../">Challenge levels</a></p><div class="sketches big"><img class="sketch" loading="lazy" src="../../sketches/level-logos-galaga-1-300x.png" alt="Pencil sketch of Galaga"><img class="sketch" loading="lazy" src="../../sketches/level-logos-pitfall-1-300x.png" alt="Pencil sketch of Pitfall"><img class="sketch" loading="lazy" src="../../sketches/level-logos-qbert-1-300x.png" alt="Pencil sketch of Qbert"></div><h1>Challenge level 3</h1><p class="lede">Week 12. Covers levels 7&ndash;9: <a href="../../levels/07/">Level 7</a>, <a href="../../levels/08/">Level 8</a>, <a href="../../levels/09/">Level 9</a>.</p><p>There are 3 versions. Pick one below and take it under real conditions, or work through them all. Solutions are folded away under every problem.</p><div class="rules"><p>Total points: 24 (3 points per question); Time allowed: 75 minutes. Smile.</p><p>Current brains only: No notes, calculators or similar gadgets. For full points, show all your working clearly.</p></div><p class="versions" role="tablist"><a class="vtab" role="tab" data-v="1" href="#version-1">Version 1</a><a class="vtab" role="tab" data-v="2" href="#version-2">Version 2</a><a class="vtab" role="tab" data-v="3" href="#version-3">Version 3</a></p><section class="exam" id="version-1"><h2>Challenge level 3, version 1</h2><div class="problems"><ol>
 <li><p>Given two 3 by 3 matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> with <span class="math inline">\(|A| = -7\)</span> and <span class="math inline">\(|B|=2\)</span>, determine the following. Clearly indicate any rules you use.</p>
 <ol>
 <li><p><span class="math inline">\(\det(AB)\)</span></p>
@@ -1362,7 +1362,21 @@
 </div></details></li>
 </ol></li>
 </ol>
-</div></section>
+</div></section><script>
+// Show one version at a time; the chosen tab is filled in. #version-N picks one.
+(function () {
+  var tabs = document.querySelectorAll('.vtab'), secs = document.querySelectorAll('section.exam');
+  function pick(v, push) {
+    tabs.forEach(function (t) { var on = t.dataset.v === v; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+    secs.forEach(function (s) { s.hidden = s.id !== 'version-' + v; });
+    if (push) history.replaceState(null, '', '#version-' + v);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function (e) { e.preventDefault(); pick(t.dataset.v, true); }); });
+  var m = location.hash.match(/^#version-(\d)$/);
+  pick(m ? m[1] : '1', false);
+  if (m) document.querySelector('.versions').scrollIntoView();
+})();
+</script>
 </main>
 <footer>Matrixology by <a href="https://pdodds.w3.uvm.edu/">Prof. Peter Sheridan Dodds</a>, University of Vermont.
 Course materials licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; site code MIT.
