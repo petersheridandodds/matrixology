@@ -87,7 +87,7 @@ Drag the slider and watch the picture build itself.</p>
 
 <p class="note">Your own photo never leaves your computer: The SVD runs right here in your browser.
 Photos are shrunk to at most 640 pixels on a side first. In colour, each of red, green and blue gets its own SVD.
-The sharper Einstein is Oren Jack Turner's 1947 portrait (public domain, via Wikimedia Commons).</p>
+The sharper Einstein is Oren Jack Turner's 1947 portrait. It and the paintings are public domain, via Wikimedia Commons.</p>
 </main>
 
 <script>
@@ -95,13 +95,21 @@ const PICS = [
   {id:'einstein', name:'Einstein, 80 × 60', px:true},
   {id:'einstein-hd', name:'Einstein, 640 × 480 (Oren Jack Turner, 1947, public domain)'},
   {id:'tartan', name:'MacLeod tartan'},
-  {id:'colosseum', name:'The Colosseum'},
+  {id:'starry-night', name:'The Starry Night, Vincent van Gogh, 1889'},
+  {id:'scream', name:'The Scream, Edvard Munch, 1893'},
+  {id:'haystacks', name:'Stacks of Wheat (End of Summer), Claude Monet, 1890–91'},
+  {id:'great-wave', name:'The Great Wave off Kanagawa, Katsushika Hokusai, about 1831'},
+  {id:'mona-lisa', name:'Mona Lisa, Leonardo da Vinci, about 1503–1519'},
+  {id:'pearl-earring', name:'Girl with a Pearl Earring, Johannes Vermeer, about 1665'},
+  {id:'grande-jatte', name:'A Sunday on La Grande Jatte, Georges Seurat, 1884–86'},
+  {id:'fan-kuan', name:'Travelers among Mountains and Streams, Fan Kuan, about 1000'},
+  {id:'shearing-rams', name:'Shearing the Rams, Tom Roberts, 1890'},
+  {id:'velasco', name:'The Valley of Mexico, José María Velasco, 1877'},
+  {id:'ravi-varma', name:'There Comes Papa, Raja Ravi Varma, 1893'},
   {id:'sea-turtle', name:'Sea turtle'},
   {id:'shell', name:'Shell on the beach'},
-  {id:'lake-champlain', name:'Frozen Lake Champlain'},
   {id:'bicycle', name:'Oxford bicycle'},
   {id:'pagoda', name:'Pagoda reflection'},
-  {id:'salina', name:'Salina from Lipari'},
   {id:'temple-gates', name:'Temple gates'},
 ];
 const MAXSIDE = 640;
@@ -160,7 +168,8 @@ function start(P) {
     : [P.R, P.G, P.B];
   document.querySelector('.mode').classList.toggle('off', P.grey);
   [$('f0'), $('f1'), $('f2'), $('f3')].forEach(f => f.classList.toggle('px', P.px));
-  $('dims').textContent = `${P.h} × ${P.w} pixels` + (md === 'colour' ? ', times three colours' : '');
+  const nm = (PICS.find(q => q.id === P.key) || {}).name;
+  $('dims').textContent = (nm && /, \d|about/.test(nm) ? nm + '. ' : '') + `${P.h} × ${P.w} pixels` + (md === 'colour' ? ', times three colours' : '');
   ['cOrig', 'cApprox', 'cLayer', 'cDiff'].forEach(id => { $(id).width = P.w; $(id).height = P.h; });
   drawChans($('cOrig'), chans, P.w, P.h, v => v);
   if (cache[ck]) { setup(P, chans, cache[ck]); return; }
