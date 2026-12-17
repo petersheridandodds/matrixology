@@ -70,7 +70,7 @@ a{color:var(--blue)}
     <section class="step" data-panel="heart"><div>
       <h2>Welcome</h2>
       <p>Matrixology is linear algebra, the mathematics of matrices: boxes of numbers.</p>
-      <p>It's based on Prof. Gil Strang's wonderful course at MIT. Strang, Exalted Friend of the Matrix, has taught it there since 1962.</p>
+      <p>It's based on Prof. Gil Strang's wonderful course at MIT. Strang, Exalted Friend of the Matrix, taught at MIT from 1962 to 2023.</p>
       <p>By the end, you will love matrices too.</p>
     </div></section>
 
@@ -82,10 +82,10 @@ a{color:var(--blue)}
     </div></section>
 
     <section class="step" data-panel="truth"><div>
-      <h2>The red pill</h2>
+      <h2>As important as calculus</h2>
       <p>Linear algebra is used everywhere: Engineering, computer science, physics, biology, ecology, economics, and the science of the Sociotechnocene. Google's PageRank is a giant linear algebra problem.</p>
       <p>Some truth: Linear algebra is <b>as important</b> as calculus.</p>
-      <p>Calculus is the blue pill. You are now choosing the red pill.</p>
+      <p>Calculus handles the continuous. Matrixology handles the discrete. And the two play together beautifully.</p>
     </div></section>
 
     <section class="step" data-panel="serpent"><div>
@@ -113,7 +113,7 @@ a{color:var(--blue)}
       <h2>A sneak preview</h2>
       <p>By the end of Matrixology, you'll be able to write any matrix as a sum of simple layers:</p>
       \[\mathbf{A} = \sum_{i=1}^{r} \sigma_i \hat{u}_i \hat{v}_i^{\rm T}.\]
-      <p>Here's Einstein, an 80 by 60 matrix, rebuilt one layer at a time as you scroll. This is the singular value decomposition, the grand finale of our story.</p>
+      <p>Here's Hokusai's <i>The Great Wave off Kanagawa</i> (about 1831), three matrices of red, green, and blue, rebuilt one layer at a time as you scroll. This is the singular value decomposition, the grand finale of our story.</p>
     </div></section>
 
     <section class="step" data-panel="eqs" data-eq="0"><div>
@@ -300,27 +300,30 @@ function photo(p) {
 
 // ---------- Einstein, layer by layer ----------
 const worker = new Worker('svd-worker.js'); let EIN = null;
-worker.onmessage = e => { if (e.data.done) { EIN = e.data.res[0]; if (current.panel === 'einstein') update(); } };
+worker.onmessage = e => { if (e.data.done) { EIN = e.data.res; if (current.panel === 'einstein') update(); } };
 const ein = new Image(); ein.onload = () => {
   const w = ein.naturalWidth, h = ein.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d'); g.drawImage(ein, 0, 0); const d = g.getImageData(0, 0, w, h).data;
-  const ch = new Float32Array(w * h).map((_, i) => 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]);
+  const chans = [0, 1, 2].map(k => new Float32Array(w * h).map((_, i) => d[4 * i + k]));
   $('ein').width = w; $('ein').height = h; ein.W = w; ein.H = h;
-  worker.postMessage({ id: 1, w, h, chans: [ch] });
-}; ein.src = 'img/einstein.jpg';
-const KS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30]; let lastK = 0;
+  worker.postMessage({ id: 1, w, h, chans });
+}; ein.src = 'img/great-wave.jpg';
+const KS = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 40, 60, 100]; let lastK = 0;
 function einstein(p) {
   if (!EIN) { $('ecap').textContent = 'Computing the SVD…'; return; }
   const k = KS[Math.min(KS.length - 1, Math.floor(ease(p * 1.1) * KS.length))];
-  $('ein').style.width = 'min(100%, 360px)';
+  $('ein').style.width = 'min(100%, 560px)';
   if (k !== lastK) {
-    const w = ein.W, h = ein.H, A = new Float32Array(w * h);
-    for (let r = 0; r < k; r++) { const s = EIN.s[r]; if (!s) continue; for (let i = 0; i < h; i++) { const a = s * EIN.U[r * h + i]; for (let j = 0; j < w; j++) A[i * w + j] += a * EIN.V[r * w + j]; } }
+    const w = ein.W, h = ein.H;
     const g = $('ein').getContext('2d'), im = g.createImageData(w, h);
-    for (let i = 0; i < w * h; i++) { im.data[4 * i] = im.data[4 * i + 1] = im.data[4 * i + 2] = A[i]; im.data[4 * i + 3] = 255; }
+    EIN.forEach((R, c) => {
+      const A = new Float32Array(w * h);
+      for (let r = 0; r < k; r++) { const s = R.s[r]; if (!s) continue; for (let i = 0; i < h; i++) { const a = s * R.U[r * h + i]; for (let j = 0; j < w; j++) A[i * w + j] += a * R.V[r * w + j]; } }
+      for (let i = 0; i < w * h; i++) { im.data[4 * i + c] = A[i]; im.data[4 * i + 3] = 255; }
+    });
     g.putImageData(im, 0, 0); lastK = k;
   }
-  $('ecap').innerHTML = `<b>${k}</b> layer${k > 1 ? 's' : ''}`;
+  $('ecap').innerHTML = `<b>${k}</b> layer${k > 1 ? 's' : ''} per colour` + (k >= 100 ? ': Nearly the original' : '');
 }
 
 // ---------- three problems ----------

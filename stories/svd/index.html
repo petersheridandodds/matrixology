@@ -131,17 +131,66 @@ a{color:var(--blue)}
       <p>This is the HITS algorithm: The SVD, ranking the web.</p>
     </div></section>
 
-    <section class="step" data-panel="pic" data-pic="einstein" data-scrub="1"><div>
+    <section class="step" data-panel="pic" data-pic="einstein" data-k="60"><div>
       <h2>A picture is a matrix</h2>
-      <p>This Einstein is an 80 by 60 matrix of grey levels. Its SVD writes it as a sum of rank-one layers, biggest first:</p>
-      \[\mathbf{A} = \sum_{i=1}^{r} \sigma_i \hat{u}_i \hat{v}_i^{\rm T}, \qquad \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0.\]
-      <p>Scroll, and watch the layers pile up. Keeping \(k\) layers takes \(k(m+n+1)\) numbers instead of \(mn\).</p>
+      <p>Here's Einstein as a matrix: 80 rows and 60 columns of grey levels, from 0 for black to 255 for white.</p>
+      <p>That's 4,800 numbers.</p>
     </div></section>
 
-    <section class="step" data-panel="pic" data-pic="tartan" data-scrub="1"><div>
+    <section class="step" data-panel="pic" data-pic="einstein" data-k="1" data-only="1"><div>
+      <h2>Layers</h2>
+      <p>The SVD writes this matrix as a sum of rank-one layers, biggest first:</p>
+      \[\mathbf{A} = \sum_{i=1}^{r} \sigma_i \hat{u}_i \hat{v}_i^{\rm T}, \qquad \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0.\]
+      <p>Here's the first and biggest layer on its own, \(\sigma_1 \hat{u}_1 \hat{v}_1^{\rm T}\). It's one column times one row, so all it can make is a grid.</p>
+    </div></section>
+
+    <section class="step long" data-panel="pic" data-pic="einstein" data-scrub="1"><div>
+      <h2>Layer upon layer</h2>
+      <p>Now scroll, and watch the layers pile up.</p>
+      <p>Keeping \(k\) layers takes \(k(m+n+1)\) numbers instead of \(mn\). Einstein is recognisable long before we've used all 4,800.</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan" data-k="1"><div>
       <h2>And now for the Exciting Scottish Fabric Image Guessing Game</h2>
-      <p>Here's a mystery picture, one layer at a time. What is it?</p>
-      <p>Most pictures need dozens of layers before you can tell. This one is different: Its rows and columns repeat, so it's very nearly low rank.</p>
+      <p>Here's a new mystery picture. Just its first layer, the \(\sigma_1\) grid.</p>
+      <p>Can you guess the final image?</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan" data-k="1"><div>
+      <h2>What you're seeing</h2>
+      <p>One column, \(\hat{u}_1\), times one row, \(\hat{v}_1^{\rm T}\), scaled by \(\sigma_1\). Every little rectangle is the product of two numbers: One from the column, one from the row.</p>
+      <p>That's everything a single layer can do.</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan" data-k="1"><div>
+      <h2>How the game works</h2>
+      <p>Each new layer adds the next biggest piece, \(\sigma_i \hat{u}_i \hat{v}_i^{\rm T}\), and the picture sharpens.</p>
+      <p>We'll add one layer at a time. Shout out your guess whenever you're ready.</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan" data-k="2"><div>
+      <h2>Two layers of tartan.</h2>
+      <p>Still guessing?</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan" data-k="3"><div>
+      <h2>Three layers of tartan.</h2>
+      <p>Getting warmer?</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan" data-k="4"><div>
+      <h2>Four layers of tartan.</h2>
+      <p>Any ideas yet?</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan" data-k="5"><div>
+      <h2>Five layers of tartan.</h2>
+      <p>Surely now?</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan" data-k="6"><div>
+      <h2>Six layers of tartan.</h2>
+      <p>Last chance before the big reveal.</p>
     </div></section>
 
     <section class="step" data-panel="pic" data-pic="tartan-colour"><div>
@@ -303,13 +352,13 @@ function loadPic(key, url, grey) {
     }; im.src = url;
   });
 }
-function drawRank(P, k) {
+function drawRank(P, k, only) {
   const { w, h, res } = P, cv = $('pic');
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const g = cv.getContext('2d'), im = g.createImageData(w, h), d = im.data;
   const acc = res.map(R => {
     const A = new Float32Array(w * h);
-    for (let r = 0; r < k && r < R.s.length; r++) {
+    for (let r = only ? k - 1 : 0; r < k && r < R.s.length; r++) {
       const s = R.s[r]; if (!s) continue;
       for (let i = 0; i < h; i++) { const a = s * R.U[r * h + i]; if (!a) continue; const o = i * w; for (let j = 0; j < w; j++) A[o + j] += a * R.V[r * w + j]; }
     }
@@ -323,19 +372,24 @@ function drawRank(P, k) {
 }
 const KS = { einstein: [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30], tartan: [1, 2, 3, 4, 5, 6, 7, 8, 10] };
 let picKey = '', picK = 0;
-async function pic(key, p) {
+async function pic(key, p, fixedK, only) {
   const src = { einstein: ['img/einstein.jpg', true], tartan: ['img/tartan-grey-320.jpg', true], 'tartan-colour': ['img/tartan-320.jpg', false] }[key];
   $('pcap').textContent = 'Computing the SVD…';
   const P = await loadPic(key, src[0], src[1]);
   let k;
   if (key === 'tartan-colour') k = 12;
+  else if (fixedK) k = fixedK;
   else { const ks = KS[key]; k = ks[Math.min(ks.length - 1, Math.floor(ease(p) * ks.length))]; }
   if (current.pic !== key) return;
-  if (key !== picKey || k !== picK) { drawRank(P, k); picKey = key; picK = k; }
+  const tag = key + (only ? '-only' : '');
+  if (tag !== picKey || k !== picK) { drawRank(P, k, only); picKey = tag; picK = k; }
   $('pic').style.width = key === 'einstein' ? 'min(100%, 360px)' : 'min(100%, 460px)';
   const m = P.h, n = P.w;
   $('pcap').innerHTML = key === 'tartan-colour' ? 'Ta-da: the MacLeod tartan, 12 layers per colour'
-    : `<b>k = ${k}</b> layer${k > 1 ? 's' : ''}: ${Math.round(100 * k * (m + n + 1) / (m * n))}% of the numbers` + (key === 'tartan' && k < 10 ? '. Guess?' : '');
+    : only ? 'Layer 1 alone: σ₁ û₁ v̂₁ᵀ'
+    : key === 'einstein' && k >= 60 ? `The original: ${m} &times; ${n} = ${(m * n).toLocaleString()} numbers`
+    : key === 'tartan' ? `<b>${k}</b> layer${k > 1 ? 's' : ''} of tartan`
+    : `<b>k = ${k}</b> layer${k > 1 ? 's' : ''}: ${Math.round(100 * k * (m + n + 1) / (m * n))}% of the numbers`;
 }
 
 // ---------- scrolling ----------
@@ -354,7 +408,7 @@ function update() {
   if (d.panel === 'bp') bp(+d.bp);
   if (d.panel === 'circle') circle(d.scrub === 'hold' ? 1 : progress(on) * 1.25);
   if (d.panel === 'net') net(+d.net);
-  if (d.panel === 'pic') { current.pic = d.pic; pic(d.pic, progress(on) * 1.2); }
+  if (d.panel === 'pic') { current.pic = d.pic; pic(d.pic, progress(on) * 1.2, +d.k || 0, !!d.only); }
 }
 let ticking = false;
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
