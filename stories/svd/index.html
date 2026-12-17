@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Singular Value Decomposition · Matrixology</title>
+<meta name="claude:search" content="A scrolling story about the singular value decomposition, from Matrixology. As you scroll, a unit circle becomes an ellipse, a small network reveals its hubs and authorities, a portrait rebuilds itself layer by layer, and a tartan guessing game plays out. Ends with an interactive image approximation tool.">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+:root{--paper:#fbf8ee;--grid:#ece6d2;--ink:#1d1d1f;--soft:#5b5852;--red:#c0262d;--blue:#1f3fa8;--card:#fffdf6;--teal:#14837b;--gold:#b8860b}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:18px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;overflow-x:clip}
+.hero{max-width:1100px;margin:0 auto;padding:12vh clamp(1rem,4vw,3rem) 4vh}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:0 0 .6rem}
+.hero p{font-size:1.2rem;max-width:34em;color:var(--soft)}
+.kicker{font:600 .9rem system-ui,sans-serif;color:var(--red)}
+.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3rem;max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem)}
+.steps{padding:10vh 0 40vh}
+.step{min-height:85vh;display:flex;align-items:center}
+.step>div{background:var(--card);border:1px solid #e2dac4;border-radius:12px;padding:1.2rem 1.4rem;box-shadow:0 2px 10px #0000000d;opacity:.35;transition:opacity .4s}
+.step.on>div{opacity:1}
+.step h2{font-size:1.45rem;line-height:1.2;margin:0 0 .5rem}
+.step p{margin:.5rem 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+.fig{position:sticky;top:8vh;height:84vh;display:flex;align-items:center;justify-content:center}
+.fig .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .5s;pointer-events:none}
+.fig .panel.on{opacity:1;pointer-events:auto}
+.fig svg{width:100%;max-height:100%;height:auto}
+.fig canvas{max-width:100%;max-height:70vh;width:auto;height:auto;image-rendering:pixelated;border-radius:6px;box-shadow:0 2px 14px #0002;background:#ddd}
+.cap{font:600 1rem system-ui,sans-serif;color:var(--soft);margin-top:.8rem;text-align:center;min-height:1.5em}
+.cap b{color:var(--red);font-size:1.3rem}
+.big{font-size:1.5rem;text-align:center}
+.end{max-width:900px;margin:0 auto;padding:6vh clamp(1rem,4vw,3rem) 12vh}
+.end a.btn{display:inline-block;font:700 1.05rem system-ui,sans-serif;background:var(--red);color:#fff;text-decoration:none;padding:.8rem 1.3rem;border-radius:8px}
+.end a.btn:hover{background:var(--ink)}
+a{color:var(--blue)}
+@media(max-width:860px){
+ .scrolly{display:flex;flex-direction:column}
+ .fig{order:-1}
+ .fig{position:sticky;top:0;height:52vh;background:var(--paper);z-index:2;border-bottom:1px solid var(--grid)}
+ .fig canvas{max-height:40vh}
+ .steps{padding-top:2vh}
+ .step{min-height:70vh}
+}
+@media(prefers-reduced-motion:reduce){.step>div,.fig .panel{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p style="font:600 .95rem system-ui,sans-serif;margin:0 0 2rem"><a href="../../">&larr; Matrixology</a> &middot; <a href="../">Stories</a></p>
+  <p class="kicker">Matrixology · Episode 25 as a story</p>
+  <h1>The Singular Value Decomposition</h1>
+  <p>Our epic quest to understand \(\mathbf{A}\vec{x}=\vec{b}\) ends here. Every matrix, viewed the right way, is just a diagonal matrix: a few stretches, nothing more. Scroll on.</p>
+</header>
+
+<div class="scrolly">
+  <div class="steps">
+    <section class="step" data-panel="bp" data-bp="0"><div>
+      <h2>Where we've been</h2>
+      <p>Any \(m \times n\) matrix \(\mathbf{A}\) comes with four fundamental subspaces. The vectors \(\vec{x}\) live on the left, in \(\mathbb{R}^n\). The vectors \(\vec{b}\) live on the right, in \(\mathbb{R}^m\).</p>
+      <p>This is the Big Picture.</p>
+    </div></section>
+
+    <section class="step" data-panel="bp" data-bp="1"><div>
+      <h2>Where \(\vec{x}\) lives</h2>
+      <p>The row space \(C(\mathbf{A}^{\rm T})\) and the nullspace \(N(\mathbf{A})\) are orthogonal, and together they fill \(\mathbb{R}^n\):</p>
+      \[\dim C(\mathbf{A}^{\rm T}) + \dim N(\mathbf{A}) = r + (n-r) = n.\]
+    </div></section>
+
+    <section class="step" data-panel="bp" data-bp="2"><div>
+      <h2>Where \(\vec{b}\) lives</h2>
+      <p>Mirror everything with \(\mathbf{A}^{\rm T}\). The column space \(C(\mathbf{A})\) and the left nullspace \(N(\mathbf{A}^{\rm T})\) are orthogonal and fill \(\mathbb{R}^m\):</p>
+      \[\dim C(\mathbf{A}) + \dim N(\mathbf{A}^{\rm T}) = r + (m-r) = m.\]
+      <p>That's the Fundamental Theorem of Linear Algebra.</p>
+    </div></section>
+
+    <section class="step" data-panel="bp" data-bp="3"><div>
+      <h2>Happy bases</h2>
+      <p>Each of the four subspaces has a best orthonormal basis.</p>
+      <p>The \(\hat{v}_i\) are eigenvectors of \(\mathbf{A}^{\rm T}\mathbf{A}\): The first \(r\) span the row space, the rest span the nullspace.</p>
+      <p>The \(\hat{u}_i\) are eigenvectors of \(\mathbf{A}\mathbf{A}^{\rm T}\): The first \(r\) span the column space, the rest span the left nullspace.</p>
+    </div></section>
+
+    <section class="step" data-panel="bp" data-bp="4"><div>
+      <h2>How \(\mathbf{A}\vec{x}\) works</h2>
+      <p>\(\mathbf{A}\) sends each \(\hat{v}_i\) to its partner \(\hat{u}_i\), stretched by a factor \(\sigma_i > 0\), and it sends the nullspace to zero:</p>
+      \[\mathbf{A}\hat{v}_i = \sigma_i \hat{u}_i \ \ (i \le r), \qquad \mathbf{A}\hat{v}_i = \vec{0} \ \ (i > r).\]
+      <p>The complete Big Picture.</p>
+    </div></section>
+
+    <section class="step" data-panel="circle" data-scrub="1"><div>
+      <h2>Watch it happen</h2>
+      <p>Here's a real example from episode 24c:
+      \[\mathbf{A} = \tfrac{1}{5}\begin{bmatrix} 2 & 11 \\ 10 & 5 \end{bmatrix}.\]</p>
+      <p>Take every unit vector \(\vec{x}\): a circle. Keep scrolling and \(\mathbf{A}\) acts on all of them at once, in three moves:</p>
+      <p><b>1.</b> \(\mathbf{V}^{\rm T}\) turns the circle so \(\hat{v}_1\) and \(\hat{v}_2\) line up with the axes.<br>
+      <b>2.</b> \(\mathbf{\Sigma}\) stretches by \(\sigma_1 = \sqrt{8}\) and \(\sigma_2 = \sqrt{2}\) (with a flip).<br>
+      <b>3.</b> \(\mathbf{U}\) turns the result so the axes land on \(\hat{u}_1\) and \(\hat{u}_2\).</p>
+      <p>Circle in, ellipse out.</p>
+    </div></section>
+
+    <section class="step" data-panel="circle" data-scrub="hold"><div>
+      <h2>Every matrix is diagonal</h2>
+      <p>Turn, stretch, turn. That's all any matrix ever does:</p>
+      \[\mathbf{A} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^{\rm T}.\]
+      <p>When viewed in the right way, every \(\mathbf{A}\) is a diagonal matrix \(\mathbf{\Sigma}\). The right way is the \(\hat{v}\) basis going in and the \(\hat{u}\) basis coming out.</p>
+    </div></section>
+
+    <section class="step" data-panel="net" data-net="0"><div>
+      <h2>Hubs and authorities</h2>
+      <p>A network of pages that link to each other. Give each page two scores:</p>
+      <p>An <b>authority</b> score \(x_i\): how much it knows. A <b>hub</b> score \(y_i\): how well it knows where to find what's known.</p>
+      <p>The idea, due to the legendary Jon Kleinberg: Good hubs point to good authorities.</p>
+    </div></section>
+
+    <section class="step" data-panel="net" data-net="1"><div>
+      <h2>Good authorities are pointed to by good hubs</h2>
+      <p>Make it linear: \(\vec{x} \propto \mathbf{A}^{\rm T}\vec{y}\) and \(\vec{y} \propto \mathbf{A}\vec{x}\), where \(a_{ij} = 1\) if page \(i\) links to page \(j\).</p>
+      <p>Combine them and the heart of the SVD appears:</p>
+      \[\vec{x} = \lambda\, \mathbf{A}^{\rm T}\mathbf{A}\, \vec{x}.\]
+      <p>The authority scores are \(\hat{v}_1\). Here, circle size is authority.</p>
+    </div></section>
+
+    <section class="step" data-panel="net" data-net="2"><div>
+      <h2>And the hubs?</h2>
+      <p>The hub scores are \(\hat{u}_1\), the top eigenvector of \(\mathbf{A}\mathbf{A}^{\rm T}\). Now circle size is hubtasticness.</p>
+      <p>This is the HITS algorithm: The SVD, ranking the web.</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="einstein" data-scrub="1"><div>
+      <h2>A picture is a matrix</h2>
+      <p>This Einstein is an 80 by 60 matrix of grey levels. Its SVD writes it as a sum of rank-one layers, biggest first:</p>
+      \[\mathbf{A} = \sum_{i=1}^{r} \sigma_i \hat{u}_i \hat{v}_i^{\rm T}, \qquad \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0.\]
+      <p>Scroll, and watch the layers pile up. Keeping \(k\) layers takes \(k(m+n+1)\) numbers instead of \(mn\).</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan" data-scrub="1"><div>
+      <h2>And now for the Exciting Scottish Fabric Image Guessing Game</h2>
+      <p>Here's a mystery picture, one layer at a time. What is it?</p>
+      <p>Most pictures need dozens of layers before you can tell. This one is different: Its rows and columns repeat, so it's very nearly low rank.</p>
+    </div></section>
+
+    <section class="step" data-panel="pic" data-pic="tartan-colour"><div>
+      <h2>Clan MacLeod</h2>
+      <p>The MacLeod tartan. In colour, red, green and blue each get their own SVD, and a handful of layers is all it takes.</p>
+      <p>Our quest is complete. And as the monks would say, it's really just a beginning.</p>
+    </div></section>
+  </div>
+
+  <div class="fig" aria-live="polite">
+    <div class="panel" id="p-bp"><svg id="bp" viewBox="0 0 760 560" role="img" aria-label="The Big Picture of linear algebra"></svg></div>
+    <div class="panel" id="p-circle"><svg id="circ" viewBox="-5 -5 10 10" role="img" aria-label="The unit circle mapped to an ellipse"></svg><div class="cap" id="ccap"></div></div>
+    <div class="panel" id="p-net"><svg id="net" viewBox="0 0 600 520" role="img" aria-label="A small network with hub and authority scores"></svg><div class="cap" id="ncap"></div></div>
+    <div class="panel" id="p-pic"><canvas id="pic"></canvas><div class="cap" id="pcap"></div></div>
+  </div>
+</div>
+
+<section class="end">
+  <h2>Your turn</h2>
+  <p>Drag the layers yourself, try Einstein, the tartan, or your own photo.</p>
+  <p><a class="btn" href="viz/">The SVD, one layer at a time &rarr;</a></p>
+  <p style="color:var(--soft);font-size:.95rem">From Matrixology by Prof. Peter Sheridan Dodds. Episodes 24a to 25a cover all of this with the full calculations.</p>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const RED = '#c0262d', BLUE = '#1f3fa8', TEAL = '#14837b', GOLD = '#b8860b', INK = '#1d1d1f', SOFT = '#8a857a';
+
+// ---------- the Big Picture ----------
+function bp(stage) {
+  const lit = (on) => on ? 1 : 0.18;
+  const dia = (cx, cy, s, dir, fill, label, sub, on) => {
+    // a square standing on its corner, growing up (dir=-1) or down (dir=1) from (cx,cy)
+    const pts = [[cx, cy], [cx + s, cy + dir * s], [cx, cy + 2 * dir * s], [cx - s, cy + dir * s]].map(p => p.join(',')).join(' ');
+    return `<g opacity="${lit(on)}"><polygon points="${pts}" fill="${fill}" fill-opacity=".18" stroke="${fill}" stroke-width="2.5"/>
+      <text x="${cx}" y="${cy + dir * s * 1.05 + 6}" text-anchor="middle" font-size="26" font-family="system-ui" font-weight="700" fill="${fill}">${label}</text>
+      <text x="${cx}" y="${cy + dir * s * 1.05 + 32}" text-anchor="middle" font-size="19" font-family="system-ui" fill="${INK}">${sub}</text></g>`;
+  };
+  const L = 175, R = 585, Y = 300;
+  let h = '';
+  h += `<text x="${L}" y="34" text-anchor="middle" font-size="26" font-style="italic" fill="${INK}">ℝ<tspan font-size="16" baseline-shift="super">n</tspan></text>`;
+  h += `<text x="${R}" y="34" text-anchor="middle" font-size="26" font-style="italic" fill="${INK}">ℝ<tspan font-size="16" baseline-shift="super">m</tspan></text>`;
+  h += dia(L, Y, 130, -1, BLUE, 'Row space', 'C(Aᵀ), dim r', stage === 0 || stage === 1 || stage >= 3);
+  h += dia(L, Y, 95, 1, TEAL, 'Nullspace', 'N(A), dim n − r', stage === 0 || stage === 1 || stage >= 3);
+  h += dia(R, Y, 130, -1, RED, 'Column space', 'C(A), dim r', stage === 0 || stage >= 2);
+  h += dia(R, Y, 95, 1, GOLD, 'Left nullspace', 'N(Aᵀ), dim m − r', stage === 0 || stage >= 2);
+  if (stage === 1 || stage === 2) {
+    const x = stage === 1 ? L : R;
+    h += `<rect x="${x - 12}" y="${Y - 12}" width="24" height="24" fill="none" stroke="${INK}" stroke-width="2" transform="rotate(45 ${x} ${Y})"/>`;
+    h += `<text x="${x + 30}" y="${Y + 6}" font-size="16" font-family="system-ui" fill="${INK}">90°</text>`;
+  }
+  if (stage >= 3) {
+    // basis vectors along the diamond edges
+    const arrow = (x1, y1, x2, y2, c, lab) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" marker-end="url(#ah${c.slice(1)})"/><text x="${x2 + (x2 > x1 ? 8 : -8)}" y="${y2 + (y2 > y1 ? 18 : -6)}" text-anchor="${x2 > x1 ? 'start' : 'end'}" font-size="24" font-style="italic" fill="${c}">${lab}</text>`;
+    h += `<defs>${[BLUE, TEAL, RED, GOLD].map(c => `<marker id="ah${c.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>`;
+    h += arrow(L, Y, L - 66, Y - 66, BLUE, 'v̂₁…v̂ᵣ') + arrow(L, Y, L + 66, Y - 66, BLUE, '');
+    h += arrow(L, Y, L - 48, Y + 48, TEAL, 'v̂ᵣ₊₁…v̂ₙ');
+    h += arrow(R, Y, R + 66, Y - 66, RED, 'û₁…ûᵣ') + arrow(R, Y, R - 66, Y - 66, RED, '');
+    h += arrow(R, Y, R + 48, Y + 48, GOLD, 'ûᵣ₊₁…ûₘ');
+  }
+  if (stage >= 4) {
+    h += `<path d="M ${L + 40} ${Y - 150} C ${L + 150} ${Y - 250}, ${R - 150} ${Y - 250}, ${R - 40} ${Y - 150}" fill="none" stroke="${INK}" stroke-width="2.5" marker-end="url(#ah1d1d1f)"/>`;
+    h += `<defs><marker id="ah1d1d1f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${INK}"/></marker></defs>`;
+    h += `<text x="${(L + R) / 2}" y="${Y - 222}" text-anchor="middle" font-size="26" font-style="italic" fill="${INK}">A v̂ᵢ = σᵢ ûᵢ</text>`;
+    h += `<path d="M ${L + 60} ${Y + 120} C ${L + 160} ${Y + 200}, ${R - 120} ${Y + 120}, ${R - 10} ${Y + 4}" fill="none" stroke="${SOFT}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah1d1d1f)"/>`;
+    h += `<text x="${(L + R) / 2}" y="${Y + 222}" text-anchor="middle" font-size="21" font-style="italic" fill="${SOFT}">A v̂ᵢ = 0 for the nullspace</text>`;
+  }
+  h += `<circle cx="${L}" cy="${Y}" r="5" fill="${INK}"/><circle cx="${R}" cy="${Y}" r="5" fill="${INK}"/>`;
+  if (stage >= 4) h += `<text x="${R + 12}" y="${Y + 6}" font-size="20" fill="${INK}">0</text>`;
+  $('bp').innerHTML = h;
+}
+
+// ---------- circle to ellipse ----------
+const th = Math.atan2(4, 3);                 // V is a rotation by th
+const s1 = Math.sqrt(8), s2 = Math.sqrt(2);
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+function matAt(p) {
+  // three moves: rotate by -th (V^T), stretch diag(s1, -s2) (Sigma, with the flip), rotate by 45deg (U)
+  const a = ease(p * 3), b = ease(p * 3 - 1), c = ease(p * 3 - 2);
+  const R = t => [[Math.cos(t), -Math.sin(t)], [Math.sin(t), Math.cos(t)]];
+  const mul = (X, Y) => [[X[0][0] * Y[0][0] + X[0][1] * Y[1][0], X[0][0] * Y[0][1] + X[0][1] * Y[1][1]],
+                         [X[1][0] * Y[0][0] + X[1][1] * Y[1][0], X[1][0] * Y[0][1] + X[1][1] * Y[1][1]]];
+  const S = [[1 + (s1 - 1) * b, 0], [0, 1 + (-s2 - 1) * b]];
+  return { M: mul(R(Math.PI / 4 * c), mul(S, R(-th * a))), phase: p <= 0 ? 0 : c > 0 ? 3 : b > 0 ? 2 : a > 0 ? 1 : 0, done: c >= 1 };
+}
+function circle(p) {
+  const { M, phase, done } = matAt(p);
+  const ap = (v) => [M[0][0] * v[0] + M[0][1] * v[1], M[1][0] * v[0] + M[1][1] * v[1]];
+  let d = '';
+  for (let i = 0; i <= 120; i++) { const t = i / 120 * 2 * Math.PI; const q = ap([Math.cos(t), Math.sin(t)]); d += (i ? 'L' : 'M') + q[0].toFixed(3) + ' ' + (-q[1]).toFixed(3); }
+  const v1 = [3 / 5, 4 / 5], v2 = [-4 / 5, 3 / 5];
+  const w1 = ap(v1), w2 = ap(v2);
+  const arr = (w, c, lab) => `<line x1="0" y1="0" x2="${w[0]}" y2="${-w[1]}" stroke="${c}" stroke-width=".09" marker-end="url(#m${c.slice(1)})"/>
+    <text x="${w[0] * 1.12 + (w[0] >= 0 ? .1 : -.1)}" y="${-w[1] * 1.12 + .15}" font-size=".5" font-style="italic" fill="${c}" text-anchor="${w[0] >= 0 ? 'start' : 'end'}">${lab}</text>`;
+  let h = `<defs>${[RED, BLUE].map(c => `<marker id="m${c.slice(1)}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>`;
+  for (let g = -4; g <= 4; g++) h += `<line x1="${g}" y1="-4.5" x2="${g}" y2="4.5" stroke="#ece6d2" stroke-width=".03"/><line x1="-4.5" y1="${g}" x2="4.5" y2="${g}" stroke="#ece6d2" stroke-width=".03"/>`;
+  h += `<line x1="-4.5" y1="0" x2="4.5" y2="0" stroke="#b9b2a0" stroke-width=".04"/><line x1="0" y1="-4.5" x2="0" y2="4.5" stroke="#b9b2a0" stroke-width=".04"/>`;
+  h += `<path d="M1 0A1 1 0 1 0 -1 0A1 1 0 1 0 1 0" fill="none" stroke="#b9b2a0" stroke-width=".04" stroke-dasharray=".12 .1"/>`;
+  h += `<path d="${d}Z" fill="${BLUE}" fill-opacity=".08" stroke="${INK}" stroke-width=".06"/>`;
+  const l1 = done ? 'σ₁û₁' : phase >= 2 ? 'σ₁ e₁' : phase === 1 ? 'e₁' : 'v̂₁';
+  const l2 = done ? 'σ₂û₂' : phase >= 2 ? 'σ₂ e₂' : phase === 1 ? 'e₂' : 'v̂₂';
+  h += arr(w1, RED, l1) + arr(w2, BLUE, l2);
+  $('circ').innerHTML = h;
+  $('ccap').innerHTML = ['Unit circle: all \u2016x\u2016 = 1', 'Move 1: Vᵀ turns', 'Move 2: Σ stretches (and flips)', 'Move 3: U turns'][phase] + (done ? ': A x for every unit x' : '');
+}
+
+// ---------- hubs and authorities ----------
+const NODES = [[90, 110], [80, 300], [130, 450], [300, 80], [310, 260], [300, 440], [500, 170], [520, 360]];
+const EDGES = [[0, 3], [0, 4], [1, 3], [1, 4], [1, 6], [2, 4], [2, 5], [2, 7], [3, 6], [5, 4], [5, 7], [0, 6], [1, 7]];
+const N = NODES.length;
+function topVec(M) { // power iteration for the top eigenvector of a symmetric non-negative matrix
+  let v = Array(N).fill(1);
+  for (let it = 0; it < 200; it++) {
+    const w = v.map((_, i) => M[i].reduce((s, m, j) => s + m * v[j], 0));
+    const n = Math.hypot(...w); v = w.map(x => x / n);
+  }
+  return v;
+}
+const Adj = Array.from({ length: N }, () => Array(N).fill(0)); EDGES.forEach(([i, j]) => Adj[i][j] = 1);
+const AtA = Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => Adj.reduce((s, row) => s + row[i] * row[j], 0)));
+const AAt = Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => Adj[i].reduce((s, a, k) => s + a * Adj[j][k], 0)));
+const AUTH = topVec(AtA), HUB = topVec(AAt);
+function net(stage) {
+  const sc = stage === 1 ? AUTH : stage === 2 ? HUB : null;
+  const mx = sc ? Math.max(...sc) : 1;
+  const col = stage === 1 ? RED : stage === 2 ? BLUE : SOFT;
+  let h = `<defs><marker id="na" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9a9483"/></marker></defs>`;
+  const rad = i => sc ? 10 + 36 * sc[i] / mx : 18;
+  EDGES.forEach(([i, j]) => {
+    const [x1, y1] = NODES[i], [x2, y2] = NODES[j]; const L = Math.hypot(x2 - x1, y2 - y1);
+    const r1 = rad(i), r2 = rad(j) + 4;
+    h += `<line x1="${x1 + (x2 - x1) * r1 / L}" y1="${y1 + (y2 - y1) * r1 / L}" x2="${x2 - (x2 - x1) * r2 / L}" y2="${y2 - (y2 - y1) * r2 / L}" stroke="#9a9483" stroke-width="2" marker-end="url(#na)"/>`;
+  });
+  NODES.forEach(([x, y], i) => {
+    h += `<circle cx="${x}" cy="${y}" r="${rad(i)}" fill="${col}" fill-opacity="${sc ? .85 : .5}" stroke="#fff" stroke-width="3" style="transition:r .6s"/>`;
+    h += `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-family="system-ui" font-weight="700" fill="#fff">${i + 1}</text>`;
+  });
+  $('net').innerHTML = h;
+  $('ncap').textContent = stage === 1 ? 'Size = authority score (top right singular vector, v̂₁)' : stage === 2 ? 'Size = hub score (top left singular vector, û₁)' : 'Who links to whom';
+}
+
+// ---------- pictures ----------
+const worker = new Worker('svd-worker.js');
+const PICS = {}; let picJob = 0; const pending = {};
+worker.onmessage = e => { if (e.data.done && pending[e.data.id]) { pending[e.data.id](e.data.res); delete pending[e.data.id]; } };
+function loadPic(key, url, grey) {
+  if (PICS[key]) return Promise.resolve(PICS[key]);
+  return new Promise(ok => {
+    const im = new Image(); im.onload = () => {
+      const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, w, h).data;
+      const chans = grey ? [new Float32Array(w * h).map((_, i) => 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2])]
+        : [0, 1, 2].map(k => new Float32Array(w * h).map((_, i) => d[4 * i + k]));
+      const id = ++picJob;
+      pending[id] = res => { PICS[key] = { w, h, res }; ok(PICS[key]); };
+      worker.postMessage({ id, w, h, chans });
+    }; im.src = url;
+  });
+}
+function drawRank(P, k) {
+  const { w, h, res } = P, cv = $('pic');
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const g = cv.getContext('2d'), im = g.createImageData(w, h), d = im.data;
+  const acc = res.map(R => {
+    const A = new Float32Array(w * h);
+    for (let r = 0; r < k && r < R.s.length; r++) {
+      const s = R.s[r]; if (!s) continue;
+      for (let i = 0; i < h; i++) { const a = s * R.U[r * h + i]; if (!a) continue; const o = i * w; for (let j = 0; j < w; j++) A[o + j] += a * R.V[r * w + j]; }
+    }
+    return A;
+  });
+  for (let i = 0; i < w * h; i++) {
+    const r = acc[0][i], gg = acc.length > 1 ? acc[1][i] : r, b = acc.length > 1 ? acc[2][i] : r;
+    d[4 * i] = r; d[4 * i + 1] = gg; d[4 * i + 2] = b; d[4 * i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+}
+const KS = { einstein: [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30], tartan: [1, 2, 3, 4, 5, 6, 7, 8, 10] };
+let picKey = '', picK = 0;
+async function pic(key, p) {
+  const src = { einstein: ['img/einstein.jpg', true], tartan: ['img/tartan-grey-320.jpg', true], 'tartan-colour': ['img/tartan-320.jpg', false] }[key];
+  $('pcap').textContent = 'Computing the SVD…';
+  const P = await loadPic(key, src[0], src[1]);
+  let k;
+  if (key === 'tartan-colour') k = 12;
+  else { const ks = KS[key]; k = ks[Math.min(ks.length - 1, Math.floor(ease(p) * ks.length))]; }
+  if (current.pic !== key) return;
+  if (key !== picKey || k !== picK) { drawRank(P, k); picKey = key; picK = k; }
+  $('pic').style.width = key === 'einstein' ? 'min(100%, 360px)' : 'min(100%, 460px)';
+  const m = P.h, n = P.w;
+  $('pcap').innerHTML = key === 'tartan-colour' ? 'Ta-da: the MacLeod tartan, 12 layers per colour'
+    : `<b>k = ${k}</b> layer${k > 1 ? 's' : ''}: ${Math.round(100 * k * (m + n + 1) / (m * n))}% of the numbers` + (key === 'tartan' && k < 10 ? '. Guess?' : '');
+}
+
+// ---------- scrolling ----------
+const steps = [...document.querySelectorAll('.step')];
+const current = { step: null, pic: '' };
+function show(panel) { document.querySelectorAll('.panel').forEach(x => x.classList.toggle('on', x.id === 'p-' + panel)); }
+function progress(el) {
+  const r = el.getBoundingClientRect(), vh = innerHeight;
+  return Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height + vh * 0.1)));
+}
+function update() {
+  const mid = innerHeight * (innerWidth <= 860 ? 0.8 : 0.55);
+  let on = steps.find(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) || (steps[0].getBoundingClientRect().top > mid ? steps[0] : steps[steps.length - 1]);
+  steps.forEach(s => s.classList.toggle('on', s === on));
+  const d = on.dataset; show(d.panel);
+  if (d.panel === 'bp') bp(+d.bp);
+  if (d.panel === 'circle') circle(d.scrub === 'hold' ? 1 : progress(on) * 1.25);
+  if (d.panel === 'net') net(+d.net);
+  if (d.panel === 'pic') { current.pic = d.pic; pic(d.pic, progress(on) * 1.2); }
+}
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
+addEventListener('resize', update);
+update();
+// warm up the picture SVDs in the background
+loadPic('einstein', 'img/einstein.jpg', true).then(() => loadPic('tartan', 'img/tartan-grey-320.jpg', true)).then(() => loadPic('tartan-colour', 'img/tartan-320.jpg', false));
+}
+</script>
+</body>
+</html>

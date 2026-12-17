@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The SVD, one layer at a time · Matrixology</title>
+<meta name="claude:search" content="An interactive explainer of the singular value decomposition of images. Drag a slider to rebuild a picture from its first k rank-one layers, see each layer alone, what is still missing, and the singular values on a log plot. Readers can also try their own photo, processed in the browser.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+:root{--paper:#fbf8ee;--grid:#ece6d2;--ink:#1d1d1f;--soft:#5b5852;--red:#c0262d;--blue:#1f3fa8;--card:#fffdf6}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1150px;margin:0 auto;padding:2rem clamp(1rem,4vw,3rem) 4rem;background:color-mix(in srgb,var(--paper) 90%,transparent)}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}
+.lede{max-width:46em}
+.ui{font-family:system-ui,sans-serif}
+.picker{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.2rem 0}
+.picker button.pic{padding:0;border:3px solid transparent;border-radius:6px;background:none;cursor:pointer;line-height:0}
+.picker button.pic img{height:64px;width:96px;object-fit:cover;border-radius:3px;image-rendering:auto}
+.picker button.pic.on{border-color:var(--red)}
+.picker label.up{font:600 .9rem system-ui,sans-serif;border:2px dashed var(--soft);border-radius:6px;padding:.9rem 1rem;cursor:pointer;color:var(--soft)}
+.picker label.up:hover{border-color:var(--red);color:var(--red)}
+.picker input[type=file]{display:none}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:.8rem 1rem;position:sticky;top:.5rem;z-index:3;box-shadow:0 2px 8px #0001}
+.controls .k{font:700 1.5rem/1 system-ui,sans-serif;min-width:6.5em}
+.controls .k b{color:var(--red)}
+.controls input[type=range]{flex:1 1 260px;accent-color:var(--red)}
+.controls button{font:600 .85rem system-ui,sans-serif;border:1px solid var(--soft);background:#fff;border-radius:6px;padding:.35rem .7rem;cursor:pointer}
+.controls button:hover{border-color:var(--red);color:var(--red)}
+.controls .mode{display:flex;gap:.6rem;font-size:.85rem}
+.stats{font:.92rem/1.5 system-ui,sans-serif;color:var(--soft);margin:.7rem 0 0}
+.stats b{color:var(--ink)}
+.panels{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.2rem 0;align-items:start}
+@media(max-width:900px){.panels{grid-template-columns:repeat(2,1fr)}}
+.mode.off{opacity:.4;pointer-events:none}
+figure{margin:0;background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:.7rem}
+figure canvas{width:100%;height:auto;display:block;border-radius:4px;background:#ddd}
+figure.px canvas{image-rendering:pixelated}
+figcaption{font:.85rem/1.4 system-ui,sans-serif;color:var(--soft);margin-top:.5rem}
+figcaption b{color:var(--ink)}
+.sigma{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:.7rem 1rem;margin:1.2rem 0}
+.sigma svg{width:100%;height:auto;display:block;cursor:crosshair}
+.busy{font:600 .95rem system-ui,sans-serif;color:var(--red);min-height:1.4em}
+.note{font-size:.95rem;color:var(--soft);max-width:46em}
+</style>
+</head>
+<body>
+<main>
+<h1>The SVD, one layer at a time</h1>
+<p class="lede">A picture is a matrix: Every pixel is a number. The singular value decomposition writes
+any matrix as a sum of rank-one layers, biggest first:
+\[ A = \sigma_1 \hat{u}_1 \hat{v}_1^{\rm T} + \sigma_2 \hat{u}_2 \hat{v}_2^{\rm T} + \cdots + \sigma_r \hat{u}_r \hat{v}_r^{\rm T}, \qquad \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0. \]
+Keep only the first \(k\) layers and you have the best rank-\(k\) picture there is.
+Drag the slider and watch the picture build itself.</p>
+
+<div class="picker ui" id="picker"></div>
+
+<div class="controls ui">
+  <div class="k">\(k\) = <b id="kval">1</b><span id="rk" style="font-size:.8rem;font-weight:400;color:var(--soft)"></span></div>
+  <button id="minus" aria-label="One fewer layer">−</button>
+  <input id="slider" type="range" min="0" max="1000" value="0" aria-label="Number of layers k">
+  <button id="plus" aria-label="One more layer">+</button>
+  <button id="play">▶ Play</button>
+  <div class="mode"><label><input type="radio" name="mode" value="colour" checked> Colour</label>
+  <label><input type="radio" name="mode" value="grey"> Grey</label></div>
+</div>
+<p class="stats" id="stats"></p>
+<p class="busy" id="busy"></p>
+
+<div class="panels">
+  <figure id="f0"><canvas id="cOrig"></canvas><figcaption><b>The original</b>, \(A\): <span id="dims"></span></figcaption></figure>
+  <figure id="f1"><canvas id="cApprox"></canvas><figcaption><b>The first \(k\) layers</b>, \(A_k = \sum_{i=1}^{k} \sigma_i \hat{u}_i \hat{v}_i^{\rm T}\)</figcaption></figure>
+  <figure id="f2"><canvas id="cLayer"></canvas><figcaption><b>Layer \(k\) on its own</b>, \(\sigma_k \hat{u}_k \hat{v}_k^{\rm T}\): One column times one row. Grey is zero.</figcaption></figure>
+  <figure id="f3"><canvas id="cDiff"></canvas><figcaption><b>What's still missing</b>, \(A - A_k\), turned up so you can see it. Grey is zero.</figcaption></figure>
+</div>
+
+<div class="sigma">
+  <svg id="plot" viewBox="0 0 900 260" role="img" aria-label="Singular values on a log scale"></svg>
+  <p class="note ui" style="font-size:.85rem;margin:.3rem 0 0">The singular values \(\sigma_i\), on a log scale, with the first few spread out. The red line is \(k\); click anywhere on the plot to jump there.
+  Everything right of the line is what you're throwing away.</p>
+</div>
+
+<p class="note">Your own photo never leaves your computer: The SVD runs right here in your browser.
+Photos are shrunk to at most 640 pixels on a side first. In colour, each of red, green and blue gets its own SVD.
+The sharper Einstein is Oren Jack Turner's 1947 portrait (public domain, via Wikimedia Commons).</p>
+</main>
+
+<script>
+const PICS = [
+  {id:'einstein', name:'Einstein, 80 × 60', px:true},
+  {id:'einstein-hd', name:'Einstein, 640 × 480 (Oren Jack Turner, 1947, public domain)'},
+  {id:'tartan', name:'MacLeod tartan'},
+  {id:'colosseum', name:'The Colosseum'},
+  {id:'sea-turtle', name:'Sea turtle'},
+  {id:'shell', name:'Shell on the beach'},
+  {id:'lake-champlain', name:'Frozen Lake Champlain'},
+  {id:'bicycle', name:'Oxford bicycle'},
+  {id:'pagoda', name:'Pagoda reflection'},
+  {id:'salina', name:'Salina from Lipari'},
+  {id:'temple-gates', name:'Temple gates'},
+];
+const MAXSIDE = 640;
+const $ = id => document.getElementById(id);
+const worker = new Worker('svd-worker.js');
+let jobId = 0, S = null, cache = {}, curPic = null, playing = null;
+
+// ---------- picker ----------
+const picker = $('picker');
+PICS.forEach(p => {
+  const b = document.createElement('button'); b.className = 'pic'; b.title = p.name; b.dataset.id = p.id;
+  b.innerHTML = `<img alt="${p.name}" src="img/${p.id}-thumb.jpg"${p.px ? ' style="image-rendering:pixelated"' : ''}>`;
+  b.onclick = () => loadURL(`img/${p.id}.jpg`, p.id, p.px);
+  picker.appendChild(b);
+});
+const up = document.createElement('label'); up.className = 'up';
+up.innerHTML = 'Try your own photo <input type="file" accept="image/*">';
+picker.appendChild(up);
+up.querySelector('input').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f);
+  loadURL(url, 'own-' + Date.now(), false);
+};
+
+function mode() { return document.querySelector('input[name=mode]:checked').value; }
+document.querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => curPic && start(curPic));
+
+function loadURL(url, key, px) {
+  document.querySelectorAll('.pic').forEach(b => b.classList.toggle('on', b.dataset.id === key));
+  const im = new Image();
+  im.onload = () => {
+    let w = im.naturalWidth, h = im.naturalHeight;
+    const sc = Math.min(1, MAXSIDE / Math.max(w, h));
+    w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h);
+    const d = g.getImageData(0, 0, w, h).data;
+    const R = new Float32Array(w * h), G = new Float32Array(w * h), B = new Float32Array(w * h);
+    let grey = true;
+    for (let i = 0; i < w * h; i++) {
+      R[i] = d[4 * i]; G[i] = d[4 * i + 1]; B[i] = d[4 * i + 2];
+      if (grey && (Math.abs(R[i] - G[i]) > 3 || Math.abs(G[i] - B[i]) > 3)) grey = false;
+    }
+    curPic = { key, w, h, R, G, B, grey, px: px || Math.max(w, h) < 200 };
+    start(curPic);
+  };
+  im.src = url;
+}
+
+function start(P) {
+  stop();
+  const md = (P.grey || mode() === 'grey') ? 'grey' : 'colour';
+  const ck = P.key + ':' + md;
+  const chans = md === 'grey'
+    ? [P.R.map((r, i) => 0.299 * r + 0.587 * P.G[i] + 0.114 * P.B[i])]
+    : [P.R, P.G, P.B];
+  document.querySelector('.mode').classList.toggle('off', P.grey);
+  [$('f0'), $('f1'), $('f2'), $('f3')].forEach(f => f.classList.toggle('px', P.px));
+  $('dims').textContent = `${P.h} × ${P.w} pixels` + (md === 'colour' ? ', times three colours' : '');
+  ['cOrig', 'cApprox', 'cLayer', 'cDiff'].forEach(id => { $(id).width = P.w; $(id).height = P.h; });
+  drawChans($('cOrig'), chans, P.w, P.h, v => v);
+  if (cache[ck]) { setup(P, chans, cache[ck]); return; }
+  const id = ++jobId;
+  $('busy').textContent = 'Computing the SVD…';
+  worker.onmessage = e => {
+    if (e.data.id !== jobId) return;
+    if (e.data.progress !== undefined && !e.data.done) {
+      $('busy').textContent = `Computing the SVD… ${Math.round(100 * e.data.progress)}%`; return;
+    }
+    if (e.data.done) { $('busy').textContent = ''; cache[ck] = e.data.res; setup(P, chans, e.data.res); }
+  };
+  worker.postMessage({ id, w: P.w, h: P.h, chans: chans.map(c => Float32Array.from(c)) });
+}
+
+function setup(P, chans, res) {
+  const rank = Math.max(...res.map(r => { let k = 0; for (let i = 0; i < r.p; i++) if (r.s[i] > 0) k = i + 1; return k; }));
+  const tot = res.map(r => r.s.reduce((a, b) => a + b * b, 0));
+  S = { P, chans, res, rank, tot, k: 0, acc: chans.map(() => new Float32Array(P.w * P.h)) };
+  $('rk').textContent = ` of ${rank}`;
+  plotSigma();
+  setK(1, true);
+}
+
+// ---------- the sum of layers ----------
+function addLayer(acc, r, sign, R) {
+  const { U, V, s, m, n } = R; const sg = s[r] * sign; if (!sg) return;
+  const uo = r * m, vo = r * n;
+  for (let i = 0; i < m; i++) {
+    const a = sg * U[uo + i]; const o = i * n;
+    for (let j = 0; j < n; j++) acc[o + j] += a * V[vo + j];
+  }
+}
+function setK(k, fromSlider) {
+  if (!S) return;
+  k = Math.max(1, Math.min(S.rank, Math.round(k)));
+  const k0 = S.k;
+  S.res.forEach((R, c) => {
+    const acc = S.acc[c];
+    if (Math.abs(k - k0) > k) { acc.fill(0); for (let r = 0; r < k; r++) addLayer(acc, r, 1, R); }
+    else if (k > k0) for (let r = k0; r < k; r++) addLayer(acc, r, 1, R);
+    else for (let r = k; r < k0; r++) addLayer(acc, r, -1, R);
+  });
+  S.k = k;
+  $('kval').textContent = k;
+  if (!fromSlider) $('slider').value = Math.round(1000 * Math.sqrt((k - 1) / Math.max(1, S.rank - 1)));
+  draw();
+}
+function sliderToK(v) { return 1 + (S.rank - 1) * Math.pow(v / 1000, 2); }
+
+function drawChans(cv, chans, w, h, f) {
+  const g = cv.getContext('2d'); const im = g.createImageData(w, h); const d = im.data;
+  for (let i = 0; i < w * h; i++) {
+    const r = f(chans[0][i], 0, i), gg = chans.length > 1 ? f(chans[1][i], 1, i) : r, b = chans.length > 1 ? f(chans[2][i], 2, i) : r;
+    d[4 * i] = r; d[4 * i + 1] = gg; d[4 * i + 2] = b; d[4 * i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+}
+function draw() {
+  const { P, chans, acc, res, k } = S; const N = P.w * P.h;
+  drawChans($('cApprox'), acc, P.w, P.h, v => v);
+  // what's missing, scaled so the biggest error is visible
+  let mx = 1;
+  chans.forEach((c, ci) => { for (let i = 0; i < N; i += 7) mx = Math.max(mx, Math.abs(c[i] - acc[ci][i])); });
+  const gd = 127 / mx;
+  const diff = chans.map((c, ci) => c.map((v, i) => 128 + gd * (v - acc[ci][i])));
+  drawChans($('cDiff'), diff, P.w, P.h, v => v);
+  // layer k alone
+  let lm = 1e-9;
+  const lay = res.map(R => {
+    const L = new Float32Array(N); addLayer(L, k - 1, 1, R);
+    for (let i = 0; i < N; i++) lm = Math.max(lm, Math.abs(L[i]));
+    return L;
+  });
+  drawChans($('cLayer'), lay, P.w, P.h, v => 128 + 127 * v / lm);
+  // numbers
+  const m = P.h, n = P.w, nc = chans.length;
+  const store = k * (m + n + 1), full = m * n;
+  const kept = res.map((R, c) => { let t = 0; for (let i = 0; i < k; i++) t += R.s[i] * R.s[i]; return t / S.tot[c]; });
+  const energy = kept.reduce((a, b) => a + b, 0) / nc;
+  const err = Math.sqrt(Math.max(0, 1 - energy));
+  $('stats').innerHTML =
+    `Keeping <b>${k}</b> layer${k > 1 ? 's' : ''} means storing \\(k(m+n+1)\\) = <b>${(store).toLocaleString()}</b> numbers instead of \\(mn\\) = <b>${full.toLocaleString()}</b>` +
+    `${nc > 1 ? ' per colour' : ''}: <b>${(100 * store / full).toFixed(1)}%</b> of the original.` +
+    ` Relative error \\(\\lVert A - A_k \\rVert / \\lVert A \\rVert\\) = <b>${(100 * err).toFixed(1)}%</b>.`;
+  if (window.renderMathInElement) renderMathInElement($('stats'), { delimiters: [{ left: '\\(', right: '\\)', display: false }] });
+  markK();
+}
+
+// ---------- sigma plot ----------
+const PL = { x0: 70, x1: 880, y0: 20, y1: 220 };
+function plotSigma() {
+  const svg = $('plot'); const { res, rank } = S;
+  const all = []; res.forEach(R => { for (let i = 0; i < rank; i++) if (R.s[i] > 0) all.push(R.s[i]); });
+  const lo = Math.log10(Math.min(...all)), hi = Math.log10(Math.max(...all));
+  const lo2 = Math.floor(lo), hi2 = Math.ceil(hi);
+  S.X = i => PL.x0 + (PL.x1 - PL.x0) * Math.sqrt((i - 1) / Math.max(1, rank - 1));
+  const Y = v => PL.y1 - (PL.y1 - PL.y0) * (Math.log10(v) - lo2) / Math.max(1e-9, hi2 - lo2);
+  const cols = res.length > 1 ? ['#c0262d', '#2a8a3a', '#1f3fa8'] : ['#1d1d1f'];
+  let h = `<rect x="${PL.x0}" y="${PL.y0}" width="${PL.x1 - PL.x0}" height="${PL.y1 - PL.y0}" fill="none" stroke="#ece6d2"/>`;
+  for (let e = lo2; e <= hi2; e++) {
+    const y = Y(Math.pow(10, e));
+    h += `<line x1="${PL.x0}" x2="${PL.x1}" y1="${y}" y2="${y}" stroke="#ece6d2"/><text x="${PL.x0 - 8}" y="${y + 4}" text-anchor="end" font-size="13" fill="#5b5852" font-family="system-ui">10${sup(e)}</text>`;
+  }
+  const ticks = niceTicks(rank);
+  ticks.forEach(t => h += `<text x="${S.X(t)}" y="${PL.y1 + 18}" text-anchor="middle" font-size="13" fill="#5b5852" font-family="system-ui">${t}</text>`);
+  h += `<text x="${(PL.x0 + PL.x1) / 2}" y="${PL.y1 + 36}" text-anchor="middle" font-size="14" fill="#1d1d1f" font-family="system-ui">i</text>`;
+  h += `<text x="18" y="${(PL.y0 + PL.y1) / 2}" text-anchor="middle" font-size="16" fill="#1d1d1f" font-family="serif" font-style="italic" transform="rotate(-90 18 ${(PL.y0 + PL.y1) / 2})">σ<tspan font-size="11" baseline-shift="sub">i</tspan></text>`;
+  h += `<rect id="gone" x="0" y="${PL.y0}" width="0" height="${PL.y1 - PL.y0}" fill="#c0262d" opacity=".07"/>`;
+  res.forEach((R, c) => {
+    let d = '';
+    for (let i = 1; i <= rank; i++) if (R.s[i - 1] > 0) d += (d ? 'L' : 'M') + S.X(i).toFixed(1) + ' ' + Y(R.s[i - 1]).toFixed(1);
+    h += `<path d="${d}" fill="none" stroke="${cols[c]}" stroke-width="2" opacity=".85"/>`;
+  });
+  h += `<line id="kline" y1="${PL.y0}" y2="${PL.y1}" stroke="#c0262d" stroke-width="2.5"/>`;
+  svg.innerHTML = h;
+  svg.onclick = e => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    stop(); setK(1 + Math.pow(Math.max(0, (p.x - PL.x0) / (PL.x1 - PL.x0)), 2) * (S.rank - 1));
+  };
+}
+function markK() {
+  const x = S.X(S.k); const l = $('kline'); if (!l) return;
+  l.setAttribute('x1', x); l.setAttribute('x2', x);
+  const g = $('gone'); g.setAttribute('x', x); g.setAttribute('width', Math.max(0, PL.x1 - x));
+}
+function sup(e) { const m = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }; return String(e).split('').map(c => m[c]).join(''); }
+function niceTicks(n) {
+  // ticks spread evenly on the square-root axis
+  const cand = [1, 2, 5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 500, 600, 800];
+  const t = []; let last = -1e9;
+  cand.filter(v => v <= n).forEach(v => { const x = Math.sqrt((v - 1) / Math.max(1, n - 1)); if (x - last > 0.07) { t.push(v); last = x; } });
+  return t;
+}
+
+// ---------- controls ----------
+$('slider').oninput = e => { stop(); setK(sliderToK(+e.target.value), true); };
+$('minus').onclick = () => { stop(); setK(S.k - 1); };
+$('plus').onclick = () => { stop(); setK(S.k + 1); };
+$('play').onclick = () => {
+  if (playing) { stop(); return; }
+  if (!S) return;
+  if (S.k >= S.rank) setK(1);
+  $('play').textContent = '❚❚ Pause';
+  playing = setInterval(() => {
+    const step = S.k < 20 ? 1 : S.k < 60 ? 2 : S.k < 150 ? 5 : 10;
+    if (S.k >= S.rank) { stop(); return; }
+    setK(S.k + step);
+  }, 110);
+};
+function stop() { if (playing) clearInterval(playing); playing = null; $('play').textContent = '▶ Play'; }
+document.addEventListener('keydown', e => {
+  if (!S || e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); stop(); setK(S.k + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); setK(S.k - 1); }
+});
+
+loadURL('img/einstein.jpg', 'einstein', true);
+</script>
+</body>
+</html>
