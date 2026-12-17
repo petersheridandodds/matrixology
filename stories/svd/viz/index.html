@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The SVD, one layer at a time · Matrixology</title>
 <meta name="claude:search" content="An interactive explainer of the singular value decomposition of images. Drag a slider to rebuild a picture from its first k rank-one layers, see each layer alone, what is still missing, and the singular values on a log plot. Readers can also try their own photo, processed in the browser.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../katex/katex.min.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"
  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 <style>
 :root{--paper:#fbf8ee;--grid:#ece6d2;--ink:#1d1d1f;--soft:#5b5852;--red:#c0262d;--blue:#1f3fa8;--card:#fffdf6}
@@ -49,7 +49,7 @@ figcaption b{color:var(--ink)}
 .note{font-size:.95rem;color:var(--soft);max-width:46em}
 </style>
 </head>
-<body>
+<body><link rel="stylesheet" href="../../../assets/style.css?v=1797480189"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../../">Matrixology</a><nav><a href="../../../">Home</a><a href="../../../episodes/">Episodes</a><a href="../../../in-class/">In class</a><a href="../../../minigames/">Minigames</a><a href="../../../levels/">Levels</a><a href="../../../challenge-levels/">Challenge levels</a><a href="../../../final-boss/">Final boss</a><a href="../../../notes/">Notes</a><a href="../../../stories/" class=on>Stories of the Matrix</a><a href="../../../things/">Things</a></nav></header>
 <main>
 <h1>The SVD, one layer at a time</h1>
 <p class="lede">A picture is a matrix: Every pixel is a number. The singular value decomposition writes
@@ -74,9 +74,9 @@ Drag the slider and watch the picture build itself.</p>
 
 <div class="panels">
   <figure id="f0"><canvas id="cOrig"></canvas><figcaption><b>The original</b>, \(A\): <span id="dims"></span></figcaption></figure>
-  <figure id="f1"><canvas id="cApprox"></canvas><figcaption><b>The first \(k\) layers</b>, \(A_k = \sum_{i=1}^{k} \sigma_i \hat{u}_i \hat{v}_i^{\rm T}\)</figcaption></figure>
-  <figure id="f2"><canvas id="cLayer"></canvas><figcaption><b>Layer \(k\) on its own</b>, \(\sigma_k \hat{u}_k \hat{v}_k^{\rm T}\): One column times one row. Grey is zero.</figcaption></figure>
-  <figure id="f3"><canvas id="cDiff"></canvas><figcaption><b>What's still missing</b>, \(A - A_k\), turned up so you can see it. Grey is zero.</figcaption></figure>
+  <figure id="f1"><canvas id="cApprox"></canvas><figcaption id="cap1"></figcaption></figure>
+  <figure id="f2"><canvas id="cLayer"></canvas><figcaption id="cap2"></figcaption></figure>
+  <figure id="f3"><canvas id="cDiff"></canvas><figcaption id="cap3"></figcaption></figure>
 </div>
 
 <div class="sigma">
@@ -247,6 +247,11 @@ function draw() {
     `${nc > 1 ? ' per colour' : ''}: <b>${(100 * store / full).toFixed(1)}%</b> of the original.` +
     ` Relative error \\(\\lVert A - A_k \\rVert / \\lVert A \\rVert\\) = <b>${(100 * err).toFixed(1)}%</b>.`;
   if (window.renderMathInElement) renderMathInElement($('stats'), { delimiters: [{ left: '\\(', right: '\\)', display: false }] });
+  const K = k, sub = k > 9 ? `{${k}}` : k;
+  $('cap1').innerHTML = `<b>The first ${K} layer${K > 1 ? 's' : ''}</b>, \\(A_${sub} = \\sum_{i=1}^{${K}} \\sigma_i \\hat{u}_i \\hat{v}_i^{\\rm T}\\)`;
+  $('cap2').innerHTML = `<b>Layer ${K} on its own</b>, \\(\\sigma_${sub} \\hat{u}_${sub} \\hat{v}_${sub}^{\\rm T}\\): One column times one row. Grey is zero.`;
+  $('cap3').innerHTML = `<b>What's still missing</b>, \\(A - A_${sub}\\), turned up so you can see it. Grey is zero.`;
+  if (window.renderMathInElement) ['cap1', 'cap2', 'cap3'].forEach(id => renderMathInElement($(id), { delimiters: [{ left: '\\(', right: '\\)', display: false }] }));
   markK();
 }
 
@@ -266,7 +271,7 @@ function plotSigma() {
     h += `<line x1="${PL.x0}" x2="${PL.x1}" y1="${y}" y2="${y}" stroke="#ece6d2"/><text x="${PL.x0 - 8}" y="${y + 4}" text-anchor="end" font-size="13" fill="#5b5852" font-family="system-ui">10${sup(e)}</text>`;
   }
   const ticks = niceTicks(rank);
-  ticks.forEach(t => h += `<text x="${S.X(t)}" y="${PL.y1 + 18}" text-anchor="middle" font-size="13" fill="#5b5852" font-family="system-ui">${t}</text>`);
+  ticks.forEach(t => h += `<text class="tick" x="${S.X(t)}" y="${PL.y1 + 18}" text-anchor="middle" font-size="13" fill="#5b5852" font-family="system-ui">${t}</text>`);
   h += `<text x="${(PL.x0 + PL.x1) / 2}" y="${PL.y1 + 36}" text-anchor="middle" font-size="14" fill="#1d1d1f" font-family="system-ui">i</text>`;
   h += `<text x="18" y="${(PL.y0 + PL.y1) / 2}" text-anchor="middle" font-size="16" fill="#1d1d1f" font-family="serif" font-style="italic" transform="rotate(-90 18 ${(PL.y0 + PL.y1) / 2})">σ<tspan font-size="11" baseline-shift="sub">i</tspan></text>`;
   h += `<rect id="gone" x="0" y="${PL.y0}" width="0" height="${PL.y1 - PL.y0}" fill="#c0262d" opacity=".07"/>`;
@@ -276,6 +281,7 @@ function plotSigma() {
     h += `<path d="${d}" fill="none" stroke="${cols[c]}" stroke-width="2" opacity=".85"/>`;
   });
   h += `<line id="kline" y1="${PL.y0}" y2="${PL.y1}" stroke="#c0262d" stroke-width="2.5"/>`;
+  h += `<text id="klab" y="${PL.y1 + 18}" text-anchor="middle" font-size="14" font-weight="700" fill="#c0262d" font-family="system-ui" paint-order="stroke" stroke="#fbf8ee" stroke-width="6"></text>`;
   svg.innerHTML = h;
   svg.onclick = e => {
     const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
@@ -286,6 +292,8 @@ function plotSigma() {
 function markK() {
   const x = S.X(S.k); const l = $('kline'); if (!l) return;
   l.setAttribute('x1', x); l.setAttribute('x2', x);
+  const kl = $('klab'); kl.setAttribute('x', x); kl.textContent = 'k = ' + S.k;
+  document.querySelectorAll('#plot .tick').forEach(t => t.style.opacity = Math.abs(+t.getAttribute('x') - x) < 34 ? 0 : 1);
   const g = $('gone'); g.setAttribute('x', x); g.setAttribute('width', Math.max(0, PL.x1 - x));
 }
 function sup(e) { const m = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }; return String(e).split('').map(c => m[c]).join(''); }
