@@ -12,7 +12,7 @@ header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 2rem;padding:1
 header nav{display:flex;flex-wrap:wrap;gap:1.2rem;font:600 .95rem/1 system-ui,sans-serif}
 header nav a{color:var(--soft);text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
 header nav a.on,header nav a:hover{color:var(--red);border-color:var(--red)}
-main{max-width:1100px;margin:0 auto;padding:2rem clamp(1rem,4vw,3rem) 4rem;background:color-mix(in srgb,var(--paper) 88%,transparent)}
+main{max-width:1100px;margin:0 auto;padding:2rem clamp(1rem,4vw,3rem) 4rem}
 h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:.2em 0 .4em}
 h2{font-size:1.4rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--grid);padding-bottom:.2rem}
 .ref{color:var(--red);font-family:system-ui,sans-serif;font-weight:700;margin-right:.3em}
@@ -55,7 +55,7 @@ footer{max-width:1100px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem) 3rem;f
 /* Big Picture */
 .bigpicture-wrap{margin-top:2.5rem}
 #bigpicture{margin:1rem 0 0}
-.bp-stage{position:relative;background:var(--paper);border:0;padding:0}
+.bp-stage{position:relative;background:transparent;border:0;padding:0}
 .bp-stage svg{display:block;width:100%;height:auto;touch-action:none}
 .bp-row{fill:#f7df4a;stroke:var(--ink);stroke-width:2}
 .bp-col{fill:#8fc9f4;stroke:var(--ink);stroke-width:2}
@@ -165,3 +165,6 @@ blockquote.voice .small{display:block;margin-top:.5rem;font-style:normal;color:#
 
 section.thing-card{background:#fffdf6;border:1px solid #e2dac4;border-radius:12px;padding:.4rem 1.4rem 1.1rem;margin:0 0 1.4rem;box-shadow:0 2px 8px #0000000d}
 section.thing-card h2{margin-top:.8rem}
+/* Front page: Group each section in a card, like the More things page */
+section.hero,section.bigpicture-wrap,section.how,section.voices,section.sketchbook{background:#fffdf6;border:1px solid #e2dac4;border-radius:12px;padding:1rem 1.4rem 1.2rem;margin:0 0 1.6rem;box-shadow:0 2px 8px #0000000d}
+section.bigpicture-wrap h2,section.how h2,section.voices h2{margin-top:.4rem}
