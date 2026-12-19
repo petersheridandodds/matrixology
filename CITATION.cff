@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use Matrixology, please cite it as below."
+title: "Matrixology: A free course in linear algebra"
+authors:
+  - family-names: Dodds
+    given-names: Peter Sheridan
+    orcid: "https://orcid.org/0000-0003-1973-8614"
+    affiliation: University of Vermont
+url: "https://matrixology.petersheridandodds.org"
+repository-code: "https://github.com/petersheridandodds/matrixology"
+license: CC-BY-NC-SA-4.0
+keywords:
+  - linear algebra
+  - singular value decomposition
+  - open educational resources

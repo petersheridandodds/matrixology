@@ -29,6 +29,7 @@ h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:.8rem 1rem;position:sticky;top:.5rem;z-index:3;box-shadow:0 2px 8px #0001}
 .controls .k{font:700 1.5rem/1 system-ui,sans-serif;min-width:6.5em}
 .controls .k b{color:var(--red)}
+.controls .k #rk{color:var(--ink,#1d1d1d)}.controls .k{white-space:nowrap}
 .controls input[type=range]{flex:1 1 260px;accent-color:var(--red)}
 .controls button{font:600 .85rem system-ui,sans-serif;border:1px solid var(--soft);background:#fff;border-radius:6px;padding:.35rem .7rem;cursor:pointer}
 .controls button:hover{border-color:var(--red);color:var(--red)}
@@ -49,7 +50,7 @@ figcaption b{color:var(--ink)}
 .note{font-size:.95rem;color:var(--soft);max-width:46em}
 </style>
 </head>
-<body><link rel="stylesheet" href="../../../assets/style.css?v=1797533129"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../../">Matrixology</a><nav><a href="../../../">Home</a><a href="../../../episodes/">Episodes</a><a href="../../../in-class/">In class</a><a href="../../../minigames/">Minigames</a><a href="../../../levels/">Levels</a><a href="../../../challenge-levels/">Challenge levels</a><a href="../../../final-boss/">Final boss</a><a href="../../../stories/" class=on>Stories of the Matrix</a><a href="../../../things/">More things</a></nav></header>
+<body><link rel="stylesheet" href="../../../assets/style.css?v=1797721636"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../../">Matrixology</a><nav><a href="../../../">Home</a><a href="../../../episodes/">Episodes</a><a href="../../../in-class/">In class</a><a href="../../../minigames/">Minigames</a><a href="../../../levels/">Levels</a><a href="../../../challenge-levels/">Challenge levels</a><a href="../../../final-boss/">Final boss</a><a href="../../../stories/" class=on>Stories of the Matrix</a><a href="../../../things/">More things</a></nav></header>
 <main>
 <h1>The SVD, one layer at a time</h1>
 <p class="lede">A picture is a matrix: Every pixel is a number. The singular value decomposition writes
@@ -61,7 +62,7 @@ Drag the slider and watch the picture build itself.</p>
 <div class="picker ui" id="picker"></div>
 
 <div class="controls ui">
-  <div class="k">\(k\) = <b id="kval">1</b><span id="rk" style="font-size:.8rem;font-weight:400;color:var(--soft)"></span></div>
+  <div class="k">\(k\) = <b id="kval">1</b><b id="rk"></b></div>
   <button id="minus" aria-label="One fewer layer">−</button>
   <input id="slider" type="range" min="0" max="1000" value="0" aria-label="Number of layers k">
   <button id="plus" aria-label="One more layer">+</button>
@@ -189,7 +190,7 @@ function setup(P, chans, res) {
   const rank = Math.max(...res.map(r => { let k = 0; for (let i = 0; i < r.p; i++) if (r.s[i] > 0) k = i + 1; return k; }));
   const tot = res.map(r => r.s.reduce((a, b) => a + b * b, 0));
   S = { P, chans, res, rank, tot, k: 0, acc: chans.map(() => new Float32Array(P.w * P.h)) };
-  $('rk').textContent = ` of ${rank}`;
+  $('rk').textContent = `\u00a0of ${rank}`;
   plotSigma();
   setK(1, true);
 }

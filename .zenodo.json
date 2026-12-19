@@ -1,0 +1,34 @@
+{
+  "title": "Matrixology: A free course in linear algebra",
+  "upload_type": "lesson",
+  "description": "<p>Matrixology is a free, complete course in linear algebra in the spirit of Gilbert Strang: 72 short video episodes with handwritten notes, ten weekly levels (problem sets) with solutions, three challenge levels and a final boss level, each in three versions, minigames, and scrolly stories.</p><p>The course lives at <a href=\"https://matrixology.petersheridandodds.org\">https://matrixology.petersheridandodds.org</a>. This archive is a snapshot of the website.</p>",
+  "creators": [
+    {
+      "name": "Dodds, Peter Sheridan",
+      "affiliation": "University of Vermont",
+      "orcid": "0000-0003-1973-8614"
+    }
+  ],
+  "license": "cc-by-nc-sa-4.0",
+  "language": "eng",
+  "keywords": [
+    "linear algebra",
+    "matrices",
+    "singular value decomposition",
+    "four fundamental subspaces",
+    "open educational resources",
+    "online course"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://matrixology.petersheridandodds.org",
+      "relation": "isIdenticalTo",
+      "resource_type": "lesson"
+    },
+    {
+      "identifier": "10.5281/zenodo.25341083",
+      "relation": "hasPart",
+      "resource_type": "lesson"
+    }
+  ]
+}

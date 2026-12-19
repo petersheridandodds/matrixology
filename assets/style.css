@@ -177,3 +177,8 @@ section.bigpicture-wrap h2,section.how h2,section.voices h2{margin-top:.4rem}
 figure.melvin{margin:1.4rem auto;max-width:620px}figure.melvin img{width:100%;height:auto;display:block}
 p.zenodo{margin:0 0 1rem;font:600 .95rem system-ui,sans-serif}
 img.notfound{display:block;width:min(100%,360px);margin:1rem auto;mix-blend-mode:multiply}
+details.cite{margin:.2rem 0 1rem;font-size:.92rem}
+details.cite summary{cursor:pointer;font:600 .9rem system-ui,sans-serif;color:var(--red)}
+details.cite h4{font:700 .8rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:1rem 0 .3rem}
+details.cite pre{background:#f3eedf;border:1px solid #e2dac4;border-radius:6px;padding:.6rem .9rem;overflow-x:auto;font-size:.82rem;line-height:1.35;margin:0}
+details.cite p{margin:.2rem 0}
