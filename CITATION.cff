@@ -9,6 +9,7 @@ authors:
 url: "https://matrixology.petersheridandodds.org"
 repository-code: "https://github.com/petersheridandodds/matrixology"
 license: CC-BY-NC-SA-4.0
+doi: 10.5281/zenodo.25433302
 keywords:
   - linear algebra
   - singular value decomposition
