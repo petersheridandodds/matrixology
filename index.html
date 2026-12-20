@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Matrixology</title>
-<link rel="stylesheet" href="assets/style.css?v=1797721636">
+<link rel="stylesheet" href="assets/style.css?v=1797788504">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -30,11 +30,11 @@ meeting at right angles. Step through it, or drag the black dots.</p>
 <li>$\mathbf{A}$ crushes every nullspace vector $\vec{x}_n$ down to $\vec{0}$. Drag $\vec{x}_n$.</li>
 <li>So $\vec{x}_* = \vec{x}_r + \vec{x}_n$ lands on the same $\vec{p}$. Every solution of $\mathbf{A}\vec{x}=\vec{p}$ is one row-space piece plus any nullspace piece.</li>
 <li>If $\vec{b}$ is outside the column space, $\mathbf{A}\vec{x}=\vec{b}$ has no solution. Split $\vec{b} = \vec{p} + \vec{e}$ with $\vec{e}$ in the left nullspace, and solve $\mathbf{A}\vec{x}_* = \vec{p}$ instead: Least squares. Drag $\vec{e}$.</li>
-<li>The singular value decomposition picks perfect bases for all four subspaces: Orthonormal $\hat{v}_1,\dots,\hat{v}_r$ for the row space and $\hat{u}_1,\dots,\hat{u}_r$ for the column space, matched up by $\mathbf{A}\hat{v}_i = \sigma_i\hat{u}_i$. The rest, $\hat{v}_{r+1},\dots,\hat{v}_n$ and $\hat{u}_{r+1},\dots,\hat{u}_m$, span the two nullspaces.</li>
+<li>Singular value decomposition picks perfect bases for all four subspaces: Orthonormal $\hat{v}_1,\dots,\hat{v}_r$ for the row space and $\hat{u}_1,\dots,\hat{u}_r$ for the column space, matched up by $\mathbf{A}\hat{v}_i = \sigma_i\hat{u}_i$. The rest, $\hat{v}_{r+1},\dots,\hat{v}_n$ and $\hat{u}_{r+1},\dots,\hat{u}_m$, span the two nullspaces.</li>
 </ol>
 <div class="bp-controls"><button class="bp-prev" type="button">Back</button><button class="bp-play" type="button">Play</button><button class="bp-next" type="button">Next</button></div>
 </figure></section>
-<script defer src="assets/bigpicture.js?v=1797721636"></script>
+<script defer src="assets/bigpicture.js?v=1797788504"></script>
 <section class="how"><h2>How the course works</h2>
 <p>One season of Matrixology is 15 weeks long.</p>
 <p>Three cycles of four weeks run as:</p>
@@ -47,7 +47,7 @@ meeting at right angles. Step through it, or drag the black dots.</p>
 <div class="wk c1"><b>Weeks 1&ndash;4</b>Levels 1&ndash;3, then challenge level 1</div>
 <div class="wk c2"><b>Weeks 5&ndash;8</b>Levels 4&ndash;6, then challenge level 2</div>
 <div class="wk c3"><b>Weeks 9&ndash;12</b>Levels 7&ndash;9, then challenge level 3</div>
-<div class="wk c4"><b>Weeks 13&ndash;14</b>The singular value decomposition, and level 10</div>
+<div class="wk c4"><b>Weeks 13&ndash;14</b>Singular value decomposition, and level 10</div>
 <div class="wk c5"><b>Week 15</b>The final boss level</div>
 </div>
 <figure class="melvin"><img src="assets/melvin-the-course-difficulty-dinosaur.png" alt="Hand-drawn: Melvin the Course Difficulty Dinosaur, a long-necked dinosaur whose body traces how hard the course gets over the weeks, highest in the middle" loading="lazy"></figure>
@@ -57,17 +57,10 @@ meeting at right angles. Step through it, or drag the black dots.</p>
 <li><b>Take on</b> a <a href="challenge-levels/">challenge level</a> every fourth week. Each has three versions: Pick one, or do them all. Week 15 brings the <a href="final-boss/">final boss level</a>.</li>
 <li><b>Read along</b> in Gilbert Strang&rsquo;s <i>Introduction to Linear Algebra</i> (3rd, 4th or 5th edition) if you like. The textbook is entirely optional.</li></ol>
 <p>Students around the world have worked through Matrixology on their own. Found a mistake? <a href="https://github.com/petersheridandodds/matrixology/issues/new?template=mistake.yml">Please let Peter know</a>.</p>
-<details class="cite"><summary>To cite this course</summary><h4>BibTeX</h4><pre>@misc{dodds2026matrixology,
+<details class="cite"><summary>To cite this course</summary><h4>Biber/BibTeX</h4><pre>@misc{dodds2026matrixology,
   author    = {Dodds, Peter Sheridan},
   title     = {Matrixology: A free course in linear algebra},
   year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25433302},
-  url       = {https://doi.org/10.5281/zenodo.25433302}
-}</pre><h4>BibLaTeX (biber)</h4><pre>@online{dodds2026matrixology,
-  author    = {Dodds, Peter Sheridan},
-  title     = {Matrixology: A free course in linear algebra},
-  date      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25433302},
   url       = {https://matrixology.petersheridandodds.org}

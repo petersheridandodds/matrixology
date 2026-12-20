@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The SVD, one layer at a time · Matrixology</title>
+<title>SVD, one layer at a time · Matrixology</title>
 <meta name="claude:search" content="An interactive explainer of the singular value decomposition of images. Drag a slider to rebuild a picture from its first k rank-one layers, see each layer alone, what is still missing, and the singular values on a log plot. Readers can also try their own photo, processed in the browser.">
 <link rel="stylesheet" href="../katex/katex.min.css">
 <script defer src="../katex/katex.min.js"></script>
@@ -50,10 +50,10 @@ figcaption b{color:var(--ink)}
 .note{font-size:.95rem;color:var(--soft);max-width:46em}
 </style>
 </head>
-<body><link rel="stylesheet" href="../../../assets/style.css?v=1797721636"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../../">Matrixology</a><nav><a href="../../../">Home</a><a href="../../../episodes/">Episodes</a><a href="../../../in-class/">In class</a><a href="../../../minigames/">Minigames</a><a href="../../../levels/">Levels</a><a href="../../../challenge-levels/">Challenge levels</a><a href="../../../final-boss/">Final boss</a><a href="../../../stories/" class=on>Stories of the Matrix</a><a href="../../../things/">More things</a></nav></header>
+<body><link rel="stylesheet" href="../../../assets/style.css?v=1797788504"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../../">Matrixology</a><nav><a href="../../../">Home</a><a href="../../../episodes/">Episodes</a><a href="../../../in-class/">In class</a><a href="../../../minigames/">Minigames</a><a href="../../../levels/">Levels</a><a href="../../../challenge-levels/">Challenge levels</a><a href="../../../final-boss/">Final boss</a><a href="../../../stories/" class=on>Stories of the Matrix</a><a href="../../../things/">More things</a></nav></header>
 <main>
-<h1>The SVD, one layer at a time</h1>
-<p class="lede">A picture is a matrix: Every pixel is a number. The singular value decomposition writes
+<h1>SVD, one layer at a time</h1>
+<p class="lede">A picture is a matrix: Every pixel is a number. Singular value decomposition writes
 any matrix as a sum of rank-one layers, biggest first:
 \[ A = \sigma_1 \hat{u}_1 \hat{v}_1^{\rm T} + \sigma_2 \hat{u}_2 \hat{v}_2^{\rm T} + \cdots + \sigma_r \hat{u}_r \hat{v}_r^{\rm T}, \qquad \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0. \]
 Keep only the first \(k\) layers and you have the best rank-\(k\) picture there is.
@@ -86,9 +86,18 @@ Drag the slider and watch the picture build itself.</p>
   Everything right of the line is what you're throwing away.</p>
 </div>
 
-<p class="note">Your own photo never leaves your computer: The SVD runs right here in your browser.
+<p class="note">Your own photo never leaves your computer: SVD runs right here in your browser.
 Photos are shrunk to at most 640 pixels on a side first. In colour, each of red, green and blue gets its own SVD.
 The sharper Einstein is Oren Jack Turner's 1947 portrait. It and the paintings are public domain, via Wikimedia Commons.</p>
+<div class="page-cite"><details class="cite"><summary>Cite this page</summary><h4>Biber/BibTeX</h4><pre>@misc{dodds2026matrixology,
+  author    = {Dodds, Peter Sheridan},
+  title     = {Matrixology: A free course in linear algebra},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25433302},
+  url       = {https://matrixology.petersheridandodds.org},
+  note      = {Interactive: SVD, one layer at a time, https://matrixology.petersheridandodds.org/stories/svd/viz/}
+}</pre><h4>APA</h4><p>Dodds, P. S. (2026). <i>Matrixology: A free course in linear algebra</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25433302">https://doi.org/10.5281/zenodo.25433302</a> Interactive: SVD, one layer at a time, https://matrixology.petersheridandodds.org/stories/svd/viz/.</p><h4>Plain text</h4><p>Peter Sheridan Dodds, &ldquo;Matrixology: A free course in linear algebra,&rdquo; Zenodo, 2026, doi:10.5281/zenodo.25433302. Interactive: SVD, one layer at a time, https://matrixology.petersheridandodds.org/stories/svd/viz/.</p></details></div>
 </main>
 
 <script>

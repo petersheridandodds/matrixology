@@ -182,3 +182,4 @@ details.cite summary{cursor:pointer;font:600 .9rem system-ui,sans-serif;color:va
 details.cite h4{font:700 .8rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:1rem 0 .3rem}
 details.cite pre{background:#f3eedf;border:1px solid #e2dac4;border-radius:6px;padding:.6rem .9rem;overflow-x:auto;font-size:.82rem;line-height:1.35;margin:0}
 details.cite p{margin:.2rem 0}
+.page-cite{margin-top:2.5rem;border-top:1px dashed var(--grid);padding-top:.8rem}

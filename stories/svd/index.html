@@ -50,7 +50,7 @@ a{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.step>div,.fig .panel{transition:none}}
 </style>
 </head>
-<body><link rel="stylesheet" href="../../assets/style.css?v=1797721636"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../stories/" class=on>Stories of the Matrix</a><a href="../../things/">More things</a></nav></header>
+<body><link rel="stylesheet" href="../../assets/style.css?v=1797788504"><style>header.mx{position:static;font-size:17px;line-height:1.6}</style><header class="mx"><a class="brand" href="../../">Matrixology</a><nav><a href="../../">Home</a><a href="../../episodes/">Episodes</a><a href="../../in-class/">In class</a><a href="../../minigames/">Minigames</a><a href="../../levels/">Levels</a><a href="../../challenge-levels/">Challenge levels</a><a href="../../final-boss/">Final boss</a><a href="../../stories/" class=on>Stories of the Matrix</a><a href="../../things/">More things</a></nav></header>
 <div class="intro">
   <p class="kicker">Matrixology · Ascendence of the Matrix</p>
   <h1>Singular Value Decomposition</h1>
@@ -128,13 +128,13 @@ a{color:var(--blue)}
     <section class="step" data-panel="net" data-net="2"><div>
       <h2>And the hubs?</h2>
       <p>The hub scores are \(\hat{u}_1\), the top eigenvector of \(\mathbf{A}\mathbf{A}^{\rm T}\). Now circle size is hubtasticness.</p>
-      <p>This is the HITS algorithm: The SVD, ranking the web.</p>
+      <p>This is the HITS algorithm: SVD, ranking the web.</p>
     </div></section>
 
     <section class="step" data-panel="pic" data-pic="tartan" data-k="1"><div>
       <h2>A picture is a matrix</h2>
       <p>Every pixel is a number, so every picture is a matrix.</p>
-      <p>The SVD writes any matrix as a sum of rank-one layers, biggest first:</p>
+      <p>SVD writes any matrix as a sum of rank-one layers, biggest first:</p>
       \[\mathbf{A} = \sum_{i=1}^{r} \sigma_i \hat{u}_i \hat{v}_i^{\rm T}, \qquad \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0.\]
     </div></section>
 
@@ -245,7 +245,7 @@ a{color:var(--blue)}
 <section class="end">
   <h2>Your turn</h2>
   <p>Drag the layers yourself, try Einstein, the tartan, or your own photo.</p>
-  <p><a class="btn" href="viz/">The SVD, one layer at a time &rarr;</a></p>
+  <p><a class="btn" href="viz/">SVD, one layer at a time &rarr;</a></p>
   <p style="color:var(--soft);font-size:.95rem">From Matrixology by Prof. Peter Sheridan Dodds. Episodes 24a to 25a cover all of this with the full calculations.</p>
 </section>
 
@@ -453,5 +453,14 @@ update();
 loadPic('einstein', 'img/einstein.jpg', true).then(() => loadPic('tartan', 'img/tartan-grey-320.jpg', true)).then(() => loadPic('tartan-colour', 'img/tartan-320.jpg', false));
 }
 </script>
+<div class="page-cite" style="max-width:760px;margin:3rem auto 2rem;padding:0 1.2rem"><details class="cite"><summary>Cite this page</summary><h4>Biber/BibTeX</h4><pre>@misc{dodds2026matrixology,
+  author    = {Dodds, Peter Sheridan},
+  title     = {Matrixology: A free course in linear algebra},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25433302},
+  url       = {https://matrixology.petersheridandodds.org},
+  note      = {Story: Singular Value Decomposition, https://matrixology.petersheridandodds.org/stories/svd/}
+}</pre><h4>APA</h4><p>Dodds, P. S. (2026). <i>Matrixology: A free course in linear algebra</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25433302">https://doi.org/10.5281/zenodo.25433302</a> Story: Singular Value Decomposition, https://matrixology.petersheridandodds.org/stories/svd/.</p><h4>Plain text</h4><p>Peter Sheridan Dodds, &ldquo;Matrixology: A free course in linear algebra,&rdquo; Zenodo, 2026, doi:10.5281/zenodo.25433302. Story: Singular Value Decomposition, https://matrixology.petersheridandodds.org/stories/svd/.</p></details></div>
 </body>
 </html>
